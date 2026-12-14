@@ -28,6 +28,7 @@ class MedicalNote extends Model
     {
         return [
             'category' => MedicalNoteCategory::class,
+            'content' => 'encrypted',
             'is_visible_to_patient' => 'boolean',
         ];
     }

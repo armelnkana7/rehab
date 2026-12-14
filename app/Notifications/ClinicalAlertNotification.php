@@ -39,7 +39,7 @@ class ClinicalAlertNotification extends Notification
         if ($this->forPatient) {
             $mail->line('Une mesure ou un symptôme que vous venez d’enregistrer nécessite une attention particulière.')
                 ->line('Votre cardiologue référent a été informé automatiquement.')
-                ->line('En cas de douleur thoracique ou de malaise aigu, contactez immédiatement le 15 (SAMU).');
+                ->line('En cas de douleur thoracique ou de malaise aigu, contactez immédiatement le 119 (SAMU Cameroun).');
         } else {
             $mail->line("Une alerte de priorité {$this->alert->priority?->label()} a été générée pour le dossier patient #{$this->patient->id}.")
                 ->line("Motif : {$this->alert->title}")

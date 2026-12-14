@@ -110,7 +110,8 @@ class PatientController extends Controller
         $validated = $request->validate([
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')],
+            'username' => ['nullable', 'string', 'max:80', Rule::unique('users', 'username')],
+            'email' => ['nullable', 'email', 'max:255', Rule::unique('users', 'email'), 'required_without_all:username,phone'],
             'phone' => ['nullable', 'string', 'max:30'],
             'password' => ['required', 'string', Password::min(8)],
             'date_of_birth' => ['nullable', 'date'],
@@ -125,9 +126,10 @@ class PatientController extends Controller
         $patient = DB::transaction(function () use ($validated, $cardiologist, $request): PatientProfile {
             $user = User::create([
                 'name' => trim($validated['first_name'].' '.$validated['last_name']),
+                'username' => $validated['username'] ?? null,
                 'first_name' => $validated['first_name'],
                 'last_name' => $validated['last_name'],
-                'email' => strtolower($validated['email']),
+                'email' => ! empty($validated['email']) ? strtolower($validated['email']) : null,
                 'phone' => $validated['phone'] ?? null,
                 'password' => Hash::make($validated['password']),
                 'email_verified_at' => now(),
@@ -180,6 +182,7 @@ class PatientController extends Controller
             'alerts' => fn ($q) => $q->latest()->limit(30),
             'medicalNotes' => fn ($q) => $q->with('author:id,name')->latest(),
             'medicalDocuments' => fn ($q) => $q->with(['uploadedBy:id,name', 'media'])->latest(),
+            'messages' => fn ($q) => $q->with('sender:id,name')->orderBy('created_at')->limit(60),
             'symptomLogs' => fn ($q) => $q->with('symptom:id,name,is_critical_by_default')->latest('occurred_at')->limit(20),
         ]);
 
@@ -360,6 +363,13 @@ class PatientController extends Controller
                 'download_url' => $d->getFirstMedia('document')
                     ? URL::temporarySignedRoute('documents.download', now()->addMinutes(15), ['medicalDocument' => $d->id])
                     : null,
+            ])->all(),
+            'messages' => $patient->messages->map(fn ($m): array => [
+                'id' => $m->id,
+                'body' => $m->body,
+                'sender_name' => $m->sender?->name ?? '—',
+                'is_mine' => $m->sender_id === $request->user()->id,
+                'created_at' => $m->created_at?->format('d/m/Y H:i'),
             ])->all(),
             'charts' => [
                 'metrics' => $metricsChart,

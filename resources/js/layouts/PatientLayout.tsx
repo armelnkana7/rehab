@@ -1,5 +1,7 @@
-import { Activity, Bell, CalendarHeart, ClipboardList, HeartPulse, Home, TrendingUp } from 'lucide-react';
+import { Activity, Bell, CalendarHeart, ClipboardList, Home, MessageSquare, TrendingUp } from 'lucide-react';
 import type * as React from 'react';
+import { EmergencySosButton } from '@/components/cardio/EmergencySosButton';
+import { TextSizeToggle } from '@/components/cardio/TextSizeToggle';
 import { AppShell, type NavItem } from '@/layouts/AppShell';
 
 interface PatientLayoutProps {
@@ -31,6 +33,12 @@ const patientNavigation: NavItem[] = [
         icon: <TrendingUp className="h-5 w-5" />,
     },
     {
+        label: 'Messagerie',
+        href: '/patient/messages',
+        matchPrefix: '/patient/messages',
+        icon: <MessageSquare className="h-5 w-5" />,
+    },
+    {
         label: 'Profil médical',
         href: '/patient/medical-profile',
         matchPrefix: '/patient/medical-profile',
@@ -59,6 +67,12 @@ export function PatientLayout({ unreadNotificationsCount = 0, children }: Patien
             mobileBottomNav={patientMobileBottomNav}
             notificationsHref="/patient/notifications"
             unreadNotificationsCount={unreadNotificationsCount}
+            headerActions={
+                <div className="flex items-center gap-2">
+                    <TextSizeToggle className="hidden sm:inline-flex" />
+                    <EmergencySosButton />
+                </div>
+            }
         >
             {children}
         </AppShell>

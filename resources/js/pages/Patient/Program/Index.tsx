@@ -29,6 +29,14 @@ interface PatientProgramProps {
         status_label: string;
         exercises: Array<{ id: number; name: string; duration_minutes: number }>;
     }>;
+    calendarSessions: Array<{
+        id: number;
+        title: string;
+        iso_date: string;
+        scheduled_date: string;
+        status: string;
+        status_label: string;
+    }>;
     history: Array<{
         id: number;
         title: string;
@@ -43,6 +51,7 @@ interface PatientProgramProps {
 export default function PatientProgramIndex({
     program,
     upcomingSessions,
+    calendarSessions,
     history,
     unreadNotificationsCount,
 }: PatientProgramProps) {
@@ -65,6 +74,7 @@ export default function PatientProgramIndex({
                 <Tabs defaultValue="upcoming">
                     <TabsList className="mb-5">
                         <TabsTrigger value="upcoming">Séances à réaliser ({upcomingSessions.length})</TabsTrigger>
+                        <TabsTrigger value="calendar">Calendrier ({calendarSessions.length})</TabsTrigger>
                         <TabsTrigger value="history">Historique ({history.length})</TabsTrigger>
                     </TabsList>
 
@@ -117,6 +127,34 @@ export default function PatientProgramIndex({
                                 </Card>
                             ))
                         )}
+                    </TabsContent>
+
+                    <TabsContent value="calendar">
+                        <Card className="p-5">
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                                {calendarSessions.map((item) => (
+                                    <Link
+                                        key={item.id}
+                                        href={`/patient/program/sessions/${item.id}`}
+                                        className={`flex flex-col justify-between gap-2 rounded-xl border p-4 transition hover:shadow-xs ${
+                                            item.status === 'completed'
+                                                ? 'border-green-200 bg-green-50/60'
+                                                : 'border-slate-200 bg-white hover:border-[#2563EB]'
+                                        }`}
+                                    >
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="text-xs font-bold text-[#123D73]">
+                                                {item.scheduled_date}
+                                            </span>
+                                            <Badge variant={item.status === 'completed' ? 'success' : 'secondary'}>
+                                                {item.status_label}
+                                            </Badge>
+                                        </div>
+                                        <p className="text-sm font-semibold text-[#172554]">{item.title}</p>
+                                    </Link>
+                                ))}
+                            </div>
+                        </Card>
                     </TabsContent>
 
                     <TabsContent value="history">

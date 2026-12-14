@@ -24,11 +24,14 @@ interface ProfileSettingsProps {
         first_name: string | null;
         last_name: string | null;
         name: string;
-        email: string;
+        username: string | null;
+        email: string | null;
         phone: string | null;
         email_verified_at: string | null;
         role: string | null;
         role_label: string | null;
+        two_factor_enabled: boolean;
+        two_factor_confirmed: boolean;
     };
     sessions: SessionItem[];
 }
@@ -49,7 +52,8 @@ export default function Settings({ profile, sessions }: ProfileSettingsProps) {
     const profileForm = useForm({
         first_name: profile.first_name ?? '',
         last_name: profile.last_name ?? '',
-        email: profile.email,
+        username: profile.username ?? '',
+        email: profile.email ?? '',
         phone: profile.phone ?? '',
     });
 
@@ -122,11 +126,23 @@ export default function Settings({ profile, sessions }: ProfileSettingsProps) {
                             </div>
 
                             <div className="space-y-1.5">
+                                <Label htmlFor="username">Nom d’utilisateur (connexion simplifiée)</Label>
+                                <Input
+                                    id="username"
+                                    value={profileForm.data.username}
+                                    onChange={(e) => profileForm.setData('username', e.target.value)}
+                                    placeholder="ex : j.dupont"
+                                />
+                                {profileForm.errors.username && (
+                                    <p className="text-xs text-[#DC2626]">{profileForm.errors.username}</p>
+                                )}
+                            </div>
+
+                            <div className="space-y-1.5">
                                 <Label htmlFor="email">Adresse e-mail</Label>
                                 <Input
                                     id="email"
                                     type="email"
-                                    required
                                     value={profileForm.data.email}
                                     onChange={(e) => profileForm.setData('email', e.target.value)}
                                 />
@@ -211,6 +227,42 @@ export default function Settings({ profile, sessions }: ProfileSettingsProps) {
                     </CardContent>
                 </Card>
             </div>
+
+            <Card className="mt-6">
+                <CardHeader>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                            <ShieldCheck className="h-5 w-5 text-[#2563EB]" />
+                            <CardTitle>Double authentification (2FA)</CardTitle>
+                        </div>
+                        <Badge variant={profile.two_factor_confirmed ? 'success' : 'secondary'}>
+                            {profile.two_factor_confirmed ? 'Activée' : 'Non activée'}
+                        </Badge>
+                    </div>
+                    <CardDescription>
+                        Renforcez la sécurité de votre compte médical avec une application d’authentification (TOTP).
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-wrap items-center gap-3">
+                    {!profile.two_factor_enabled ? (
+                        <Button
+                            type="button"
+                            onClick={() => router.post('/user/two-factor-authentication', {}, { preserveScroll: true })}
+                        >
+                            Activer la double authentification
+                        </Button>
+                    ) : (
+                        <Button
+                            type="button"
+                            variant="outline"
+                            className="text-[#DC2626] hover:bg-red-50 hover:text-[#DC2626]"
+                            onClick={() => router.delete('/user/two-factor-authentication', { preserveScroll: true })}
+                        >
+                            Désactiver la double authentification
+                        </Button>
+                    )}
+                </CardContent>
+            </Card>
 
             <Card className="mt-6">
                 <CardHeader>

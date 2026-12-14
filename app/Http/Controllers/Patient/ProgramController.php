@@ -73,6 +73,21 @@ class ProgramController extends Controller
             ])
             ->all();
 
+        $calendarSessions = $activeProgram
+            ? $activeProgram->scheduledSessions
+                ->sortBy('scheduled_date')
+                ->values()
+                ->map(fn (ScheduledSession $s): array => [
+                    'id' => $s->id,
+                    'title' => $s->title,
+                    'iso_date' => $s->scheduled_date->toDateString(),
+                    'scheduled_date' => $s->scheduled_date->format('d/m/Y'),
+                    'status' => $s->status?->value ?? 'scheduled',
+                    'status_label' => $s->status?->label() ?? 'Planifiée',
+                ])
+                ->all()
+            : [];
+
         return Inertia::render('Patient/Program/Index', [
             'program' => $activeProgram ? [
                 'id' => $activeProgram->id,
@@ -85,6 +100,7 @@ class ProgramController extends Controller
                 'ends_at' => $activeProgram->ends_at?->format('d/m/Y'),
             ] : null,
             'upcomingSessions' => $upcomingSessions,
+            'calendarSessions' => $calendarSessions,
             'history' => $history,
             'unreadNotificationsCount' => $user->unreadNotifications()->count(),
         ]);

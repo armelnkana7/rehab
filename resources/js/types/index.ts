@@ -3,10 +3,19 @@ export type UserRole = 'super_admin' | 'admin' | 'cardiologist' | 'patient';
 export interface AuthUser {
     id: number;
     name: string;
-    email: string;
+    username?: string | null;
+    email: string | null;
+    phone?: string | null;
     email_verified_at: string | null;
     roles: UserRole[];
     permissions: string[];
+}
+
+export interface EmergencyContext {
+    emergency_contact_name: string | null;
+    emergency_contact_phone: string | null;
+    cardiologist_name: string | null;
+    cardiologist_phone: string | null;
 }
 
 export interface FlashMessages {
@@ -21,6 +30,7 @@ export interface SharedPageProps {
     auth: {
         user: AuthUser | null;
     };
+    emergencyContext?: EmergencyContext | null;
     flash: FlashMessages;
     [key: string]: unknown;
 }

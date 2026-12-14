@@ -85,7 +85,7 @@ export default function SessionRunner({ session, unreadNotificationsCount }: Ses
                     <AlertTitle>Consigne de sécurité</AlertTitle>
                     <AlertDescription>
                         Arrêtez immédiatement l’exercice en cas de douleur thoracique, vertige, malaise ou
-                        essoufflement anormal. En cas d’urgence, appelez le <strong>15</strong>.
+                        essoufflement anormal. En cas d’urgence, appelez le <strong>119 (SAMU Cameroun)</strong>.
                     </AlertDescription>
                 </div>
             </Alert>

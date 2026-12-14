@@ -47,6 +47,7 @@ interface AppShellProps {
     mobileBottomNav?: NavItem[];
     notificationsHref?: string;
     unreadNotificationsCount?: number;
+    headerActions?: ReactNode;
     children: ReactNode;
 }
 
@@ -69,6 +70,7 @@ export function AppShell({
     mobileBottomNav,
     notificationsHref,
     unreadNotificationsCount = 0,
+    headerActions,
     children,
 }: AppShellProps) {
     const page = usePage<SharedPageProps>();
@@ -324,6 +326,7 @@ export function AppShell({
                         </div>
 
                         <div className="flex items-center gap-2 sm:gap-3">
+                            {headerActions}
                             {notificationsHref && (
                                 <Link
                                     href={notificationsHref}

@@ -6,6 +6,7 @@ use App\Enums\SymptomSeverity;
 use App\Enums\VitalSignContext;
 use App\Http\Controllers\Controller;
 use App\Models\DailyHealthMetric;
+use App\Models\MedicationLog;
 use App\Models\Symptom;
 use App\Models\SymptomLog;
 use App\Models\VitalSign;
@@ -55,8 +56,29 @@ class DailyTrackingController extends Controller
             })
             ->all();
 
+        $todayDate = now()->toDateString();
+        $patient->loadMissing('medicalRecord.treatmentRecords');
+        $todayLogs = MedicationLog::query()
+            ->where('patient_profile_id', $patient->id)
+            ->whereDate('logged_date', $todayDate)
+            ->get()
+            ->keyBy('treatment_record_id');
+
+        $medications = ($patient->medicalRecord?->treatmentRecords ?? collect())
+            ->where('is_active', true)
+            ->values()
+            ->map(fn ($t): array => [
+                'id' => $t->id,
+                'medication_name' => $t->medication_name,
+                'dosage' => $t->dosage,
+                'frequency' => $t->frequency,
+                'taken_today' => (bool) ($todayLogs->get($t->id)?->taken ?? false),
+            ])
+            ->all();
+
         return Inertia::render('Patient/DailyTracking/Index', [
-            'todayDate' => now()->toDateString(),
+            'todayDate' => $todayDate,
+            'medications' => $medications,
             'symptoms' => Symptom::query()
                 ->where('is_active', true)
                 ->orderByDesc('is_critical_by_default')

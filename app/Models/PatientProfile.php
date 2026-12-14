@@ -118,4 +118,14 @@ class PatientProfile extends Model
     {
         return $this->hasMany(MedicalDocument::class);
     }
+
+    public function messages(): HasMany
+    {
+        return $this->hasMany(Message::class);
+    }
+
+    public function medicationLogs(): HasMany
+    {
+        return $this->hasMany(MedicationLog::class);
+    }
 }

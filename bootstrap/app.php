@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsurePatientConsentAccepted;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
@@ -26,6 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
             'role_or_permission' => RoleOrPermissionMiddleware::class,
+            'patient.consent' => EnsurePatientConsentAccepted::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -1,5 +1,5 @@
-import { Head, useForm } from '@inertiajs/react';
-import { Activity, AlertTriangle, Save } from 'lucide-react';
+import { Head, router, useForm } from '@inertiajs/react';
+import { Activity, AlertTriangle, CheckCircle2, Pill, Save } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { Badge } from '@/components/ui/badge';
@@ -14,6 +14,13 @@ import { PatientLayout } from '@/layouts/PatientLayout';
 
 interface DailyTrackingProps {
     todayDate: string;
+    medications: Array<{
+        id: number;
+        medication_name: string;
+        dosage: string;
+        frequency: string;
+        taken_today: boolean;
+    }>;
     symptoms: Array<{ id: number; name: string; is_critical_by_default: boolean }>;
     recentMetrics: Array<{
         id: number;
@@ -34,6 +41,7 @@ interface DailyTrackingProps {
 
 export default function DailyTrackingIndex({
     todayDate,
+    medications,
     symptoms,
     recentMetrics,
     unreadNotificationsCount,
@@ -75,8 +83,58 @@ export default function DailyTrackingIndex({
 
             <PageHeader
                 title="Mon suivi quotidien"
-                description="Renseignez chaque jour votre poids, vos constantes et votre ressenti."
+                description="Renseignez chaque jour votre poids, vos constantes, vos traitements et votre ressenti."
             />
+
+            {medications.length > 0 && (
+                <Card className="mb-6">
+                    <CardHeader className="pb-3">
+                        <div className="flex items-center gap-2.5">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#EFF6FF] to-[#DBEAFE] text-[#2563EB]">
+                                <Pill className="h-4 w-4" />
+                            </div>
+                            <div>
+                                <CardTitle>Mon pilulier du jour</CardTitle>
+                                <CardDescription>Cochez chaque médicament pris aujourd’hui.</CardDescription>
+                            </div>
+                        </div>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                            {medications.map((med) => (
+                                <button
+                                    key={med.id}
+                                    type="button"
+                                    onClick={() =>
+                                        router.post(
+                                            `/patient/medications/${med.id}/toggle`,
+                                            { date: todayDate },
+                                            { preserveScroll: true },
+                                        )
+                                    }
+                                    className={`flex min-h-[72px] cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-all ${
+                                        med.taken_today
+                                            ? 'border-green-300 bg-green-50/70 text-green-950'
+                                            : 'border-slate-200 bg-white hover:border-[#60A5FA]'
+                                    }`}
+                                >
+                                    <div className="min-w-0">
+                                        <p className="truncate text-sm font-semibold">
+                                            {med.medication_name} {med.dosage}
+                                        </p>
+                                        <p className="truncate text-xs text-[#64748B]">{med.frequency}</p>
+                                    </div>
+                                    <CheckCircle2
+                                        className={`h-5 w-5 shrink-0 ${
+                                            med.taken_today ? 'text-[#16A34A]' : 'text-slate-300'
+                                        }`}
+                                    />
+                                </button>
+                            ))}
+                        </div>
+                    </CardContent>
+                </Card>
+            )}
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <Card className="lg:col-span-2">

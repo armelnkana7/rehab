@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
@@ -18,20 +19,23 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, HasRoles, LogsActivity, Notifiable, SoftDeletes;
+    use HasApiTokens, HasFactory, HasRoles, LogsActivity, Notifiable, SoftDeletes, TwoFactorAuthenticatable;
 
     /**
      * @var list<string>
      */
     protected $fillable = [
         'name',
+        'username',
         'first_name',
         'last_name',
         'email',
         'phone',
+        'phone_normalized',
         'password',
         'is_active',
         'last_login_at',
+        'consent_accepted_at',
     ];
 
     /**
@@ -44,6 +48,34 @@ class User extends Authenticatable implements MustVerifyEmail
         'two_factor_recovery_codes',
     ];
 
+    protected static function booted(): void
+    {
+        static::saving(function (User $user): void {
+            if ($user->username !== null) {
+                $trimmed = strtolower(trim($user->username));
+                $user->username = $trimmed !== '' ? $trimmed : null;
+            }
+
+            if ($user->email !== null) {
+                $trimmedEmail = strtolower(trim($user->email));
+                $user->email = $trimmedEmail !== '' ? $trimmedEmail : null;
+            }
+
+            $user->phone_normalized = self::normalizePhone($user->phone);
+        });
+    }
+
+    public static function normalizePhone(?string $phone): ?string
+    {
+        if ($phone === null || trim($phone) === '') {
+            return null;
+        }
+
+        $cleaned = preg_replace('/[^0-9+]/', '', $phone);
+
+        return $cleaned !== '' ? $cleaned : null;
+    }
+
     /**
      * @return array<string, string>
      */
@@ -52,6 +84,7 @@ class User extends Authenticatable implements MustVerifyEmail
         return [
             'email_verified_at' => 'datetime',
             'last_login_at' => 'datetime',
+            'consent_accepted_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
         ];
@@ -60,7 +93,7 @@ class User extends Authenticatable implements MustVerifyEmail
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logOnly(['name', 'email', 'is_active'])
+            ->logOnly(['name', 'username', 'email', 'is_active'])
             ->logOnlyDirty()
             ->dontSubmitEmptyLogs();
     }

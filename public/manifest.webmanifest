@@ -1,0 +1,19 @@
+{
+    "name": "Cardio Rehab — Réadaptation Cardiovasculaire",
+    "short_name": "Cardio Rehab",
+    "description": "Accompagnement médical de réadaptation cardiovasculaire à domicile.",
+    "start_url": "/dashboard",
+    "display": "standalone",
+    "background_color": "#F5F8FD",
+    "theme_color": "#2563EB",
+    "lang": "fr",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}

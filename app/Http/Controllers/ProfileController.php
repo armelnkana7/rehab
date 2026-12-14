@@ -39,11 +39,14 @@ class ProfileController extends Controller
                 'first_name' => $user->first_name,
                 'last_name' => $user->last_name,
                 'name' => $user->name,
+                'username' => $user->username,
                 'email' => $user->email,
                 'phone' => $user->phone,
                 'email_verified_at' => $user->email_verified_at?->toIso8601String(),
                 'role' => $user->primaryRole()?->value,
                 'role_label' => $user->primaryRole()?->label(),
+                'two_factor_enabled' => $user->two_factor_secret !== null,
+                'two_factor_confirmed' => $user->two_factor_confirmed_at !== null,
             ],
             'sessions' => $sessions,
         ]);
@@ -56,17 +59,20 @@ class ProfileController extends Controller
         $validated = $request->validate([
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'username' => ['nullable', 'string', 'max:80', Rule::unique('users', 'username')->ignore($user->id)],
+            'email' => ['nullable', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id), 'required_without_all:username,phone'],
             'phone' => ['nullable', 'string', 'max:30'],
         ]);
 
-        $emailChanged = strtolower($validated['email']) !== strtolower($user->email);
+        $nextEmail = ! empty($validated['email']) ? strtolower($validated['email']) : null;
+        $emailChanged = $nextEmail !== ($user->email ? strtolower($user->email) : null);
 
         $user->forceFill([
             'first_name' => $validated['first_name'],
             'last_name' => $validated['last_name'],
             'name' => trim($validated['first_name'].' '.$validated['last_name']),
-            'email' => strtolower($validated['email']),
+            'username' => $validated['username'] ?? null,
+            'email' => $nextEmail,
             'phone' => $validated['phone'] ?? null,
             'email_verified_at' => $emailChanged ? null : $user->email_verified_at,
         ])->save();

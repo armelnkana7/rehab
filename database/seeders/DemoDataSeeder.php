@@ -23,6 +23,7 @@ use App\Models\Exercise;
 use App\Models\ExerciseSession;
 use App\Models\MedicalNote;
 use App\Models\MedicalRecord;
+use App\Models\Message;
 use App\Models\PatientAlert;
 use App\Models\PatientProfile;
 use App\Models\RehabilitationPhase;
@@ -39,29 +40,44 @@ class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
-        $establishment = Establishment::updateOrCreate(
-            ['code' => 'CHU-CARDIO-01'],
+        $hgy = Establishment::updateOrCreate(
+            ['code' => 'HGY-CARDIO-01'],
             [
-                'name' => 'Institut Cœur & Réadaptation Paris-Centre',
-                'address' => '42 Avenue de la République',
-                'city' => 'Paris',
-                'postal_code' => '75011',
-                'phone' => '01 42 68 50 00',
-                'email' => 'contact@institut-cardiorehab.fr',
+                'name' => 'Hôpital Général de Yaoundé — Service de Cardiologie',
+                'address' => 'Quartier Ngousso, BP 5408',
+                'city' => 'Yaoundé',
+                'postal_code' => '00237',
+                'phone' => '+237 222 21 20 18',
+                'email' => 'cardio@hgy-rehab.cm',
+                'is_active' => true,
+            ],
+        );
+
+        $hgd = Establishment::updateOrCreate(
+            ['code' => 'HGD-CARDIO-02'],
+            [
+                'name' => 'Hôpital Général de Douala — Unité de Réadaptation Cardiaque',
+                'address' => 'Quartier Beedi, BP 4856',
+                'city' => 'Douala',
+                'postal_code' => '00237',
+                'phone' => '+237 233 37 01 44',
+                'email' => 'cardio@hgd-rehab.cm',
                 'is_active' => true,
             ],
         );
 
         // Super Admin
         $superAdmin = User::updateOrCreate(
-            ['email' => 'admin@cardiorehab.fr'],
+            ['email' => 'admin@cardiorehab.cm'],
             [
-                'name' => 'Claire Moreau',
-                'first_name' => 'Claire',
-                'last_name' => 'Moreau',
-                'phone' => '06 10 20 30 40',
-                'password' => Hash::make('Password123!'),
+                'name' => 'Aline Nkomo',
+                'username' => 'admin',
+                'first_name' => 'Aline',
+                'last_name' => 'Nkomo',
+                'phone' => '+237 699 12 34 56',
+                'password' => Hash::make('password'),
                 'email_verified_at' => now(),
+                'consent_accepted_at' => now(),
                 'is_active' => true,
             ],
         );
@@ -69,14 +85,16 @@ class DemoDataSeeder extends Seeder
 
         // Cardiologue référent
         $cardioUser = User::updateOrCreate(
-            ['email' => 'cardiologue@cardiorehab.fr'],
+            ['email' => 'cardiologue@cardiorehab.cm'],
             [
-                'name' => 'Dr Marc Laurent',
-                'first_name' => 'Marc',
-                'last_name' => 'Laurent',
-                'phone' => '06 22 33 44 55',
-                'password' => Hash::make('Password123!'),
+                'name' => 'Dr Alain Mbarga',
+                'username' => 'dr.mbarga',
+                'first_name' => 'Alain',
+                'last_name' => 'Mbarga',
+                'phone' => '+237 677 45 89 10',
+                'password' => Hash::make('password'),
                 'email_verified_at' => now(),
+                'consent_accepted_at' => now(),
                 'is_active' => true,
             ],
         );
@@ -85,25 +103,27 @@ class DemoDataSeeder extends Seeder
         $cardiologist = CardiologistProfile::updateOrCreate(
             ['user_id' => $cardioUser->id],
             [
-                'establishment_id' => $establishment->id,
-                'rpps_number' => '10004567891',
+                'establishment_id' => $hgy->id,
+                'rpps_number' => 'ONMC-CM-2048',
                 'specialty' => 'Cardiologie & Réadaptation cardiovasculaire',
                 'title' => 'Dr',
-                'bio' => 'Cardiologue spécialisé dans la télé-réadaptation de l’insuffisance cardiaque chronique.',
+                'bio' => 'Cardiologue à l’Hôpital Général de Yaoundé, spécialisé dans le télésuivi de l’insuffisance cardiaque chronique.',
                 'max_patients' => 80,
             ],
         );
 
-        // Patient démo principal
+        // Patient démo principal (Yaoundé)
         $patientUser = User::updateOrCreate(
-            ['email' => 'patient@cardiorehab.fr'],
+            ['email' => 'patient@cardiorehab.cm'],
             [
-                'name' => 'Jean Dupont',
-                'first_name' => 'Jean',
-                'last_name' => 'Dupont',
-                'phone' => '06 45 67 89 01',
-                'password' => Hash::make('Password123!'),
+                'name' => 'Samuel Kamga',
+                'username' => 's.kamga',
+                'first_name' => 'Samuel',
+                'last_name' => 'Kamga',
+                'phone' => '+237 690 34 56 78',
+                'password' => Hash::make('password'),
                 'email_verified_at' => now(),
+                'consent_accepted_at' => now(),
                 'is_active' => true,
             ],
         );
@@ -113,14 +133,14 @@ class DemoDataSeeder extends Seeder
             ['user_id' => $patientUser->id],
             [
                 'cardiologist_profile_id' => $cardiologist->id,
-                'establishment_id' => $establishment->id,
-                'date_of_birth' => '1958-04-16',
+                'establishment_id' => $hgy->id,
+                'date_of_birth' => '1959-06-14',
                 'gender' => Gender::Male,
-                'height_cm' => 174,
-                'baseline_weight_kg' => 78.5,
-                'emergency_contact_name' => 'Marie Dupont (Épouse)',
-                'emergency_contact_phone' => '06 45 67 89 02',
-                'address' => '18 Rue des Lilas, 75011 Paris',
+                'height_cm' => 176,
+                'baseline_weight_kg' => 81.5,
+                'emergency_contact_name' => 'Clarisse Kamga (Épouse)',
+                'emergency_contact_phone' => '+237 691 22 33 44',
+                'address' => 'Quartier Bastos, Yaoundé',
                 'enrollment_date' => now()->subWeeks(3)->toDateString(),
                 'status' => PatientStatus::Active,
             ],
@@ -135,10 +155,10 @@ class DemoDataSeeder extends Seeder
                 'resting_hr_target_min' => 55,
                 'resting_hr_target_max' => 75,
                 'exercise_hr_max' => 115,
-                'medical_history' => 'Insuffisance cardiaque ischémique stabilisée, HTA contrôlée.',
-                'surgical_history' => 'Angioplastie IVA (2024).',
+                'medical_history' => 'Cardiopathie hypertensive et ischémique stabilisée, HTA suivie à l’HGY.',
+                'surgical_history' => 'Aucun antécédent chirurgical cardiaque.',
                 'allergies' => 'Aucune allergie médicamenteuse connue.',
-                'risk_factors' => 'Ancien tabagisme sevré, dyslipidémie traitée.',
+                'risk_factors' => 'Hypertension artérielle ancienne, sédentarité en cours de correction.',
                 'updated_by' => $cardioUser->id,
             ],
         );
@@ -148,7 +168,7 @@ class DemoDataSeeder extends Seeder
                 'medical_record_id' => $medicalRecord->id,
                 'icd10_code' => 'I50.1',
                 'title' => 'Insuffisance ventriculaire gauche chronique (HFrEF)',
-                'description' => 'Stabilisée sous quadrithérapie optimale, FEVG 38%.',
+                'description' => 'Stabilisée sous traitement de fond optimal, FEVG 38%.',
                 'diagnosed_at' => now()->subMonths(6)->toDateString(),
                 'is_primary' => true,
                 'status' => 'chronic',
@@ -159,9 +179,9 @@ class DemoDataSeeder extends Seeder
         if ($medicalRecord->treatmentRecords()->count() === 0) {
             $treatments = [
                 ['medication_name' => 'Bisoprolol', 'dosage' => '5 mg', 'frequency' => '1 fois / jour (matin)', 'instructions' => 'À prendre au petit-déjeuner.'],
-                ['medication_name' => 'Sacubitril / Valsartan', 'dosage' => '49/51 mg', 'frequency' => '2 fois / jour (matin et soir)', 'instructions' => 'Surveiller la pression artérielle.'],
-                ['medication_name' => 'Dapagliflozine', 'dosage' => '10 mg', 'frequency' => '1 fois / jour (matin)', 'instructions' => 'Hydratation régulière selon consigne.'],
-                ['medication_name' => 'Furosémide', 'dosage' => '40 mg', 'frequency' => '1 fois / jour (matin)', 'instructions' => 'Diurétique — pesée quotidienne recommandée.'],
+                ['medication_name' => 'Ramipril', 'dosage' => '5 mg', 'frequency' => '1 fois / jour (matin)', 'instructions' => 'Surveiller la pression artérielle régulièrement.'],
+                ['medication_name' => 'Spironolactone', 'dosage' => '25 mg', 'frequency' => '1 fois / jour (matin)', 'instructions' => 'Contrôle ionogramme selon ordonnance.'],
+                ['medication_name' => 'Furosémide', 'dosage' => '40 mg', 'frequency' => '1 fois / jour (matin)', 'instructions' => 'Diurétique — pesée matinale recommandée.'],
             ];
 
             foreach ($treatments as $treatment) {
@@ -179,8 +199,8 @@ class DemoDataSeeder extends Seeder
                 'patient_profile_id' => $patient->id,
                 'cardiologist_profile_id' => $cardiologist->id,
                 'title' => 'Programme de réadaptation cardiaque — Phase initiale',
-                'description' => 'Reprise progressive de l’activité aérobie et renforcement doux à domicile sur 8 semaines.',
-                'objectives' => 'Améliorer la distance de marche, stabiliser le poids et maintenir un Borg entre 11 et 13.',
+                'description' => 'Reprise progressive de la marche matinale et exercices respiratoires à domicile sur 8 semaines.',
+                'objectives' => 'Améliorer la tolérance à l’effort, stabiliser le poids et maintenir un Borg entre 11 et 13.',
                 'duration_weeks' => 8,
                 'sessions_per_week' => 3,
                 'starts_at' => now()->subWeeks(2)->toDateString(),
@@ -201,7 +221,6 @@ class DemoDataSeeder extends Seeder
 
             $exercises = Exercise::query()->get();
 
-            // 3 séances passées terminées + 1 séance aujourd'hui + 2 séances à venir
             $offsets = [-6, -4, -2, 0, 2, 4];
             foreach ($offsets as $index => $dayOffset) {
                 $isPast = $dayOffset < 0;
@@ -211,12 +230,12 @@ class DemoDataSeeder extends Seeder
                     'rehabilitation_program_id' => $program->id,
                     'rehabilitation_phase_id' => $phase1->id,
                     'patient_profile_id' => $patient->id,
-                    'title' => 'Séance '.($index + 1).' — Endurance & Respiration',
+                    'title' => 'Séance ' . ($index + 1) . ' — Marche & Respiration',
                     'scheduled_date' => $sessionDate->toDateString(),
-                    'scheduled_time' => '10:00:00',
+                    'scheduled_time' => '07:30:00',
                     'estimated_duration_minutes' => 30,
                     'target_intensity' => ExerciseIntensity::Light,
-                    'instructions' => 'Prenez votre fréquence cardiaque au repos avant de démarrer. Respectez une zone de Borg entre 11 et 13.',
+                    'instructions' => 'Privilégiez la fraîcheur du matin. Prenez votre pouls au repos avant de démarrer et restez entre Borg 11 et 13.',
                     'status' => $isPast ? SessionStatus::Completed : SessionStatus::Scheduled,
                 ]);
 
@@ -234,12 +253,12 @@ class DemoDataSeeder extends Seeder
                     ExerciseSession::create([
                         'scheduled_session_id' => $scheduled->id,
                         'patient_profile_id' => $patient->id,
-                        'started_at' => $sessionDate->copy()->setTime(10, 5),
-                        'completed_at' => $sessionDate->copy()->setTime(10, 35),
+                        'started_at' => $sessionDate->copy()->setTime(7, 35),
+                        'completed_at' => $sessionDate->copy()->setTime(8, 5),
                         'actual_duration_seconds' => 1800,
                         'borg_score' => 12 + ($index % 2),
                         'perceived_difficulty' => 'mild',
-                        'patient_notes' => 'Bonne tolérance générale, récupération rapide.',
+                        'patient_notes' => 'Bonne tolérance matinale, récupération rapide.',
                         'pre_session_hr' => 66,
                         'post_session_hr' => 94,
                         'status' => SessionStatus::Completed,
@@ -248,12 +267,11 @@ class DemoDataSeeder extends Seeder
             }
         }
 
-        // Suivi quotidien des 7 derniers jours
         if ($patient->dailyHealthMetrics()->count() === 0) {
-            $weights = [78.4, 78.3, 78.5, 78.2, 78.4, 78.6, 78.5];
+            $weights = [81.4, 81.3, 81.5, 81.2, 81.4, 81.6, 81.5];
             $hrs = [66, 68, 65, 67, 64, 69, 66];
-            $systolics = [122, 124, 120, 125, 118, 126, 121];
-            $diastolics = [74, 76, 72, 75, 72, 78, 74];
+            $systolics = [124, 126, 122, 125, 120, 126, 122];
+            $diastolics = [76, 78, 74, 76, 72, 78, 75];
 
             foreach ($weights as $idx => $weight) {
                 $day = now()->subDays(6 - $idx);
@@ -265,13 +283,13 @@ class DemoDataSeeder extends Seeder
                     'dyspnea_level' => 2,
                     'edema_present' => false,
                     'medication_taken' => true,
-                    'observations' => 'Journée calme, bonne nuit de sommeil.',
+                    'observations' => 'Bonne nuit de sommeil, traitement pris au petit-déjeuner.',
                 ]);
 
                 VitalSign::create([
                     'patient_profile_id' => $patient->id,
                     'daily_health_metric_id' => $metric->id,
-                    'recorded_at' => $day->copy()->setTime(8, 30),
+                    'recorded_at' => $day->copy()->setTime(7, 15),
                     'heart_rate_bpm' => $hrs[$idx],
                     'systolic_bp' => $systolics[$idx],
                     'diastolic_bp' => $diastolics[$idx],
@@ -286,20 +304,83 @@ class DemoDataSeeder extends Seeder
                 'patient_profile_id' => $patient->id,
                 'author_id' => $cardioUser->id,
                 'title' => 'Recommandation — Poursuite du programme',
-                'content' => 'Très bonne observance sur les 2 premières semaines. Maintenez la marche quotidienne de 20 minutes en restant dans la zone de Borg 11 à 13.',
+                'content' => 'Excellente observance sur ces deux semaines M. Kamga. Poursuivez la marche matinale de 20 minutes en évitant les heures chaudes et limitez le sel dans les repas.',
                 'category' => MedicalNoteCategory::Recommendation,
                 'is_visible_to_patient' => true,
             ]);
         }
 
-        if ($patient->alerts()->count() === 0) {
-            PatientAlert::create([
+        if ($patient->messages()->count() === 0) {
+            Message::create([
                 'patient_profile_id' => $patient->id,
+                'sender_id' => $cardioUser->id,
+                'body' => 'Bonjour M. Kamga, bienvenue sur Cardio Rehab. N’hésitez pas à m’écrire ici si vous avez une question sur vos séances ou votre traitement.',
+                'read_at' => now(),
+            ]);
+            Message::create([
+                'patient_profile_id' => $patient->id,
+                'sender_id' => $patientUser->id,
+                'body' => 'Merci Docteur Mbarga ! J’ai bien démarré les marches du matin et je me sens déjà moins essoufflé.',
+            ]);
+        }
+
+        // Deuxième patiente démo (Douala) avec une alerte clinique ouverte pour la démo cardiologue
+        $patient2User = User::updateOrCreate(
+            ['email' => 'mfotso@cardiorehab.cm'],
+            [
+                'name' => 'Marie-Claire Fotso',
+                'username' => 'm.fotso',
+                'first_name' => 'Marie-Claire',
+                'last_name' => 'Fotso',
+                'phone' => '+237 675 88 12 34',
+                'password' => Hash::make('Password123!'),
+                'email_verified_at' => now(),
+                'consent_accepted_at' => now(),
+                'is_active' => true,
+            ],
+        );
+        $patient2User->syncRoles([UserRole::Patient->value]);
+
+        $patient2 = PatientProfile::updateOrCreate(
+            ['user_id' => $patient2User->id],
+            [
                 'cardiologist_profile_id' => $cardiologist->id,
-                'type' => AlertType::Manual,
-                'priority' => AlertPriority::Low,
-                'title' => 'Bilan intermédiaire à planifier',
-                'message' => 'Prévoir un point téléconsultation à l’issue de la semaine 4 pour ajuster l’intensité.',
+                'establishment_id' => $hgd->id,
+                'date_of_birth' => '1963-11-08',
+                'gender' => Gender::Female,
+                'height_cm' => 165,
+                'baseline_weight_kg' => 72.0,
+                'emergency_contact_name' => 'Paul Fotso (Fils)',
+                'emergency_contact_phone' => '+237 674 11 22 33',
+                'address' => 'Quartier Bonapriso, Douala',
+                'enrollment_date' => now()->subWeeks(2)->toDateString(),
+                'status' => PatientStatus::Active,
+            ],
+        );
+
+        MedicalRecord::updateOrCreate(
+            ['patient_profile_id' => $patient2->id],
+            [
+                'heart_failure_type' => HeartFailureType::HfMref,
+                'lvef_percentage' => 44.0,
+                'nyha_class' => NyhaClass::ClassIII,
+                'resting_hr_target_min' => 58,
+                'resting_hr_target_max' => 78,
+                'exercise_hr_max' => 110,
+                'medical_history' => 'Insuffisance cardiaque post-HTA, diabète de type 2 équilibré.',
+                'allergies' => 'Aucune allergie connue.',
+                'updated_by' => $cardioUser->id,
+            ],
+        );
+
+        if ($patient2->alerts()->count() === 0) {
+            PatientAlert::create([
+                'patient_profile_id' => $patient2->id,
+                'cardiologist_profile_id' => $cardiologist->id,
+                'type' => AlertType::WeightGain,
+                'priority' => AlertPriority::High,
+                'title' => 'Prise de poids rapide détectée',
+                'message' => 'Prise de poids de +2.3 kg en 48h (72.0 kg → 74.3 kg) avec léger gonflement des chevilles. Téléconsultation conseillée.',
                 'status' => AlertStatus::Open,
             ]);
         }

@@ -4,10 +4,12 @@ use App\Http\Controllers\Cardiologist\AlertController;
 use App\Http\Controllers\Cardiologist\DashboardController;
 use App\Http\Controllers\Cardiologist\DocumentController;
 use App\Http\Controllers\Cardiologist\MedicalRecordController;
+use App\Http\Controllers\Cardiologist\MessageController;
 use App\Http\Controllers\Cardiologist\NoteController;
 use App\Http\Controllers\Cardiologist\NotificationController;
 use App\Http\Controllers\Cardiologist\PatientController;
 use App\Http\Controllers\Cardiologist\ProgramController;
+use App\Http\Controllers\Cardiologist\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified', 'role:cardiologist'])
@@ -19,6 +21,8 @@ Route::middleware(['auth', 'verified', 'role:cardiologist'])
         Route::get('/patients', [PatientController::class, 'index'])->name('patients.index');
         Route::post('/patients', [PatientController::class, 'store'])->name('patients.store');
         Route::get('/patients/{patient}', [PatientController::class, 'show'])->name('patients.show');
+        Route::get('/patients/{patient}/report', [ReportController::class, 'show'])->name('patients.report');
+        Route::post('/patients/{patient}/messages', [MessageController::class, 'store'])->name('patients.messages.store');
         Route::put('/patients/{patient}', [PatientController::class, 'update'])->name('patients.update');
 
         Route::put('/patients/{patient}/medical-record', [MedicalRecordController::class, 'update'])

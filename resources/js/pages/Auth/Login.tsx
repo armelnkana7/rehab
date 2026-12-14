@@ -43,17 +43,17 @@ export default function Login({ canResetPassword, canRegister, status }: LoginPr
 
             <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="space-y-1.5">
-                    <Label htmlFor="email">Adresse e-mail</Label>
+                    <Label htmlFor="email">E-mail, nom d’utilisateur ou téléphone</Label>
                     <div className="relative">
                         <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
                         <Input
                             id="email"
-                            type="email"
+                            type="text"
                             autoComplete="username"
                             required
                             value={data.email}
                             onChange={(e) => setData('email', e.target.value)}
-                            placeholder="nom@exemple.fr"
+                            placeholder="s.kamga, patient@cardiorehab.cm ou +237 690 34 56 78"
                             className="pl-10"
                         />
                     </div>

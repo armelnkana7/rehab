@@ -37,6 +37,10 @@ class MedicalRecord extends Model
             'heart_failure_type' => HeartFailureType::class,
             'nyha_class' => NyhaClass::class,
             'lvef_percentage' => 'decimal:1',
+            'medical_history' => 'encrypted',
+            'surgical_history' => 'encrypted',
+            'allergies' => 'encrypted',
+            'risk_factors' => 'encrypted',
         ];
     }
 

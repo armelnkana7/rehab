@@ -1,4 +1,4 @@
-import { Head, router, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
 import {
     Activity,
     AlertTriangle,
@@ -6,7 +6,9 @@ import {
     FileText,
     HeartPulse,
     Plus,
+    Printer,
     Save,
+    Send,
     Trash2,
     Upload,
 } from 'lucide-react';
@@ -169,6 +171,13 @@ interface PatientShowProps {
         has_file: boolean;
         download_url: string | null;
     }>;
+    messages: Array<{
+        id: number;
+        body: string;
+        sender_name: string;
+        is_mine: boolean;
+        created_at: string | null;
+    }>;
     charts: {
         metrics: Array<{ date: string; weight: number | null; fatigue: number | null; dyspnea: number | null }>;
         vitals: Array<{ date: string; hr: number | null; systolic: number | null; diastolic: number | null }>;
@@ -194,6 +203,7 @@ export default function PatientShow({
     alerts,
     notes,
     documents,
+    messages,
     charts,
     catalog,
 }: PatientShowProps) {
@@ -235,6 +245,10 @@ export default function PatientShow({
         content: '',
         category: 'clinical',
         is_visible_to_patient: false,
+    });
+
+    const messageForm = useForm({
+        body: '',
     });
 
     const docForm = useForm<{
@@ -279,6 +293,12 @@ export default function PatientShow({
                 ]}
                 actions={
                     <div className="flex flex-wrap items-center gap-2">
+                        <Button asChild variant="outline" size="sm">
+                            <Link href={`/cardiologist/patients/${patient.id}/report`}>
+                                <Printer className="h-4 w-4" />
+                                Bilan PDF (30j)
+                            </Link>
+                        </Button>
                         <Badge variant={patient.status === 'active' ? 'success' : 'secondary'}>
                             {patient.status_label}
                         </Badge>
@@ -301,6 +321,7 @@ export default function PatientShow({
                     <TabsTrigger value="alerts">8. Alertes ({openAlertsCount})</TabsTrigger>
                     <TabsTrigger value="documents">9. Documents ({documents.length})</TabsTrigger>
                     <TabsTrigger value="notes">10. Notes ({notes.length})</TabsTrigger>
+                    <TabsTrigger value="messages">11. Messages ({messages.length})</TabsTrigger>
                 </TabsList>
 
                 {/* 1. VUE GÉNÉRALE */}
@@ -1129,6 +1150,68 @@ export default function PatientShow({
                             </Card>
                         ))}
                     </div>
+                </TabsContent>
+
+                {/* 11. MESSAGERIE SÉCURISÉE */}
+                <TabsContent value="messages">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Messagerie sécurisée avec {patient.name}</CardTitle>
+                            <CardDescription>Échanges chiffrés de bout en base entre médecin et patient.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            <div className="max-h-96 space-y-3 overflow-y-auto pr-1">
+                                {messages.length === 0 ? (
+                                    <p className="py-6 text-center text-sm text-[#64748B]">
+                                        Aucun message échangé pour le moment.
+                                    </p>
+                                ) : (
+                                    messages.map((msg) => (
+                                        <div
+                                            key={msg.id}
+                                            className={`flex flex-col ${msg.is_mine ? 'items-end' : 'items-start'}`}
+                                        >
+                                            <div
+                                                className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm ${
+                                                    msg.is_mine
+                                                        ? 'cr-gradient-hero text-white'
+                                                        : 'border border-slate-200 bg-[#F8FAFC] text-[#172554]'
+                                                }`}
+                                            >
+                                                <p className="whitespace-pre-line">{msg.body}</p>
+                                            </div>
+                                            <span className="mt-1 text-[11px] text-[#64748B]">
+                                                {msg.sender_name} • {msg.created_at}
+                                            </span>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+
+                            <form
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    messageForm.post(`/cardiologist/patients/${patient.id}/messages`, {
+                                        preserveScroll: true,
+                                        onSuccess: () => messageForm.reset(),
+                                    });
+                                }}
+                                className="flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row"
+                            >
+                                <Textarea
+                                    required
+                                    value={messageForm.data.body}
+                                    onChange={(e) => messageForm.setData('body', e.target.value)}
+                                    placeholder="Répondre au patient..."
+                                    className="min-h-[60px] flex-1"
+                                />
+                                <Button type="submit" disabled={messageForm.processing} className="self-end">
+                                    <Send className="h-4 w-4" />
+                                    Envoyer
+                                </Button>
+                            </form>
+                        </CardContent>
+                    </Card>
                 </TabsContent>
             </Tabs>
         </CardiologistLayout>

@@ -58,7 +58,25 @@ class FortifyServiceProvider extends ServiceProvider
         ]));
 
         Fortify::authenticateUsing(function (Request $request): ?User {
-            $user = User::query()->where('email', strtolower((string) $request->input('email')))->first();
+            $identifier = trim((string) $request->input(Fortify::username()));
+
+            if ($identifier === '') {
+                return null;
+            }
+
+            $normalized = strtolower($identifier);
+            $normalizedPhone = User::normalizePhone($identifier);
+
+            $user = User::query()
+                ->where(function ($query) use ($normalized, $normalizedPhone): void {
+                    $query->where('email', $normalized)
+                        ->orWhere('username', $normalized);
+
+                    if ($normalizedPhone !== null && strlen($normalizedPhone) >= 6) {
+                        $query->orWhere('phone_normalized', $normalizedPhone);
+                    }
+                })
+                ->first();
 
             if (! $user || ! Hash::check((string) $request->input('password'), $user->password)) {
                 return null;
