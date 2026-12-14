@@ -62,11 +62,11 @@ export function AnimatedChart({
 }
 
 export const CARDIO_CHART_TOOLTIP_STYLE: React.CSSProperties = {
-    backgroundColor: '#123D73',
-    border: '1px solid rgba(96, 165, 250, 0.35)',
+    backgroundColor: '#0C4A6E',
+    border: '1px solid rgba(56, 189, 248, 0.45)',
     borderRadius: '12px',
     color: '#FFFFFF',
     fontSize: '12px',
-    boxShadow: '0 10px 25px -8px rgba(15, 46, 92, 0.45)',
+    boxShadow: '0 10px 25px -8px rgba(12, 74, 110, 0.4)',
     padding: '10px 14px',
 };

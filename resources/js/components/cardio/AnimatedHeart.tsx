@@ -39,17 +39,18 @@ export function AnimatedHeart({
 
     const beatDuration = intensity === 'prominent' ? 1.5 : intensity === 'subtle' ? 1.85 : 2.4;
 
+    // Cœur rouge cardiaque emblématique (ou blanc pur sur fond bleu clair)
     const gradientStops =
         variant === 'light'
-            ? ['#FFFFFF', '#BAE6FD']
+            ? ['#FFFFFF', '#FFE4E6']
             : variant === 'electric'
-              ? ['#38BDF8', '#2563EB']
-              : ['#2563EB', '#38BDF8'];
+              ? ['#F43F5E', '#E11D48']
+              : ['#E11D48', '#FB7185'];
 
     const haloColor =
-        variant === 'light' ? 'rgba(186, 230, 253, 0.35)' : 'rgba(56, 189, 248, 0.32)';
+        variant === 'light' ? 'rgba(255, 228, 230, 0.45)' : 'rgba(225, 29, 72, 0.28)';
 
-    const ecgStroke = variant === 'light' ? '#123D73' : '#FFFFFF';
+    const ecgStroke = variant === 'light' ? '#E11D48' : '#FFFFFF';
 
     return (
         <div
@@ -80,7 +81,7 @@ export function AnimatedHeart({
                 height={px}
                 viewBox="0 0 64 64"
                 fill="none"
-                className="relative z-10 drop-shadow-[0_4px_10px_rgba(37,99,235,0.25)]"
+                className="relative z-10 drop-shadow-[0_4px_12px_rgba(225,29,72,0.28)]"
                 animate={prefersReducedMotion ? undefined : { scale: beatScale }}
                 transition={{
                     duration: beatDuration,

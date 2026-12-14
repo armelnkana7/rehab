@@ -30,10 +30,10 @@ export function ECGAnimation({
 
     const colors =
         variant === 'light'
-            ? { start: 'rgba(255,255,255,0.2)', mid: '#FFFFFF', end: '#7DD3FC' }
+            ? { start: 'rgba(255,255,255,0.25)', mid: '#FFFFFF', end: '#FDA4AF' }
             : variant === 'subtle'
-              ? { start: 'rgba(37,99,235,0.12)', mid: 'rgba(37,99,235,0.45)', end: 'rgba(56,189,248,0.5)' }
-              : { start: 'rgba(37,99,235,0.18)', mid: '#2563EB', end: '#38BDF8' };
+              ? { start: 'rgba(14,165,233,0.16)', mid: 'rgba(225,29,72,0.55)', end: 'rgba(56,189,248,0.55)' }
+              : { start: 'rgba(14,165,233,0.22)', mid: '#E11D48', end: '#38BDF8' };
 
     return (
         <div

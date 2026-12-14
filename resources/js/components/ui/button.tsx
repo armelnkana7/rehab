@@ -9,15 +9,15 @@ const buttonVariants = cva(
         variants: {
             variant: {
                 default:
-                    'bg-gradient-to-r from-[#123D73] via-[#1D4ED8] to-[#2563EB] text-white shadow-[0_6px_16px_-6px_rgba(37,99,235,0.55)] hover:brightness-110 hover:shadow-[0_10px_22px_-6px_rgba(37,99,235,0.65)] active:scale-[0.98]',
+                    'bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#38BDF8] text-white shadow-[0_6px_16px_-6px_rgba(14,165,233,0.55)] hover:brightness-105 hover:shadow-[0_10px_22px_-6px_rgba(14,165,233,0.65)] active:scale-[0.98]',
                 destructive:
-                    'bg-[#DC2626] text-white shadow-xs hover:bg-red-700 hover:shadow-md active:scale-[0.98]',
+                    'bg-gradient-to-r from-[#BE123C] to-[#E11D48] text-white shadow-[0_6px_16px_-6px_rgba(225,29,72,0.5)] hover:brightness-110 active:scale-[0.98]',
                 outline:
-                    'border border-slate-200/90 bg-white/95 text-[#172554] shadow-2xs hover:border-[#60A5FA]/60 hover:bg-[#EFF6FF]/70 hover:text-[#123D73] active:scale-[0.98]',
+                    'border border-sky-200/90 bg-white/95 text-[#0C4A6E] shadow-2xs hover:border-[#38BDF8] hover:bg-[#F0F9FF] hover:text-[#0284C7] active:scale-[0.98]',
                 secondary:
-                    'bg-[#EFF6FF] text-[#123D73] hover:bg-[#DBEAFE] active:scale-[0.98]',
-                ghost: 'text-[#172554] hover:bg-[#EFF6FF] hover:text-[#123D73] active:scale-[0.98]',
-                link: 'text-[#2563EB] underline-offset-4 hover:underline',
+                    'bg-[#E0F2FE] text-[#0C4A6E] hover:bg-sky-200/80 active:scale-[0.98]',
+                ghost: 'text-[#0C4A6E] hover:bg-[#F0F9FF] hover:text-[#0284C7] active:scale-[0.98]',
+                link: 'text-[#0EA5E9] underline-offset-4 hover:underline',
                 success:
                     'bg-gradient-to-r from-[#15803D] to-[#16A34A] text-white shadow-[0_6px_16px_-6px_rgba(22,163,74,0.5)] hover:brightness-110 active:scale-[0.98]',
             },

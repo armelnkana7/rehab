@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#123D73"/>
-      <stop offset="100%" stop-color="#2563EB"/>
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
     <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#BAE6FD"/>
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#FB7185"/>
     </linearGradient>
   </defs>
   <rect width="128" height="128" rx="28" fill="url(#bg)"/>
-  <path d="M64 102C64 102 22 77 22 46C22 31 33 20 46 20C54 20 61 24 64 30C67 24 74 20 82 20C95 20 106 31 106 46C106 77 64 102 64 102Z" fill="url(#heart)"/>
-  <path d="M34 62H48L54 49L61 75L69 42L76 67L81 62H94" fill="none" stroke="#123D73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="46" fill="#FFFFFF"/>
+  <path d="M64 95C64 95 30 75 30 50C30 38 39 29 50 29C56.5 29 61.5 32.2 64 37C66.5 32.2 71.5 29 78 29C89 29 98 38 98 50C98 75 64 95 64 95Z" fill="url(#heart)"/>
+  <path d="M39 62H51L56 51L62 73L68 45L74 66L78 62H89" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

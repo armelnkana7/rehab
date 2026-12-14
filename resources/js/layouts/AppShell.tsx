@@ -137,18 +137,18 @@ export function AppShell({
                             <motion.span
                                 layoutId={compact ? 'sidebar-pill-compact' : 'sidebar-pill'}
                                 transition={prefersReducedMotion ? { duration: 0 } : CARDIO_SPRING}
-                                className="absolute inset-0 rounded-xl border border-[#60A5FA]/35 bg-gradient-to-r from-[#EFF6FF] to-[#DBEAFE]/70 shadow-2xs"
+                                className="absolute inset-0 rounded-xl border border-sky-200 bg-gradient-to-r from-[#F0F9FF] to-[#E0F2FE]/80 shadow-2xs"
                             />
                         )}
                         {active && (
-                            <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-gradient-to-b from-[#2563EB] to-[#38BDF8]" />
+                            <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-gradient-to-b from-[#E11D48] to-[#F43F5E]" />
                         )}
 
                         <span className={cn('relative z-10 flex min-w-0 items-center', compact ? '' : 'gap-3')}>
                             <span
                                 className={cn(
                                     'shrink-0 transition-transform duration-150 group-hover:scale-105',
-                                    active ? 'text-[#2563EB]' : 'text-slate-400 group-hover:text-[#2563EB]',
+                                    active ? 'text-[#E11D48]' : 'text-slate-400 group-hover:text-[#0EA5E9]',
                                 )}
                             >
                                 {item.icon}

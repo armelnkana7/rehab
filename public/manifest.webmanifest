@@ -4,8 +4,8 @@
     "description": "Accompagnement médical de réadaptation cardiovasculaire à domicile.",
     "start_url": "/dashboard",
     "display": "standalone",
-    "background_color": "#F5F8FD",
-    "theme_color": "#2563EB",
+    "background_color": "#F4F9FF",
+    "theme_color": "#0EA5E9",
     "lang": "fr",
     "orientation": "portrait-primary",
     "icons": [

@@ -31,14 +31,14 @@ export function CardioProgress({
 
     const stops =
         tone === 'light'
-            ? ['#FFFFFF', '#7DD3FC']
+            ? ['#FFFFFF', '#FDA4AF']
             : tone === 'success'
               ? ['#16A34A', '#4ADE80']
-              : ['#2563EB', '#38BDF8'];
+              : ['#0EA5E9', '#E11D48'];
 
-    const trackColor = tone === 'light' ? 'rgba(255, 255, 255, 0.2)' : '#E2E8F0';
-    const textColor = tone === 'light' ? 'text-white' : 'text-[#123D73]';
-    const subTextColor = tone === 'light' ? 'text-blue-100' : 'text-[#64748B]';
+    const trackColor = tone === 'light' ? 'rgba(255, 255, 255, 0.25)' : '#E0F2FE';
+    const textColor = tone === 'light' ? 'text-white' : 'text-[#0C4A6E]';
+    const subTextColor = tone === 'light' ? 'text-sky-100' : 'text-[#64748B]';
 
     return (
         <div

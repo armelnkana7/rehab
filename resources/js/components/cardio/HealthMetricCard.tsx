@@ -26,14 +26,14 @@ const accentStyles: Record<
     { rail: string; iconBg: string; glow: string }
 > = {
     blue: {
-        rail: 'from-[#123D73] to-[#2563EB]',
-        iconBg: 'bg-gradient-to-br from-[#EFF6FF] to-[#DBEAFE] text-[#2563EB] ring-1 ring-[#60A5FA]/30',
-        glow: 'group-hover:shadow-[0_12px_28px_-10px_rgba(37,99,235,0.2)]',
+        rail: 'from-[#0284C7] to-[#38BDF8]',
+        iconBg: 'bg-gradient-to-br from-[#F0F9FF] to-[#E0F2FE] text-[#0EA5E9] ring-1 ring-sky-200',
+        glow: 'group-hover:shadow-[0_12px_28px_-10px_rgba(14,165,233,0.22)]',
     },
     cyan: {
-        rail: 'from-[#2563EB] to-[#38BDF8]',
-        iconBg: 'bg-gradient-to-br from-[#E0F2FE] to-[#EFF6FF] text-[#0284C7] ring-1 ring-[#38BDF8]/30',
-        glow: 'group-hover:shadow-[0_12px_28px_-10px_rgba(56,189,248,0.24)]',
+        rail: 'from-[#0EA5E9] to-[#7DD3FC]',
+        iconBg: 'bg-gradient-to-br from-[#E0F2FE] to-[#F0F9FF] text-[#0284C7] ring-1 ring-[#38BDF8]/40',
+        glow: 'group-hover:shadow-[0_12px_28px_-10px_rgba(56,189,248,0.25)]',
     },
     green: {
         rail: 'from-[#16A34A] to-[#4ADE80]',
@@ -46,9 +46,9 @@ const accentStyles: Record<
         glow: 'group-hover:shadow-[0_12px_28px_-10px_rgba(245,158,11,0.18)]',
     },
     red: {
-        rail: 'from-[#DC2626] to-[#F87171]',
-        iconBg: 'bg-gradient-to-br from-red-50 to-rose-100/70 text-[#DC2626] ring-1 ring-red-200',
-        glow: 'group-hover:shadow-[0_12px_28px_-10px_rgba(220,38,38,0.18)]',
+        rail: 'from-[#E11D48] to-[#FB7185]',
+        iconBg: 'bg-gradient-to-br from-[#FFF1F2] to-rose-100 text-[#E11D48] ring-1 ring-rose-200',
+        glow: 'group-hover:shadow-[0_12px_28px_-10px_rgba(225,29,72,0.22)]',
     },
 };
 

@@ -9,45 +9,46 @@
     /* Typographie */
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-    /* Charte Cardio Rehab étendue */
-    --color-brand-primary: #2563EB;
-    --color-brand-dark: #123D73;
-    --color-brand-deep: #0B254B;
-    --color-brand-light: #EFF6FF;
-    --color-brand-tint: #DBEAFE;
-    --color-brand-secondary: #60A5FA;
-    --color-brand-cyan: #38BDF8;
-    --color-brand-cyan-soft: #E0F2FE;
+    /* Charte Cardio Rehab — Bleu clair, Rouge cardiaque & Blanc */
+    --color-brand-primary: #0EA5E9;
+    --color-brand-dark: #0C4A6E;
+    --color-brand-deep: #075985;
+    --color-brand-light: #F0F9FF;
+    --color-brand-tint: #E0F2FE;
+    --color-brand-secondary: #38BDF8;
+    --color-brand-cyan: #7DD3FC;
+    --color-brand-red: #E11D48;
+    --color-brand-red-soft: #FFF1F2;
 
     --color-surface: #FFFFFF;
-    --color-canvas: #F5F8FD;
-    --color-ink: #172554;
+    --color-canvas: #F4F9FF;
+    --color-ink: #0F172A;
     --color-ink-muted: #64748B;
 
     --color-status-success: #16A34A;
     --color-status-warning: #F59E0B;
-    --color-status-danger: #DC2626;
+    --color-status-danger: #E11D48;
 
     /* Tokens sémantiques shadcn/ui */
-    --color-background: #F5F8FD;
-    --color-foreground: #172554;
+    --color-background: #F4F9FF;
+    --color-foreground: #0F172A;
     --color-card: #FFFFFF;
-    --color-card-foreground: #172554;
+    --color-card-foreground: #0F172A;
     --color-popover: #FFFFFF;
-    --color-popover-foreground: #172554;
-    --color-primary: #2563EB;
+    --color-popover-foreground: #0F172A;
+    --color-primary: #0EA5E9;
     --color-primary-foreground: #FFFFFF;
-    --color-secondary: #EFF6FF;
-    --color-secondary-foreground: #123D73;
+    --color-secondary: #E0F2FE;
+    --color-secondary-foreground: #0C4A6E;
     --color-muted: #F1F5F9;
     --color-muted-foreground: #64748B;
-    --color-accent: #EFF6FF;
-    --color-accent-foreground: #123D73;
-    --color-destructive: #DC2626;
+    --color-accent: #F0F9FF;
+    --color-accent-foreground: #0C4A6E;
+    --color-destructive: #E11D48;
     --color-destructive-foreground: #FFFFFF;
     --color-border: #E2E8F0;
     --color-input: #CBD5E1;
-    --color-ring: #2563EB;
+    --color-ring: #0EA5E9;
 
     /* Rayons */
     --radius-sm: 0.5rem;
@@ -58,16 +59,16 @@
 }
 
 :root {
-    /* Dégradés signature Cardio Rehab */
-    --cr-gradient-hero: linear-gradient(135deg, #0F2E5C 0%, #123D73 38%, #2563EB 100%);
-    --cr-gradient-electric: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
-    --cr-gradient-soft: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 55%, #E0F2FE 100%);
-    --cr-gradient-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.96) 100%);
+    /* Dégradés signature — Bleu clair, Rouge cardiaque & Blanc */
+    --cr-gradient-hero: linear-gradient(135deg, #0284C7 0%, #0EA5E9 52%, #38BDF8 100%);
+    --cr-gradient-electric: linear-gradient(135deg, #E11D48 0%, #F43F5E 100%);
+    --cr-gradient-soft: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 65%, #FFF1F2 100%);
+    --cr-gradient-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(248, 252, 255, 0.97) 100%);
 
-    /* Ombres réalistes multicouches */
-    --cr-shadow-card: 0 1px 2px rgba(15, 46, 92, 0.04), 0 4px 14px -4px rgba(18, 61, 115, 0.06);
-    --cr-shadow-card-hover: 0 4px 10px -2px rgba(18, 61, 115, 0.08), 0 14px 28px -8px rgba(37, 99, 235, 0.14);
-    --cr-shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.2), 0 10px 30px -8px rgba(37, 99, 235, 0.28);
+    /* Ombres douces et lumineuses */
+    --cr-shadow-card: 0 1px 2px rgba(12, 74, 110, 0.04), 0 4px 16px -4px rgba(14, 165, 233, 0.08);
+    --cr-shadow-card-hover: 0 4px 12px -2px rgba(14, 165, 233, 0.12), 0 14px 28px -8px rgba(225, 29, 72, 0.12);
+    --cr-shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 10px 30px -8px rgba(14, 165, 233, 0.3);
 
     /* Transitions */
     --cr-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -91,8 +92,8 @@
     body {
         background-color: var(--color-canvas);
         background-image:
-            radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 36%),
-            radial-gradient(circle at 88% 8%, rgba(37, 99, 235, 0.07), transparent 40%);
+            radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.14), transparent 38%),
+            radial-gradient(circle at 90% 8%, rgba(225, 29, 72, 0.06), transparent 36%);
         background-attachment: fixed;
         color: var(--color-ink);
         overflow-x: hidden;
@@ -100,11 +101,10 @@
     }
 }
 
-/* Utilitaires signature Cardio Rehab */
 .cr-card-surface {
     background: var(--cr-gradient-surface);
     box-shadow: var(--cr-shadow-card);
-    border: 1px solid rgba(203, 213, 225, 0.65);
+    border: 1px solid rgba(186, 230, 253, 0.75);
     transition: box-shadow var(--cr-duration-base) var(--cr-ease-out),
         border-color var(--cr-duration-base) var(--cr-ease-out),
         transform var(--cr-duration-base) var(--cr-ease-out);
@@ -112,7 +112,7 @@
 
 .cr-card-surface:hover {
     box-shadow: var(--cr-shadow-card-hover);
-    border-color: rgba(96, 165, 250, 0.45);
+    border-color: rgba(56, 189, 248, 0.6);
 }
 
 .cr-gradient-hero {
@@ -128,13 +128,13 @@
 }
 
 .cr-glass {
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 }
 
 .cr-dot-pattern {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
     background-size: 18px 18px;
 }
 
@@ -148,7 +148,7 @@
 }
 
 .cr-skeleton {
-    background: linear-gradient(90deg, #e2e8f0 25%, #eff6ff 50%, #e2e8f0 75%);
+    background: linear-gradient(90deg, #e0f2fe 25%, #ffffff 50%, #e0f2fe 75%);
     background-size: 200% 100%;
     animation: cr-shimmer 1.6s ease-in-out infinite;
 }
