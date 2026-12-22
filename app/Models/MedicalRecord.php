@@ -16,8 +16,21 @@ class MedicalRecord extends Model
     protected $fillable = [
         'patient_profile_id',
         'heart_failure_type',
+        'hf_phenotype',
+        'hf_etiology',
+        'hf_duration_months',
         'lvef_percentage',
+        'nt_pro_bnp',
+        'creatinine',
+        'egfr',
+        'hemoglobin',
+        'ferritin',
+        'potassium',
+        'sodium',
         'nyha_class',
+        'cardiac_rhythm',
+        'implanted_device',
+        'prior_decompensations_count',
         'resting_hr_target_min',
         'resting_hr_target_max',
         'exercise_hr_max',
@@ -41,6 +54,7 @@ class MedicalRecord extends Model
             'surgical_history' => 'encrypted',
             'allergies' => 'encrypted',
             'risk_factors' => 'encrypted',
+            'comorbidities' => 'array',
         ];
     }
 

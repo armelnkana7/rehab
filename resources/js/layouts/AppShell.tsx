@@ -5,13 +5,17 @@ import {
     ChevronDown,
     LogOut,
     Menu,
+    MoreHorizontal,
     PanelLeftClose,
     PanelLeftOpen,
     User as UserIcon,
 } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
+import { Toaster } from 'sonner';
 import { AnimatedHeart } from '@/components/cardio/AnimatedHeart';
 import { CardioLoader } from '@/components/cardio/CardioLoader';
+import { CommandPalette } from '@/components/cardio/CommandPalette';
+import { LanguageSwitcher } from '@/components/cardio/LanguageSwitcher';
 import { CARDIO_SPRING } from '@/components/cardio/motion-presets';
 import { PageTransition } from '@/components/cardio/PageTransition';
 import { PulseIndicator } from '@/components/cardio/PulseIndicator';
@@ -19,6 +23,13 @@ import { FlashToasts } from '@/components/shared/FlashToasts';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import {
+    Drawer,
+    DrawerContent,
+    DrawerHeader,
+    DrawerTitle,
+    DrawerTrigger,
+} from '@/components/ui/drawer';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -29,6 +40,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { useTranslation } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import type { SharedPageProps } from '@/types';
 
@@ -74,6 +86,7 @@ export function AppShell({
     children,
 }: AppShellProps) {
     const page = usePage<SharedPageProps>();
+    const { t } = useTranslation();
     const currentUrl = page.url;
     const user = page.props.auth.user;
     const prefersReducedMotion = useReducedMotion();
@@ -326,6 +339,7 @@ export function AppShell({
                         </div>
 
                         <div className="flex items-center gap-2 sm:gap-3">
+                            <LanguageSwitcher className="hidden sm:inline-flex" />
                             {headerActions}
                             {notificationsHref && (
                                 <Link
@@ -370,7 +384,7 @@ export function AppShell({
                                     <DropdownMenuItem asChild>
                                         <Link href="/profile" className="w-full">
                                             <UserIcon className="h-4 w-4" />
-                                            Mon profil &amp; sécurité
+                                            {t('common.profile_security')}
                                         </Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuSeparator />
@@ -379,7 +393,7 @@ export function AppShell({
                                         className="text-[#DC2626] hover:bg-red-50 hover:text-[#DC2626] focus:bg-red-50 focus:text-[#DC2626]"
                                     >
                                         <LogOut className="h-4 w-4" />
-                                        Se déconnecter
+                                        {t('common.logout')}
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
@@ -401,9 +415,9 @@ export function AppShell({
                 {mobileBottomNav && mobileBottomNav.length > 0 && (
                     <nav
                         aria-label="Navigation mobile"
-                        className="cr-glass fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 px-2 pb-[env(safe-area-inset-bottom)] lg:hidden"
+                        className="cr-glass fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-white/85 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
                     >
-                        <div className="mx-auto grid max-w-md grid-cols-4 gap-1 py-1.5">
+                        <div className="mx-auto grid max-w-md grid-cols-5 gap-1 py-1.5">
                             {mobileBottomNav.slice(0, 4).map((item) => {
                                 const active = isActive(item);
 
@@ -412,20 +426,64 @@ export function AppShell({
                                         key={item.href}
                                         href={item.href}
                                         className={cn(
-                                            'flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[11px] font-semibold transition-all',
-                                            active
-                                                ? 'bg-gradient-to-b from-[#EFF6FF] to-[#DBEAFE] text-[#2563EB] shadow-2xs'
-                                                : 'text-[#64748B] hover:text-[#172554]',
+                                            'relative flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[11px] font-semibold transition-transform active:scale-95',
+                                            active ? 'text-[#2563EB]' : 'text-[#64748B] hover:text-[#172554]',
                                         )}
                                     >
+                                        {active && (
+                                            <motion.span
+                                                layoutId="mobile-tab-pill"
+                                                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                                                className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-b from-[#EFF6FF] to-[#DBEAFE] shadow-2xs"
+                                            />
+                                        )}
                                         {item.icon}
-                                        <span className="truncate">{item.shortLabel ?? item.label}</span>
+                                        <span className="max-w-full truncate">{item.shortLabel ?? item.label}</span>
                                     </Link>
                                 );
                             })}
+
+                            <Drawer>
+                                <DrawerTrigger asChild>
+                                    <button
+                                        type="button"
+                                        className="flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1 text-[11px] font-semibold text-[#64748B] transition-transform hover:text-[#172554] active:scale-95"
+                                    >
+                                        <MoreHorizontal className="h-5 w-5" />
+                                        <span className="truncate">Plus</span>
+                                    </button>
+                                </DrawerTrigger>
+                                <DrawerContent>
+                                    <DrawerHeader>
+                                        <DrawerTitle>{spaceLabel}</DrawerTitle>
+                                    </DrawerHeader>
+                                    <div className="grid grid-cols-2 gap-2.5 overflow-y-auto px-4 pb-6">
+                                        {navigation.slice(4).map((item) => {
+                                            const active = isActive(item);
+                                            return (
+                                                <Link
+                                                    key={item.href}
+                                                    href={item.href}
+                                                    className={cn(
+                                                        'flex items-center gap-3 rounded-2xl border p-3.5 text-sm font-semibold transition-all active:scale-98',
+                                                        active
+                                                            ? 'border-[#2563EB]/30 bg-[#EFF6FF] text-[#2563EB]'
+                                                            : 'border-slate-200 bg-slate-50/70 text-[#172554] hover:bg-slate-100',
+                                                    )}
+                                                >
+                                                    <span className="shrink-0">{item.icon}</span>
+                                                    <span className="line-clamp-2 text-left text-xs">{item.label}</span>
+                                                </Link>
+                                            );
+                                        })}
+                                    </div>
+                                </DrawerContent>
+                            </Drawer>
                         </div>
                     </nav>
                 )}
+                <Toaster richColors position="top-right" closeButton />
+                <CommandPalette navigation={navigation} spaceLabel={spaceLabel} />
             </div>
         </TooltipProvider>
     );

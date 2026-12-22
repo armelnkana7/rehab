@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Patient;
 
+use App\Enums\OperationalLevel;
 use App\Enums\ProgramStatus;
 use App\Enums\SessionStatus;
 use App\Http\Controllers\Controller;
@@ -152,13 +153,21 @@ class ProgramController extends Controller
             'perceived_difficulty' => ['required', Rule::in(['none', 'mild', 'moderate', 'severe'])],
             'pre_session_hr' => ['nullable', 'integer', 'min:35', 'max:200'],
             'post_session_hr' => ['nullable', 'integer', 'min:35', 'max:220'],
+            'post_session_systolic_bp' => ['nullable', 'integer', 'min:60', 'max:260'],
+            'post_session_diastolic_bp' => ['nullable', 'integer', 'min:35', 'max:160'],
             'difficulties_notes' => ['nullable', 'string', 'max:1500'],
             'patient_notes' => ['nullable', 'string', 'max:1500'],
             'completed_exercise_ids' => ['nullable', 'array'],
             'completed_exercise_ids.*' => ['integer', 'exists:exercises,id'],
         ]);
 
-        $exerciseSession = DB::transaction(function () use ($scheduledSession, $patient, $validated): ExerciseSession {
+        $operationalLevel = match (true) {
+            $validated['borg_score'] >= 17 || $validated['perceived_difficulty'] === 'severe' => OperationalLevel::Red,
+            $validated['borg_score'] >= 15 || $validated['perceived_difficulty'] === 'moderate' || ! empty($validated['difficulties_notes']) => OperationalLevel::Orange,
+            default => OperationalLevel::Green,
+        };
+
+        $exerciseSession = DB::transaction(function () use ($scheduledSession, $patient, $validated, $operationalLevel): ExerciseSession {
             $session = ExerciseSession::create([
                 'scheduled_session_id' => $scheduledSession->id,
                 'patient_profile_id' => $patient->id,
@@ -167,8 +176,11 @@ class ProgramController extends Controller
                 'actual_duration_seconds' => $validated['actual_duration_seconds'],
                 'borg_score' => $validated['borg_score'],
                 'perceived_difficulty' => $validated['perceived_difficulty'],
+                'operational_level' => $operationalLevel,
                 'pre_session_hr' => $validated['pre_session_hr'] ?? null,
                 'post_session_hr' => $validated['post_session_hr'] ?? null,
+                'post_session_systolic_bp' => $validated['post_session_systolic_bp'] ?? null,
+                'post_session_diastolic_bp' => $validated['post_session_diastolic_bp'] ?? null,
                 'difficulties_notes' => $validated['difficulties_notes'] ?? null,
                 'patient_notes' => $validated['patient_notes'] ?? null,
                 'status' => SessionStatus::Completed,

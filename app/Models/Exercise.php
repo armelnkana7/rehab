@@ -18,11 +18,16 @@ class Exercise extends Model implements HasMedia
         'name',
         'slug',
         'description',
+        'objective',
+        'indications',
         'instructions',
         'safety_precautions',
+        'equipment_needed',
+        'progression_notes',
         'default_duration_minutes',
         'default_intensity',
         'illustration_url',
+        'video_url',
         'is_active',
     ];
 

@@ -12,6 +12,19 @@ Route::get('/', function (): Response {
     return Inertia::render('Welcome');
 })->name('home');
 
+Route::post('/locale', function (Request $request): RedirectResponse {
+    $validated = $request->validate([
+        'locale' => ['required', 'in:fr,en'],
+    ]);
+    $request->session()->put('app_locale', $validated['locale']);
+
+    if ($request->user()) {
+        $request->user()->forceFill(['locale' => $validated['locale']])->saveQuietly();
+    }
+
+    return back();
+})->name('locale.update');
+
 Route::middleware(['auth', 'verified'])->group(function (): void {
     Route::get('/dashboard', function (Request $request): RedirectResponse {
         return redirect($request->user()->dashboardPath());

@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Cardiologist;
 use App\Http\Controllers\Controller;
 use App\Models\PatientProfile;
 use App\Services\AdherenceCalculatorService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -14,9 +16,30 @@ class ReportController extends Controller
 {
     public function __construct(public AdherenceCalculatorService $adherenceService) {}
 
+    public function downloadPdf(Request $request, PatientProfile $patient): HttpResponse
+    {
+        Gate::authorize('view', $patient);
+
+        $data = $this->buildReportData($request, $patient);
+        $code = $patient->participant_code ?? "CR-{$patient->id}";
+
+        return Pdf::loadView('pdf.patient-report', $data)
+            ->setPaper('a4')
+            ->download("cardio-rehab-{$code}.pdf");
+    }
+
     public function show(Request $request, PatientProfile $patient): Response
     {
         Gate::authorize('view', $patient);
+
+        return Inertia::render('Cardiologist/Patients/Report', $this->buildReportData($request, $patient));
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function buildReportData(Request $request, PatientProfile $patient): array
+    {
 
         $since = now()->subDays(30);
 
@@ -36,11 +59,12 @@ class ReportController extends Controller
         $vitals = $patient->vitalSigns;
         $metrics = $patient->dailyHealthMetrics;
 
-        return Inertia::render('Cardiologist/Patients/Report', [
+        return [
             'generatedAt' => now()->format('d/m/Y à H:i'),
             'periodLabel' => $since->format('d/m/Y').' — '.now()->format('d/m/Y'),
             'patient' => [
                 'id' => $patient->id,
+                'participant_code' => $patient->participant_code ?? sprintf('CR-%03d', $patient->id),
                 'name' => $patient->user?->name ?? '—',
                 'age' => $patient->date_of_birth?->age,
                 'date_of_birth' => $patient->date_of_birth?->format('d/m/Y'),
@@ -87,6 +111,6 @@ class ReportController extends Controller
                 'action_taken' => $a->action_taken,
                 'created_at' => $a->created_at?->format('d/m/Y'),
             ])->all(),
-        ]);
+        ];
     }
 }

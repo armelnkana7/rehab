@@ -1,5 +1,5 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
-import { AlertTriangle, Eye, Plus, Search, Users } from 'lucide-react';
+import { AlertTriangle, Download, Eye, Plus, Search, Users } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { Pagination } from '@/components/shared/Pagination';
@@ -173,10 +173,18 @@ export default function CardiologistPatientsIndex({ patients, filters, options }
                 description="Consultez les dossiers médicaux, l’observance et les constantes de vos patients attribués."
                 breadcrumbs={[{ label: 'Cardiologue', href: '/cardiologist/dashboard' }, { label: 'Mes patients' }]}
                 actions={
-                    <Button type="button" onClick={() => setCreateOpen(true)}>
-                        <Plus className="h-4 w-4" />
-                        Nouveau patient
-                    </Button>
+                    <div className="flex flex-wrap gap-2">
+                        <Button asChild variant="outline">
+                            <a href="/cardiologist/patients/export-spss">
+                                <Download className="h-4 w-4" />
+                                Export SPSS (CSV)
+                            </a>
+                        </Button>
+                        <Button type="button" onClick={() => setCreateOpen(true)}>
+                            <Plus className="h-4 w-4" />
+                            Nouveau patient
+                        </Button>
+                    </div>
                 }
             />
 

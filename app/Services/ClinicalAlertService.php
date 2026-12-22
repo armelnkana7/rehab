@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\AlertPriority;
 use App\Enums\AlertStatus;
 use App\Enums\AlertType;
+use App\Enums\OperationalLevel;
 use App\Models\DailyHealthMetric;
 use App\Models\ExerciseSession;
 use App\Models\PatientAlert;
@@ -146,6 +147,10 @@ class ClinicalAlertService
         string $title,
         string $message,
     ): PatientAlert {
+        $operationalLevel = $priority === AlertPriority::Critical
+            ? OperationalLevel::Red
+            : OperationalLevel::Orange;
+
         $alert = PatientAlert::create([
             'patient_profile_id' => $patient->id,
             'cardiologist_profile_id' => $patient->cardiologist_profile_id,
@@ -153,6 +158,7 @@ class ClinicalAlertService
             'triggered_by_id' => $triggeredBy->getKey(),
             'type' => $type,
             'priority' => $priority,
+            'operational_level' => $operationalLevel,
             'title' => $title,
             'message' => $message,
             'status' => AlertStatus::Open,

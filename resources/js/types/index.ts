@@ -27,6 +27,7 @@ export interface FlashMessages {
 
 export interface SharedPageProps {
     appName: string;
+    locale?: 'fr' | 'en';
     auth: {
         user: AuthUser | null;
     };

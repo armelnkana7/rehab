@@ -23,6 +23,7 @@ class RehabilitationProgram extends Model
         'objectives',
         'duration_weeks',
         'sessions_per_week',
+        'current_phase_number',
         'starts_at',
         'ends_at',
         'status',

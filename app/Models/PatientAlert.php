@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\AlertPriority;
 use App\Enums\AlertStatus;
 use App\Enums\AlertType;
+use App\Enums\OperationalLevel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -23,6 +24,7 @@ class PatientAlert extends Model
         'triggered_by_id',
         'type',
         'priority',
+        'operational_level',
         'title',
         'message',
         'status',
@@ -40,6 +42,7 @@ class PatientAlert extends Model
         return [
             'type' => AlertType::class,
             'priority' => AlertPriority::class,
+            'operational_level' => OperationalLevel::class,
             'status' => AlertStatus::class,
             'resolved_at' => 'datetime',
         ];

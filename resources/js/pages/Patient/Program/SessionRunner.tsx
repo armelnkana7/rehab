@@ -46,6 +46,8 @@ export default function SessionRunner({ session, unreadNotificationsCount }: Ses
         perceived_difficulty: 'mild',
         pre_session_hr: '',
         post_session_hr: '',
+        post_session_systolic_bp: '',
+        post_session_diastolic_bp: '',
         difficulties_notes: '',
         patient_notes: '',
         completed_exercise_ids: completedIds,
@@ -206,6 +208,29 @@ export default function SessionRunner({ session, unreadNotificationsCount }: Ses
                                     placeholder="Ex : 96"
                                     value={form.data.post_session_hr}
                                     onChange={(e) => form.setData('post_session_hr', e.target.value)}
+                                />
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div className="space-y-1.5">
+                                <Label htmlFor="post-sys">Pression systolique après (mmHg)</Label>
+                                <Input
+                                    id="post-sys"
+                                    type="number"
+                                    placeholder="Ex : 128"
+                                    value={form.data.post_session_systolic_bp}
+                                    onChange={(e) => form.setData('post_session_systolic_bp', e.target.value)}
+                                />
+                            </div>
+                            <div className="space-y-1.5">
+                                <Label htmlFor="post-dia">Pression diastolique après (mmHg)</Label>
+                                <Input
+                                    id="post-dia"
+                                    type="number"
+                                    placeholder="Ex : 78"
+                                    value={form.data.post_session_diastolic_bp}
+                                    onChange={(e) => form.setData('post_session_diastolic_bp', e.target.value)}
                                 />
                             </div>
                         </div>

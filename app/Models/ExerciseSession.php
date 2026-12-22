@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\OperationalLevel;
 use App\Enums\SessionStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,10 +21,13 @@ class ExerciseSession extends Model
         'actual_duration_seconds',
         'borg_score',
         'perceived_difficulty',
+        'operational_level',
         'difficulties_notes',
         'patient_notes',
         'pre_session_hr',
         'post_session_hr',
+        'post_session_systolic_bp',
+        'post_session_diastolic_bp',
         'status',
     ];
 
@@ -35,6 +39,7 @@ class ExerciseSession extends Model
         return [
             'started_at' => 'datetime',
             'completed_at' => 'datetime',
+            'operational_level' => OperationalLevel::class,
             'status' => SessionStatus::class,
         ];
     }

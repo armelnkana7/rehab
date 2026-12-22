@@ -1,525 +1,546 @@
 {
-  "_ActivityTimeline-CyIf1Q56.js": {
-    "file": "assets/ActivityTimeline-CyIf1Q56.js",
+  "_ActivityTimeline-tl1ekLzD.js": {
+    "file": "assets/ActivityTimeline-tl1ekLzD.js",
     "name": "ActivityTimeline",
     "imports": [
       "resources/js/app.tsx",
-      "_motion-presets-Dxkkda20.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js"
+      "_motion-presets-DLEFzpND.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js"
     ]
   },
-  "_AdminLayout-CK-4WbMJ.js": {
-    "file": "assets/AdminLayout-CK-4WbMJ.js",
+  "_AdminLayout-Bt_b0z1V.js": {
+    "file": "assets/AdminLayout-Bt_b0z1V.js",
     "name": "AdminLayout",
     "imports": [
-      "_button-DZedaWgy.js",
-      "_file-text-DFJMaHBB.js",
-      "_users-Bgjr7CoN.js",
-      "_stethoscope-C7_NfH1W.js",
-      "_user-check-DQSeAl_B.js",
-      "_AppShell-BY725W4Y.js",
+      "_button-BphhGx_9.js",
+      "_file-text-YhMmKMiX.js",
+      "_users-BlsXywfB.js",
+      "_stethoscope-SJRnMxnm.js",
+      "_user-check-C0L5V9Dt.js",
+      "_AppShell-BzHvEVOr.js",
       "resources/js/app.tsx"
     ]
   },
-  "_AnimatedChart-DSRiMonn.js": {
-    "file": "assets/AnimatedChart-DSRiMonn.js",
+  "_AnimatedChart-CKPv6AY7.js": {
+    "file": "assets/AnimatedChart-CKPv6AY7.js",
     "name": "AnimatedChart",
     "imports": [
       "resources/js/app.tsx",
-      "_CartesianChart-CJvDggKE.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_motion-presets-Dxkkda20.js"
+      "_CartesianChart-DzdGwqJf.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_motion-presets-DLEFzpND.js"
     ]
   },
-  "_AnimatedCounter-B0GIzouf.js": {
-    "file": "assets/AnimatedCounter-B0GIzouf.js",
+  "_AnimatedCounter-CkYzxtCc.js": {
+    "file": "assets/AnimatedCounter-CkYzxtCc.js",
     "name": "AnimatedCounter",
     "imports": [
-      "_motion-presets-Dxkkda20.js",
+      "_motion-presets-DLEFzpND.js",
       "resources/js/app.tsx"
     ]
   },
-  "_AnimatedNotification-DRMO_icB.js": {
-    "file": "assets/AnimatedNotification-DRMO_icB.js",
+  "_AnimatedNotification-CMaWgqhG.js": {
+    "file": "assets/AnimatedNotification-CMaWgqhG.js",
     "name": "AnimatedNotification",
     "imports": [
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js",
-      "_AppShell-BY725W4Y.js",
-      "_badge-uWC2pigZ.js",
-      "_motion-presets-Dxkkda20.js"
+      "_button-BphhGx_9.js",
+      "_AppShell-BzHvEVOr.js",
+      "_badge-Zk71JllA.js",
+      "_motion-presets-DLEFzpND.js"
     ]
   },
-  "_AppShell-BY725W4Y.js": {
-    "file": "assets/AppShell-BY725W4Y.js",
+  "_AppShell-BzHvEVOr.js": {
+    "file": "assets/AppShell-BzHvEVOr.js",
     "name": "AppShell",
     "imports": [
       "resources/js/app.tsx",
-      "_motion-presets-Dxkkda20.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_dist-5ZXybkex.js",
-      "_dist-BKRh42tU.js",
-      "_badge-uWC2pigZ.js"
+      "_motion-presets-DLEFzpND.js",
+      "_button-BphhGx_9.js",
+      "_dist-INEnIQ9t.js",
+      "_dist-BQBstOK0.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_badge-Zk71JllA.js"
     ]
   },
-  "_AuthLayout-R1EeV_aV.js": {
-    "file": "assets/AuthLayout-R1EeV_aV.js",
+  "_AuthLayout-BfQXvM9H.js": {
+    "file": "assets/AuthLayout-BfQXvM9H.js",
     "name": "AuthLayout",
     "imports": [
       "resources/js/app.tsx",
-      "_motion-presets-Dxkkda20.js",
-      "_shield-check-BpZf6oix.js",
-      "_FlashToasts-DWcBlzQ7.js"
+      "_motion-presets-DLEFzpND.js",
+      "_shield-check-BLiU8g4K.js",
+      "_FlashToasts-BHPyuaWY.js"
     ]
   },
-  "_CardioProgress-2U9LvoRI.js": {
-    "file": "assets/CardioProgress-2U9LvoRI.js",
+  "_CardioProgress-BRpaR-rM.js": {
+    "file": "assets/CardioProgress-BRpaR-rM.js",
     "name": "CardioProgress",
     "imports": [
-      "_motion-presets-Dxkkda20.js",
+      "_motion-presets-DLEFzpND.js",
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_CardiologistLayout-DQ4rQ5d8.js": {
-    "file": "assets/CardiologistLayout-DQ4rQ5d8.js",
+  "_CardiologistLayout-BLaOSs6O.js": {
+    "file": "assets/CardiologistLayout-BLaOSs6O.js",
     "name": "CardiologistLayout",
     "imports": [
-      "_triangle-exclamation-point-CRQ554KL.js",
-      "_AppShell-BY725W4Y.js",
-      "_clipboard-check-oWdRWwyj.js",
-      "_users-Bgjr7CoN.js",
+      "_triangle-exclamation-point-4TazHS8w.js",
+      "_AppShell-BzHvEVOr.js",
+      "_clipboard-check-CGYGvic-.js",
+      "_clipboard-list-CAmgK_F6.js",
+      "_users-BlsXywfB.js",
       "resources/js/app.tsx"
     ]
   },
-  "_CartesianChart-CJvDggKE.js": {
-    "file": "assets/CartesianChart-CJvDggKE.js",
+  "_CartesianChart-DzdGwqJf.js": {
+    "file": "assets/CartesianChart-DzdGwqJf.js",
     "name": "CartesianChart",
     "imports": [
       "resources/js/app.tsx",
-      "_with-selector-CqvEgcwu.js"
+      "_with-selector-BfMraUM1.js"
     ]
   },
-  "_ConfirmDialog-DzsWRcg-.js": {
-    "file": "assets/ConfirmDialog-DzsWRcg-.js",
+  "_ConfirmDialog-0niKYLeX.js": {
+    "file": "assets/ConfirmDialog-0niKYLeX.js",
     "name": "ConfirmDialog",
     "imports": [
-      "_triangle-exclamation-point-CRQ554KL.js",
-      "_button-DZedaWgy.js",
-      "_dialog-FlI0-LFm.js",
+      "_triangle-exclamation-point-4TazHS8w.js",
+      "_button-BphhGx_9.js",
+      "_dialog-L3S_cCQz.js",
       "resources/js/app.tsx"
     ]
   },
-  "_EmptyState-DYEAUWX_.js": {
-    "file": "assets/EmptyState-DYEAUWX_.js",
+  "_EmptyState-DzJVLSGp.js": {
+    "file": "assets/EmptyState-DzJVLSGp.js",
     "name": "EmptyState",
     "imports": [
-      "_FlashToasts-DWcBlzQ7.js",
-      "_button-DZedaWgy.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_button-BphhGx_9.js",
       "resources/js/app.tsx"
     ]
   },
-  "_FlashToasts-DWcBlzQ7.js": {
-    "file": "assets/FlashToasts-DWcBlzQ7.js",
+  "_FlashToasts-BHPyuaWY.js": {
+    "file": "assets/FlashToasts-BHPyuaWY.js",
     "name": "FlashToasts",
     "imports": [
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_HealthMetricCard-DpX40Tyy.js": {
-    "file": "assets/HealthMetricCard-DpX40Tyy.js",
+  "_HealthMetricCard-Bu0w_tTD.js": {
+    "file": "assets/HealthMetricCard-Bu0w_tTD.js",
     "name": "HealthMetricCard",
     "imports": [
-      "_motion-presets-Dxkkda20.js",
-      "_AnimatedCounter-B0GIzouf.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js",
+      "_motion-presets-DLEFzpND.js",
+      "_AnimatedCounter-CkYzxtCc.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
       "resources/js/app.tsx"
     ]
   },
-  "_LineChart-COQzU0J_.js": {
-    "file": "assets/LineChart-COQzU0J_.js",
+  "_LineChart-CE1loBky.js": {
+    "file": "assets/LineChart-CE1loBky.js",
     "name": "LineChart",
     "imports": [
       "resources/js/app.tsx",
-      "_CartesianChart-CJvDggKE.js"
+      "_CartesianChart-DzdGwqJf.js"
     ]
   },
-  "_PageHeader-CkHYMSbq.js": {
-    "file": "assets/PageHeader-CkHYMSbq.js",
+  "_PageHeader-Ww_krKfb.js": {
+    "file": "assets/PageHeader-Ww_krKfb.js",
     "name": "PageHeader",
     "imports": [
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_Pagination-Dp82bie8.js": {
-    "file": "assets/Pagination-Dp82bie8.js",
+  "_Pagination-BUl_eRhM.js": {
+    "file": "assets/Pagination-BUl_eRhM.js",
     "name": "Pagination",
     "imports": [
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js",
-      "_PageHeader-CkHYMSbq.js"
+      "_button-BphhGx_9.js",
+      "_PageHeader-Ww_krKfb.js"
     ]
   },
-  "_PatientLayout-CZj3P7lm.js": {
-    "file": "assets/PatientLayout-CZj3P7lm.js",
+  "_PatientLayout-D8IY9tME.js": {
+    "file": "assets/PatientLayout-D8IY9tME.js",
     "name": "PatientLayout",
     "imports": [
-      "_activity-DUg3XYVH.js",
-      "_AppShell-BY725W4Y.js",
-      "_button-DZedaWgy.js",
-      "_trending-up-BNv4bvLH.js",
+      "_activity-CApPENtV.js",
+      "_AppShell-BzHvEVOr.js",
+      "_button-BphhGx_9.js",
+      "_clipboard-list-CAmgK_F6.js",
+      "_trending-up-DZ07LMB2.js",
       "resources/js/app.tsx",
-      "_triangle-exclamation-point-CRQ554KL.js",
-      "_shield-exclamation-point-D7_mHsR6.js",
-      "_stethoscope-C7_NfH1W.js",
-      "_user-check-DQSeAl_B.js",
-      "_dialog-FlI0-LFm.js"
+      "_triangle-exclamation-point-4TazHS8w.js",
+      "_shield-exclamation-point-DMYF3I5b.js",
+      "_stethoscope-SJRnMxnm.js",
+      "_user-check-C0L5V9Dt.js",
+      "_dialog-L3S_cCQz.js"
     ]
   },
-  "_ResponsiveDataTable-gblnFFjl.js": {
-    "file": "assets/ResponsiveDataTable-gblnFFjl.js",
+  "_ResponsiveDataTable-B7JTgunh.js": {
+    "file": "assets/ResponsiveDataTable-B7JTgunh.js",
     "name": "ResponsiveDataTable",
     "imports": [
       "resources/js/app.tsx",
-      "_with-selector-CqvEgcwu.js",
-      "_button-DZedaWgy.js",
-      "_EmptyState-DYEAUWX_.js",
-      "_FlashToasts-DWcBlzQ7.js"
+      "_with-selector-BfMraUM1.js",
+      "_button-BphhGx_9.js",
+      "_EmptyState-DzJVLSGp.js",
+      "_FlashToasts-BHPyuaWY.js"
     ]
   },
-  "_SectionReveal-BHgKPiG3.js": {
-    "file": "assets/SectionReveal-BHgKPiG3.js",
+  "_SectionReveal-hAOf_fki.js": {
+    "file": "assets/SectionReveal-hAOf_fki.js",
     "name": "SectionReveal",
     "imports": [
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js",
-      "_motion-presets-Dxkkda20.js"
+      "_button-BphhGx_9.js",
+      "_motion-presets-DLEFzpND.js"
     ]
   },
-  "_activity-DUg3XYVH.js": {
-    "file": "assets/activity-DUg3XYVH.js",
+  "_StatCard-CFuS67TU.js": {
+    "file": "assets/StatCard-CFuS67TU.js",
+    "name": "StatCard",
+    "imports": [
+      "_motion-presets-DLEFzpND.js",
+      "_AnimatedCounter-CkYzxtCc.js",
+      "_badge-Zk71JllA.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_button-BphhGx_9.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "_activity-CApPENtV.js": {
+    "file": "assets/activity-CApPENtV.js",
     "name": "activity",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_alert-B0TLOGKO.js": {
-    "file": "assets/alert-B0TLOGKO.js",
+  "_alert-3EAZWGWk.js": {
+    "file": "assets/alert-3EAZWGWk.js",
     "name": "alert",
     "imports": [
-      "_button-DZedaWgy.js",
+      "_button-BphhGx_9.js",
       "resources/js/app.tsx"
     ]
   },
-  "_arrow-right-CcvOFLkB.js": {
-    "file": "assets/arrow-right-CcvOFLkB.js",
+  "_arrow-right-Bb6hMTLV.js": {
+    "file": "assets/arrow-right-Bb6hMTLV.js",
     "name": "arrow-right",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_badge-uWC2pigZ.js": {
-    "file": "assets/badge-uWC2pigZ.js",
+  "_badge-Zk71JllA.js": {
+    "file": "assets/badge-Zk71JllA.js",
     "name": "badge",
     "imports": [
-      "_button-DZedaWgy.js",
+      "_button-BphhGx_9.js",
       "resources/js/app.tsx"
     ]
   },
-  "_button-DZedaWgy.js": {
-    "file": "assets/button-DZedaWgy.js",
+  "_button-BphhGx_9.js": {
+    "file": "assets/button-BphhGx_9.js",
     "name": "button",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_check-BbPB2IHG.js": {
-    "file": "assets/check-BbPB2IHG.js",
+  "_check-daLiXJHU.js": {
+    "file": "assets/check-daLiXJHU.js",
     "name": "check",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_checkbox-C3Zh9kBr.js": {
-    "file": "assets/checkbox-C3Zh9kBr.js",
+  "_checkbox-BhBW-uP1.js": {
+    "file": "assets/checkbox-BhBW-uP1.js",
     "name": "checkbox",
     "imports": [
-      "_check-BbPB2IHG.js",
+      "_check-daLiXJHU.js",
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js",
-      "_dist-5ZXybkex.js",
-      "_dist-BKRh42tU.js"
+      "_button-BphhGx_9.js",
+      "_dist-INEnIQ9t.js",
+      "_dist-BQBstOK0.js"
     ]
   },
-  "_circle-check-BQj_CsQk.js": {
-    "file": "assets/circle-check-BQj_CsQk.js",
+  "_circle-check-cphZHIjC.js": {
+    "file": "assets/circle-check-cphZHIjC.js",
     "name": "circle-check",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_clipboard-check-oWdRWwyj.js": {
-    "file": "assets/clipboard-check-oWdRWwyj.js",
+  "_clipboard-check-CGYGvic-.js": {
+    "file": "assets/clipboard-check-CGYGvic-.js",
     "name": "clipboard-check",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_clock-CvjRhOxh.js": {
-    "file": "assets/clock-CvjRhOxh.js",
+  "_clipboard-list-CAmgK_F6.js": {
+    "file": "assets/clipboard-list-CAmgK_F6.js",
+    "name": "clipboard-list",
+    "imports": [
+      "_button-BphhGx_9.js"
+    ]
+  },
+  "_clock-DGStgk6Z.js": {
+    "file": "assets/clock-DGStgk6Z.js",
     "name": "clock",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_dialog-FlI0-LFm.js": {
-    "file": "assets/dialog-FlI0-LFm.js",
+  "_dialog-L3S_cCQz.js": {
+    "file": "assets/dialog-L3S_cCQz.js",
     "name": "dialog",
     "imports": [
-      "_AppShell-BY725W4Y.js",
-      "_button-DZedaWgy.js",
+      "_AppShell-BzHvEVOr.js",
+      "_button-BphhGx_9.js",
       "resources/js/app.tsx"
     ]
   },
-  "_dist-5ZXybkex.js": {
-    "file": "assets/dist-5ZXybkex.js",
-    "name": "dist",
-    "imports": [
-      "resources/js/app.tsx"
-    ]
-  },
-  "_dist-BKRh42tU.js": {
-    "file": "assets/dist-BKRh42tU.js",
+  "_dist-BQBstOK0.js": {
+    "file": "assets/dist-BQBstOK0.js",
     "name": "dist",
     "imports": [
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_download-CHPcXPca.js": {
-    "file": "assets/download-CHPcXPca.js",
-    "name": "download",
+  "_dist-INEnIQ9t.js": {
+    "file": "assets/dist-INEnIQ9t.js",
+    "name": "dist",
     "imports": [
-      "_button-DZedaWgy.js"
-    ]
-  },
-  "_file-text-DFJMaHBB.js": {
-    "file": "assets/file-text-DFJMaHBB.js",
-    "name": "file-text",
-    "imports": [
-      "_button-DZedaWgy.js"
-    ]
-  },
-  "_heart-pulse-DmB-Upja.js": {
-    "file": "assets/heart-pulse-DmB-Upja.js",
-    "name": "heart-pulse",
-    "imports": [
-      "_button-DZedaWgy.js"
-    ]
-  },
-  "_input-SMbnK2aZ.js": {
-    "file": "assets/input-SMbnK2aZ.js",
-    "name": "input",
-    "imports": [
-      "_button-DZedaWgy.js",
       "resources/js/app.tsx"
     ]
   },
-  "_label-DBShbVO-.js": {
-    "file": "assets/label-DBShbVO-.js",
+  "_download-CGCyYAG9.js": {
+    "file": "assets/download-CGCyYAG9.js",
+    "name": "download",
+    "imports": [
+      "_button-BphhGx_9.js"
+    ]
+  },
+  "_dumbbell-B5bSDsdT.js": {
+    "file": "assets/dumbbell-B5bSDsdT.js",
+    "name": "dumbbell",
+    "imports": [
+      "_button-BphhGx_9.js"
+    ]
+  },
+  "_file-text-YhMmKMiX.js": {
+    "file": "assets/file-text-YhMmKMiX.js",
+    "name": "file-text",
+    "imports": [
+      "_button-BphhGx_9.js"
+    ]
+  },
+  "_heart-pulse-yU5Jm7-M.js": {
+    "file": "assets/heart-pulse-yU5Jm7-M.js",
+    "name": "heart-pulse",
+    "imports": [
+      "_button-BphhGx_9.js"
+    ]
+  },
+  "_input-Ct2Yfq0Q.js": {
+    "file": "assets/input-Ct2Yfq0Q.js",
+    "name": "input",
+    "imports": [
+      "_button-BphhGx_9.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "_label-DFWevkfW.js": {
+    "file": "assets/label-DFWevkfW.js",
     "name": "label",
     "imports": [
       "resources/js/app.tsx",
-      "_dist-BKRh42tU.js",
-      "_button-DZedaWgy.js"
+      "_dist-BQBstOK0.js",
+      "_button-BphhGx_9.js"
     ]
   },
-  "_lock-DssPwzB5.js": {
-    "file": "assets/lock-DssPwzB5.js",
+  "_lock-CNGi0vMb.js": {
+    "file": "assets/lock-CNGi0vMb.js",
     "name": "lock",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_motion-presets-Dxkkda20.js": {
-    "file": "assets/motion-presets-Dxkkda20.js",
+  "_motion-presets-DLEFzpND.js": {
+    "file": "assets/motion-presets-DLEFzpND.js",
     "name": "motion-presets",
     "imports": [
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_pencil-KbWe_glR.js": {
-    "file": "assets/pencil-KbWe_glR.js",
+  "_pencil-CqkiOlZL.js": {
+    "file": "assets/pencil-CqkiOlZL.js",
     "name": "pencil",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_pill-De2rZYRf.js": {
-    "file": "assets/pill-De2rZYRf.js",
+  "_pill-DZfEXnGV.js": {
+    "file": "assets/pill-DZfEXnGV.js",
     "name": "pill",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_play-C9Z3iddv.js": {
-    "file": "assets/play-C9Z3iddv.js",
+  "_play-Dy7tuXU_.js": {
+    "file": "assets/play-Dy7tuXU_.js",
     "name": "play",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_plus-jfhNO3L_.js": {
-    "file": "assets/plus-jfhNO3L_.js",
+  "_plus-CpJeqhZl.js": {
+    "file": "assets/plus-CpJeqhZl.js",
     "name": "plus",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_printer-BQ5VGBan.js": {
-    "file": "assets/printer-BQ5VGBan.js",
+  "_printer-BDgLKprp.js": {
+    "file": "assets/printer-BDgLKprp.js",
     "name": "printer",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_progress-Wj_uPR0S.js": {
-    "file": "assets/progress-Wj_uPR0S.js",
+  "_progress-DeI2DpJT.js": {
+    "file": "assets/progress-DeI2DpJT.js",
     "name": "progress",
     "imports": [
       "resources/js/app.tsx",
-      "_dist-5ZXybkex.js",
-      "_dist-BKRh42tU.js",
-      "_button-DZedaWgy.js"
+      "_dist-INEnIQ9t.js",
+      "_dist-BQBstOK0.js",
+      "_button-BphhGx_9.js"
     ]
   },
-  "_save-DOEBlBXO.js": {
-    "file": "assets/save-DOEBlBXO.js",
+  "_save-CKjbpMOt.js": {
+    "file": "assets/save-CKjbpMOt.js",
     "name": "save",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_search-CI5mZigS.js": {
-    "file": "assets/search-CI5mZigS.js",
-    "name": "search",
-    "imports": [
-      "_button-DZedaWgy.js"
-    ]
-  },
-  "_select-gIwwbQNh.js": {
-    "file": "assets/select-gIwwbQNh.js",
+  "_select-CcFhwmfD.js": {
+    "file": "assets/select-CcFhwmfD.js",
     "name": "select",
     "imports": [
-      "_check-BbPB2IHG.js",
-      "_AppShell-BY725W4Y.js",
+      "_check-daLiXJHU.js",
+      "_AppShell-BzHvEVOr.js",
       "resources/js/app.tsx",
-      "_dist-5ZXybkex.js",
-      "_button-DZedaWgy.js",
-      "_dist-BKRh42tU.js"
+      "_dist-INEnIQ9t.js",
+      "_button-BphhGx_9.js",
+      "_dist-BQBstOK0.js"
     ]
   },
-  "_send-AtBgYSGI.js": {
-    "file": "assets/send-AtBgYSGI.js",
+  "_send-B1ZGgHI9.js": {
+    "file": "assets/send-B1ZGgHI9.js",
     "name": "send",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_shield-check-BpZf6oix.js": {
-    "file": "assets/shield-check-BpZf6oix.js",
+  "_shield-check-BLiU8g4K.js": {
+    "file": "assets/shield-check-BLiU8g4K.js",
     "name": "shield-check",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_shield-exclamation-point-D7_mHsR6.js": {
-    "file": "assets/shield-exclamation-point-D7_mHsR6.js",
+  "_shield-exclamation-point-DMYF3I5b.js": {
+    "file": "assets/shield-exclamation-point-DMYF3I5b.js",
     "name": "shield-exclamation-point",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_stethoscope-C7_NfH1W.js": {
-    "file": "assets/stethoscope-C7_NfH1W.js",
+  "_stethoscope-SJRnMxnm.js": {
+    "file": "assets/stethoscope-SJRnMxnm.js",
     "name": "stethoscope",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_switch-BCZvWI23.js": {
-    "file": "assets/switch-BCZvWI23.js",
+  "_switch-ESygaM04.js": {
+    "file": "assets/switch-ESygaM04.js",
     "name": "switch",
     "imports": [
       "resources/js/app.tsx",
-      "_dist-5ZXybkex.js",
-      "_button-DZedaWgy.js",
-      "_dist-BKRh42tU.js"
+      "_dist-INEnIQ9t.js",
+      "_button-BphhGx_9.js",
+      "_dist-BQBstOK0.js"
     ]
   },
-  "_tabs-DJLluDRk.js": {
-    "file": "assets/tabs-DJLluDRk.js",
+  "_tabs-OCig_ZGJ.js": {
+    "file": "assets/tabs-OCig_ZGJ.js",
     "name": "tabs",
     "imports": [
       "resources/js/app.tsx",
-      "_dist-5ZXybkex.js",
-      "_AppShell-BY725W4Y.js",
-      "_dist-BKRh42tU.js",
-      "_button-DZedaWgy.js"
+      "_dist-INEnIQ9t.js",
+      "_AppShell-BzHvEVOr.js",
+      "_dist-BQBstOK0.js",
+      "_button-BphhGx_9.js"
     ]
   },
-  "_textarea-BKkndcQD.js": {
-    "file": "assets/textarea-BKkndcQD.js",
+  "_textarea-5kfHPAt2.js": {
+    "file": "assets/textarea-5kfHPAt2.js",
     "name": "textarea",
     "imports": [
-      "_button-DZedaWgy.js",
+      "_button-BphhGx_9.js",
       "resources/js/app.tsx"
     ]
   },
-  "_trash-DCdBZcP6.js": {
-    "file": "assets/trash-DCdBZcP6.js",
+  "_trash-DehDIjPO.js": {
+    "file": "assets/trash-DehDIjPO.js",
     "name": "trash",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_trending-up-BNv4bvLH.js": {
-    "file": "assets/trending-up-BNv4bvLH.js",
+  "_trending-up-DZ07LMB2.js": {
+    "file": "assets/trending-up-DZ07LMB2.js",
     "name": "trending-up",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_triangle-exclamation-point-CRQ554KL.js": {
-    "file": "assets/triangle-exclamation-point-CRQ554KL.js",
+  "_triangle-exclamation-point-4TazHS8w.js": {
+    "file": "assets/triangle-exclamation-point-4TazHS8w.js",
     "name": "triangle-exclamation-point",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_user-check-DQSeAl_B.js": {
-    "file": "assets/user-check-DQSeAl_B.js",
+  "_user-check-C0L5V9Dt.js": {
+    "file": "assets/user-check-C0L5V9Dt.js",
     "name": "user-check",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_users-Bgjr7CoN.js": {
-    "file": "assets/users-Bgjr7CoN.js",
+  "_users-BlsXywfB.js": {
+    "file": "assets/users-BlsXywfB.js",
     "name": "users",
     "imports": [
-      "_button-DZedaWgy.js"
+      "_button-BphhGx_9.js"
     ]
   },
-  "_with-selector-CqvEgcwu.js": {
-    "file": "assets/with-selector-CqvEgcwu.js",
+  "_with-selector-BfMraUM1.js": {
+    "file": "assets/with-selector-BfMraUM1.js",
     "name": "with-selector",
     "imports": [
       "resources/js/app.tsx"
@@ -750,7 +771,7 @@
     "src": "node_modules/@fontsource/inter/files/inter-vietnamese-700-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BRdsvwfw.css",
+    "file": "assets/app-eWMq5mhH.css",
     "name": "app",
     "names": [
       "app.css"
@@ -759,7 +780,7 @@
     "isEntry": true
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-B6-QzaCU.js",
+    "file": "assets/app-D9-CbEfT.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
@@ -785,9 +806,13 @@
       "resources/js/pages/Cardiologist/Patients/Report.tsx",
       "resources/js/pages/Cardiologist/Patients/Show.tsx",
       "resources/js/pages/Cardiologist/Programs/Index.tsx",
+      "resources/js/pages/Cardiologist/Screening/Index.tsx",
+      "resources/js/pages/Patient/Acceptability/Index.tsx",
       "resources/js/pages/Patient/Consent.tsx",
       "resources/js/pages/Patient/DailyTracking/Index.tsx",
       "resources/js/pages/Patient/Dashboard.tsx",
+      "resources/js/pages/Patient/Education/ExercisesLibrary.tsx",
+      "resources/js/pages/Patient/Education/NutritionAndMeds.tsx",
       "resources/js/pages/Patient/MedicalProfile.tsx",
       "resources/js/pages/Patient/Messages/Index.tsx",
       "resources/js/pages/Patient/Notifications/Index.tsx",
@@ -799,7 +824,7 @@
     ],
     "css": [
       "assets/app-C7WdNEMO.css",
-      "assets/app-BRdsvwfw.css"
+      "assets/app-eWMq5mhH.css"
     ],
     "assets": [
       "assets/inter-cyrillic-ext-400-normal-BQZuk6qB.woff2",
@@ -861,641 +886,718 @@
     ]
   },
   "resources/js/pages/Admin/ActivityLogs/Index.tsx": {
-    "file": "assets/Index-BWZbRwHc.js",
+    "file": "assets/Index-CNJb4iKY.js",
     "name": "Index",
     "src": "resources/js/pages/Admin/ActivityLogs/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_AdminLayout-CK-4WbMJ.js",
-      "_search-CI5mZigS.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_Pagination-Dp82bie8.js",
-      "_ResponsiveDataTable-gblnFFjl.js",
-      "_badge-uWC2pigZ.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_input-SMbnK2aZ.js"
+      "_AdminLayout-Bt_b0z1V.js",
+      "_AppShell-BzHvEVOr.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_Pagination-BUl_eRhM.js",
+      "_ResponsiveDataTable-B7JTgunh.js",
+      "_badge-Zk71JllA.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_input-Ct2Yfq0Q.js"
     ]
   },
   "resources/js/pages/Admin/Cardiologists/Index.tsx": {
-    "file": "assets/Index-D7qkTfXT.js",
+    "file": "assets/Index-DTMl02e5.js",
     "name": "Index",
     "src": "resources/js/pages/Admin/Cardiologists/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_pencil-KbWe_glR.js",
-      "_plus-jfhNO3L_.js",
-      "_search-CI5mZigS.js",
-      "_stethoscope-C7_NfH1W.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_Pagination-Dp82bie8.js",
-      "_ResponsiveDataTable-gblnFFjl.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_dialog-FlI0-LFm.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_select-gIwwbQNh.js",
-      "_AdminLayout-CK-4WbMJ.js"
+      "_pencil-CqkiOlZL.js",
+      "_plus-CpJeqhZl.js",
+      "_AppShell-BzHvEVOr.js",
+      "_stethoscope-SJRnMxnm.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_Pagination-BUl_eRhM.js",
+      "_ResponsiveDataTable-B7JTgunh.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_dialog-L3S_cCQz.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_select-CcFhwmfD.js",
+      "_AdminLayout-Bt_b0z1V.js"
     ]
   },
   "resources/js/pages/Admin/Dashboard.tsx": {
-    "file": "assets/Dashboard-DOavSZb0.js",
+    "file": "assets/Dashboard-Dy_WGkWd.js",
     "name": "Dashboard",
     "src": "resources/js/pages/Admin/Dashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_activity-DUg3XYVH.js",
-      "_triangle-exclamation-point-CRQ554KL.js",
-      "_AdminLayout-CK-4WbMJ.js",
-      "_clipboard-check-oWdRWwyj.js",
-      "_stethoscope-C7_NfH1W.js",
-      "_user-check-DQSeAl_B.js",
-      "_users-Bgjr7CoN.js",
-      "_AnimatedChart-DSRiMonn.js",
-      "_CartesianChart-CJvDggKE.js",
-      "_ActivityTimeline-CyIf1Q56.js",
-      "_motion-presets-Dxkkda20.js",
-      "_SectionReveal-BHgKPiG3.js",
-      "_HealthMetricCard-DpX40Tyy.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js"
+      "_activity-CApPENtV.js",
+      "_triangle-exclamation-point-4TazHS8w.js",
+      "_AdminLayout-Bt_b0z1V.js",
+      "_clipboard-check-CGYGvic-.js",
+      "_stethoscope-SJRnMxnm.js",
+      "_user-check-C0L5V9Dt.js",
+      "_users-BlsXywfB.js",
+      "_AnimatedChart-CKPv6AY7.js",
+      "_CartesianChart-DzdGwqJf.js",
+      "_ActivityTimeline-tl1ekLzD.js",
+      "_motion-presets-DLEFzpND.js",
+      "_SectionReveal-hAOf_fki.js",
+      "_HealthMetricCard-Bu0w_tTD.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js"
     ]
   },
   "resources/js/pages/Admin/Documents/Index.tsx": {
-    "file": "assets/Index-CJzeduc1.js",
+    "file": "assets/Index-BQ5xy3hw.js",
     "name": "Index",
     "src": "resources/js/pages/Admin/Documents/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js",
-      "_file-text-DFJMaHBB.js",
-      "_plus-jfhNO3L_.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_badge-uWC2pigZ.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_dialog-FlI0-LFm.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_select-gIwwbQNh.js",
-      "_tabs-DJLluDRk.js",
-      "_textarea-BKkndcQD.js",
-      "_AdminLayout-CK-4WbMJ.js"
+      "_dumbbell-B5bSDsdT.js",
+      "_file-text-YhMmKMiX.js",
+      "_plus-CpJeqhZl.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_dialog-L3S_cCQz.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_select-CcFhwmfD.js",
+      "_tabs-OCig_ZGJ.js",
+      "_textarea-5kfHPAt2.js",
+      "_AdminLayout-Bt_b0z1V.js"
     ]
   },
   "resources/js/pages/Admin/Establishments/Index.tsx": {
-    "file": "assets/Index-CHcFejuZ.js",
+    "file": "assets/Index-DazaaHwT.js",
     "name": "Index",
     "src": "resources/js/pages/Admin/Establishments/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_AdminLayout-CK-4WbMJ.js",
-      "_pencil-KbWe_glR.js",
-      "_plus-jfhNO3L_.js",
-      "_trash-DCdBZcP6.js",
-      "_ConfirmDialog-DzsWRcg-.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_Pagination-Dp82bie8.js",
-      "_ResponsiveDataTable-gblnFFjl.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_dialog-FlI0-LFm.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_switch-BCZvWI23.js"
+      "_AdminLayout-Bt_b0z1V.js",
+      "_pencil-CqkiOlZL.js",
+      "_plus-CpJeqhZl.js",
+      "_trash-DehDIjPO.js",
+      "_ConfirmDialog-0niKYLeX.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_Pagination-BUl_eRhM.js",
+      "_ResponsiveDataTable-B7JTgunh.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_dialog-L3S_cCQz.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_switch-ESygaM04.js"
     ]
   },
   "resources/js/pages/Admin/Patients/Index.tsx": {
-    "file": "assets/Index-DkOcjWic.js",
+    "file": "assets/Index-CfrGsK5a.js",
     "name": "Index",
     "src": "resources/js/pages/Admin/Patients/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_pencil-KbWe_glR.js",
-      "_search-CI5mZigS.js",
-      "_user-check-DQSeAl_B.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_Pagination-Dp82bie8.js",
-      "_ResponsiveDataTable-gblnFFjl.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_dialog-FlI0-LFm.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_select-gIwwbQNh.js",
-      "_AdminLayout-CK-4WbMJ.js"
+      "_pencil-CqkiOlZL.js",
+      "_AppShell-BzHvEVOr.js",
+      "_user-check-C0L5V9Dt.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_Pagination-BUl_eRhM.js",
+      "_ResponsiveDataTable-B7JTgunh.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_dialog-L3S_cCQz.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_select-CcFhwmfD.js",
+      "_AdminLayout-Bt_b0z1V.js"
     ]
   },
   "resources/js/pages/Admin/Roles/Index.tsx": {
-    "file": "assets/Index-BLA8-XV7.js",
+    "file": "assets/Index-D87L8fKK.js",
     "name": "Index",
     "src": "resources/js/pages/Admin/Roles/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_lock-DssPwzB5.js",
-      "_save-DOEBlBXO.js",
-      "_AdminLayout-CK-4WbMJ.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_checkbox-C3Zh9kBr.js"
+      "_lock-CNGi0vMb.js",
+      "_save-CKjbpMOt.js",
+      "_AdminLayout-Bt_b0z1V.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_checkbox-BhBW-uP1.js"
     ]
   },
   "resources/js/pages/Admin/Settings/Index.tsx": {
-    "file": "assets/Index-DyMRin3q.js",
+    "file": "assets/Index-mpkYLOr6.js",
     "name": "Index",
     "src": "resources/js/pages/Admin/Settings/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_save-DOEBlBXO.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_switch-BCZvWI23.js",
-      "_AdminLayout-CK-4WbMJ.js"
+      "_save-CKjbpMOt.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_switch-ESygaM04.js",
+      "_AdminLayout-Bt_b0z1V.js"
     ]
   },
   "resources/js/pages/Admin/Users/Index.tsx": {
-    "file": "assets/Index-CVlg6mSG.js",
+    "file": "assets/Index-B-qxr-PR.js",
     "name": "Index",
     "src": "resources/js/pages/Admin/Users/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_pencil-KbWe_glR.js",
-      "_plus-jfhNO3L_.js",
-      "_search-CI5mZigS.js",
-      "_trash-DCdBZcP6.js",
-      "_users-Bgjr7CoN.js",
-      "_ConfirmDialog-DzsWRcg-.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_Pagination-Dp82bie8.js",
-      "_ResponsiveDataTable-gblnFFjl.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_dialog-FlI0-LFm.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_select-gIwwbQNh.js",
-      "_switch-BCZvWI23.js",
-      "_AdminLayout-CK-4WbMJ.js"
+      "_pencil-CqkiOlZL.js",
+      "_plus-CpJeqhZl.js",
+      "_AppShell-BzHvEVOr.js",
+      "_trash-DehDIjPO.js",
+      "_users-BlsXywfB.js",
+      "_ConfirmDialog-0niKYLeX.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_Pagination-BUl_eRhM.js",
+      "_ResponsiveDataTable-B7JTgunh.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_dialog-L3S_cCQz.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_select-CcFhwmfD.js",
+      "_switch-ESygaM04.js",
+      "_AdminLayout-Bt_b0z1V.js"
     ]
   },
   "resources/js/pages/Auth/ForgotPassword.tsx": {
-    "file": "assets/ForgotPassword-BRx5G7b7.js",
+    "file": "assets/ForgotPassword-BZqpArnj.js",
     "name": "ForgotPassword",
     "src": "resources/js/pages/Auth/ForgotPassword.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_alert-B0TLOGKO.js",
-      "_button-DZedaWgy.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_AuthLayout-R1EeV_aV.js"
+      "_alert-3EAZWGWk.js",
+      "_button-BphhGx_9.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_AuthLayout-BfQXvM9H.js"
     ]
   },
   "resources/js/pages/Auth/Login.tsx": {
-    "file": "assets/Login-h73L2GK0.js",
+    "file": "assets/Login-CAl7dnHa.js",
     "name": "Login",
     "src": "resources/js/pages/Auth/Login.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_lock-DssPwzB5.js",
-      "_button-DZedaWgy.js",
-      "_alert-B0TLOGKO.js",
-      "_checkbox-C3Zh9kBr.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_AuthLayout-R1EeV_aV.js"
+      "_lock-CNGi0vMb.js",
+      "_button-BphhGx_9.js",
+      "_alert-3EAZWGWk.js",
+      "_checkbox-BhBW-uP1.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_AuthLayout-BfQXvM9H.js"
     ]
   },
   "resources/js/pages/Auth/Register.tsx": {
-    "file": "assets/Register-CURR5rHR.js",
+    "file": "assets/Register-B8Zsqj5p.js",
     "name": "Register",
     "src": "resources/js/pages/Auth/Register.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_shield-exclamation-point-D7_mHsR6.js",
-      "_alert-B0TLOGKO.js",
-      "_button-DZedaWgy.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_AuthLayout-R1EeV_aV.js"
+      "_shield-exclamation-point-DMYF3I5b.js",
+      "_alert-3EAZWGWk.js",
+      "_button-BphhGx_9.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_AuthLayout-BfQXvM9H.js"
     ]
   },
   "resources/js/pages/Auth/ResetPassword.tsx": {
-    "file": "assets/ResetPassword-B89h4LsV.js",
+    "file": "assets/ResetPassword-D98Er_zc.js",
     "name": "ResetPassword",
     "src": "resources/js/pages/Auth/ResetPassword.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_AuthLayout-R1EeV_aV.js"
+      "_button-BphhGx_9.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_AuthLayout-BfQXvM9H.js"
     ]
   },
   "resources/js/pages/Auth/VerifyEmail.tsx": {
-    "file": "assets/VerifyEmail-BddF7Lpy.js",
+    "file": "assets/VerifyEmail-GCGLeKmD.js",
     "name": "VerifyEmail",
     "src": "resources/js/pages/Auth/VerifyEmail.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js",
-      "_alert-B0TLOGKO.js",
-      "_AuthLayout-R1EeV_aV.js"
+      "_button-BphhGx_9.js",
+      "_alert-3EAZWGWk.js",
+      "_AuthLayout-BfQXvM9H.js"
     ]
   },
   "resources/js/pages/Cardiologist/Alerts/Index.tsx": {
-    "file": "assets/Index-DtMizEUa.js",
+    "file": "assets/Index-jJTMoZLy.js",
     "name": "Index",
     "src": "resources/js/pages/Cardiologist/Alerts/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_triangle-exclamation-point-CRQ554KL.js",
-      "_circle-check-BQj_CsQk.js",
-      "_EmptyState-DYEAUWX_.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_Pagination-Dp82bie8.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_dialog-FlI0-LFm.js",
-      "_label-DBShbVO-.js",
-      "_select-gIwwbQNh.js",
-      "_textarea-BKkndcQD.js",
-      "_CardiologistLayout-DQ4rQ5d8.js"
+      "_triangle-exclamation-point-4TazHS8w.js",
+      "_circle-check-cphZHIjC.js",
+      "_EmptyState-DzJVLSGp.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_Pagination-BUl_eRhM.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_dialog-L3S_cCQz.js",
+      "_label-DFWevkfW.js",
+      "_select-CcFhwmfD.js",
+      "_textarea-5kfHPAt2.js",
+      "_CardiologistLayout-BLaOSs6O.js"
     ]
   },
   "resources/js/pages/Cardiologist/Dashboard.tsx": {
-    "file": "assets/Dashboard-03bWJy9q.js",
+    "file": "assets/Dashboard-BFp8ljHJ.js",
     "name": "Dashboard",
     "src": "resources/js/pages/Cardiologist/Dashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_activity-DUg3XYVH.js",
-      "_triangle-exclamation-point-CRQ554KL.js",
-      "_arrow-right-CcvOFLkB.js",
-      "_circle-check-BQj_CsQk.js",
-      "_clipboard-check-oWdRWwyj.js",
-      "_trending-up-BNv4bvLH.js",
-      "_users-Bgjr7CoN.js",
-      "_ActivityTimeline-CyIf1Q56.js",
-      "_motion-presets-Dxkkda20.js",
-      "_CardioProgress-2U9LvoRI.js",
-      "_SectionReveal-BHgKPiG3.js",
-      "_HealthMetricCard-DpX40Tyy.js",
-      "_AppShell-BY725W4Y.js",
-      "_button-DZedaWgy.js",
-      "_badge-uWC2pigZ.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_CardiologistLayout-DQ4rQ5d8.js"
+      "_activity-CApPENtV.js",
+      "_triangle-exclamation-point-4TazHS8w.js",
+      "_arrow-right-Bb6hMTLV.js",
+      "_circle-check-cphZHIjC.js",
+      "_clipboard-check-CGYGvic-.js",
+      "_trending-up-DZ07LMB2.js",
+      "_users-BlsXywfB.js",
+      "_ActivityTimeline-tl1ekLzD.js",
+      "_motion-presets-DLEFzpND.js",
+      "_CardioProgress-BRpaR-rM.js",
+      "_SectionReveal-hAOf_fki.js",
+      "_HealthMetricCard-Bu0w_tTD.js",
+      "_AppShell-BzHvEVOr.js",
+      "_button-BphhGx_9.js",
+      "_badge-Zk71JllA.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_CardiologistLayout-BLaOSs6O.js"
     ]
   },
   "resources/js/pages/Cardiologist/Notifications/Index.tsx": {
-    "file": "assets/Index-B1LjYTg6.js",
+    "file": "assets/Index-CNBYq7j3.js",
     "name": "Index",
     "src": "resources/js/pages/Cardiologist/Notifications/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_AppShell-BY725W4Y.js",
-      "_AnimatedNotification-DRMO_icB.js",
-      "_EmptyState-DYEAUWX_.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_button-DZedaWgy.js",
-      "_CardiologistLayout-DQ4rQ5d8.js"
+      "_AppShell-BzHvEVOr.js",
+      "_AnimatedNotification-CMaWgqhG.js",
+      "_EmptyState-DzJVLSGp.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_button-BphhGx_9.js",
+      "_CardiologistLayout-BLaOSs6O.js"
     ]
   },
   "resources/js/pages/Cardiologist/Patients/Index.tsx": {
-    "file": "assets/Index-gjB6tUVH.js",
+    "file": "assets/Index-G8v5H3Hn.js",
     "name": "Index",
     "src": "resources/js/pages/Cardiologist/Patients/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_triangle-exclamation-point-CRQ554KL.js",
-      "_button-DZedaWgy.js",
-      "_plus-jfhNO3L_.js",
-      "_search-CI5mZigS.js",
-      "_users-Bgjr7CoN.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_Pagination-Dp82bie8.js",
-      "_ResponsiveDataTable-gblnFFjl.js",
-      "_badge-uWC2pigZ.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_dialog-FlI0-LFm.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_progress-Wj_uPR0S.js",
-      "_select-gIwwbQNh.js",
-      "_CardiologistLayout-DQ4rQ5d8.js"
+      "_triangle-exclamation-point-4TazHS8w.js",
+      "_download-CGCyYAG9.js",
+      "_button-BphhGx_9.js",
+      "_plus-CpJeqhZl.js",
+      "_AppShell-BzHvEVOr.js",
+      "_users-BlsXywfB.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_Pagination-BUl_eRhM.js",
+      "_ResponsiveDataTable-B7JTgunh.js",
+      "_badge-Zk71JllA.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_dialog-L3S_cCQz.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_progress-DeI2DpJT.js",
+      "_select-CcFhwmfD.js",
+      "_CardiologistLayout-BLaOSs6O.js"
     ]
   },
   "resources/js/pages/Cardiologist/Patients/Report.tsx": {
-    "file": "assets/Report-CuKMolUk.js",
+    "file": "assets/Report-BW6GBpWK.js",
     "name": "Report",
     "src": "resources/js/pages/Cardiologist/Patients/Report.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js",
-      "_heart-pulse-DmB-Upja.js",
-      "_printer-BQ5VGBan.js",
-      "_badge-uWC2pigZ.js"
+      "_button-BphhGx_9.js",
+      "_heart-pulse-yU5Jm7-M.js",
+      "_printer-BDgLKprp.js",
+      "_badge-Zk71JllA.js"
     ]
   },
   "resources/js/pages/Cardiologist/Patients/Show.tsx": {
-    "file": "assets/Show-Ciu-YrGv.js",
+    "file": "assets/Show-Bbigb08M.js",
     "name": "Show",
     "src": "resources/js/pages/Cardiologist/Patients/Show.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_activity-DUg3XYVH.js",
-      "_triangle-exclamation-point-CRQ554KL.js",
-      "_download-CHPcXPca.js",
-      "_file-text-DFJMaHBB.js",
-      "_heart-pulse-DmB-Upja.js",
-      "_plus-jfhNO3L_.js",
-      "_printer-BQ5VGBan.js",
-      "_save-DOEBlBXO.js",
-      "_send-AtBgYSGI.js",
-      "_trash-DCdBZcP6.js",
-      "_button-DZedaWgy.js",
-      "_CartesianChart-CJvDggKE.js",
-      "_LineChart-COQzU0J_.js",
-      "_motion-presets-Dxkkda20.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_AnimatedCounter-B0GIzouf.js",
-      "_badge-uWC2pigZ.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_progress-Wj_uPR0S.js",
-      "_select-gIwwbQNh.js",
-      "_switch-BCZvWI23.js",
-      "_tabs-DJLluDRk.js",
-      "_textarea-BKkndcQD.js",
-      "_CardiologistLayout-DQ4rQ5d8.js"
+      "_activity-CApPENtV.js",
+      "_triangle-exclamation-point-4TazHS8w.js",
+      "_download-CGCyYAG9.js",
+      "_file-text-YhMmKMiX.js",
+      "_heart-pulse-yU5Jm7-M.js",
+      "_plus-CpJeqhZl.js",
+      "_printer-BDgLKprp.js",
+      "_save-CKjbpMOt.js",
+      "_send-B1ZGgHI9.js",
+      "_trash-DehDIjPO.js",
+      "_button-BphhGx_9.js",
+      "_CartesianChart-DzdGwqJf.js",
+      "_LineChart-CE1loBky.js",
+      "_motion-presets-DLEFzpND.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_StatCard-CFuS67TU.js",
+      "_badge-Zk71JllA.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_progress-DeI2DpJT.js",
+      "_select-CcFhwmfD.js",
+      "_switch-ESygaM04.js",
+      "_tabs-OCig_ZGJ.js",
+      "_textarea-5kfHPAt2.js",
+      "_CardiologistLayout-BLaOSs6O.js"
     ]
   },
   "resources/js/pages/Cardiologist/Programs/Index.tsx": {
-    "file": "assets/Index-CuBo63-3.js",
+    "file": "assets/Index-6tZArt9y.js",
     "name": "Index",
     "src": "resources/js/pages/Cardiologist/Programs/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_clipboard-check-oWdRWwyj.js",
-      "_plus-jfhNO3L_.js",
-      "_EmptyState-DYEAUWX_.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_Pagination-Dp82bie8.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_checkbox-C3Zh9kBr.js",
-      "_dialog-FlI0-LFm.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_progress-Wj_uPR0S.js",
-      "_select-gIwwbQNh.js",
-      "_textarea-BKkndcQD.js",
-      "_CardiologistLayout-DQ4rQ5d8.js"
+      "_clipboard-check-CGYGvic-.js",
+      "_plus-CpJeqhZl.js",
+      "_EmptyState-DzJVLSGp.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_Pagination-BUl_eRhM.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_checkbox-BhBW-uP1.js",
+      "_dialog-L3S_cCQz.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_progress-DeI2DpJT.js",
+      "_select-CcFhwmfD.js",
+      "_textarea-5kfHPAt2.js",
+      "_CardiologistLayout-BLaOSs6O.js"
+    ]
+  },
+  "resources/js/pages/Cardiologist/Screening/Index.tsx": {
+    "file": "assets/Index-Dr65UuQr.js",
+    "name": "Index",
+    "src": "resources/js/pages/Cardiologist/Screening/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_clipboard-list-CAmgK_F6.js",
+      "_plus-CpJeqhZl.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_Pagination-BUl_eRhM.js",
+      "_ResponsiveDataTable-B7JTgunh.js",
+      "_StatCard-CFuS67TU.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_dialog-L3S_cCQz.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_select-CcFhwmfD.js",
+      "_switch-ESygaM04.js",
+      "_CardiologistLayout-BLaOSs6O.js"
+    ]
+  },
+  "resources/js/pages/Patient/Acceptability/Index.tsx": {
+    "file": "assets/Index-BweExvvF.js",
+    "name": "Index",
+    "src": "resources/js/pages/Patient/Acceptability/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_circle-check-cphZHIjC.js",
+      "_clipboard-check-CGYGvic-.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_label-DFWevkfW.js",
+      "_switch-ESygaM04.js",
+      "_textarea-5kfHPAt2.js",
+      "_PatientLayout-D8IY9tME.js"
     ]
   },
   "resources/js/pages/Patient/Consent.tsx": {
-    "file": "assets/Consent-BW7a4ocT.js",
+    "file": "assets/Consent-Bz01ZaNQ.js",
     "name": "Consent",
     "src": "resources/js/pages/Patient/Consent.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_shield-check-BpZf6oix.js",
-      "_button-DZedaWgy.js",
-      "_checkbox-C3Zh9kBr.js",
-      "_AuthLayout-R1EeV_aV.js"
+      "_shield-check-BLiU8g4K.js",
+      "_button-BphhGx_9.js",
+      "_checkbox-BhBW-uP1.js",
+      "_AuthLayout-BfQXvM9H.js"
     ]
   },
   "resources/js/pages/Patient/DailyTracking/Index.tsx": {
-    "file": "assets/Index-BCyYwJV7.js",
+    "file": "assets/Index-CWvYz-zy.js",
     "name": "Index",
     "src": "resources/js/pages/Patient/DailyTracking/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_activity-DUg3XYVH.js",
-      "_triangle-exclamation-point-CRQ554KL.js",
-      "_circle-check-BQj_CsQk.js",
-      "_pill-De2rZYRf.js",
-      "_save-DOEBlBXO.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_checkbox-C3Zh9kBr.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_switch-BCZvWI23.js",
-      "_textarea-BKkndcQD.js",
-      "_PatientLayout-CZj3P7lm.js"
+      "_activity-CApPENtV.js",
+      "_triangle-exclamation-point-4TazHS8w.js",
+      "_circle-check-cphZHIjC.js",
+      "_pill-DZfEXnGV.js",
+      "_save-CKjbpMOt.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_checkbox-BhBW-uP1.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_switch-ESygaM04.js",
+      "_textarea-5kfHPAt2.js",
+      "_PatientLayout-D8IY9tME.js"
     ]
   },
   "resources/js/pages/Patient/Dashboard.tsx": {
-    "file": "assets/Dashboard-Rv0fP-2k.js",
+    "file": "assets/Dashboard-alZ6-oB8.js",
     "name": "Dashboard",
     "src": "resources/js/pages/Patient/Dashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_activity-DUg3XYVH.js",
-      "_arrow-right-CcvOFLkB.js",
-      "_PatientLayout-CZj3P7lm.js",
-      "_circle-check-BQj_CsQk.js",
-      "_heart-pulse-DmB-Upja.js",
-      "_play-C9Z3iddv.js",
-      "_button-DZedaWgy.js",
-      "_stethoscope-C7_NfH1W.js",
-      "_ActivityTimeline-CyIf1Q56.js",
-      "_motion-presets-Dxkkda20.js",
-      "_CardioProgress-2U9LvoRI.js",
-      "_SectionReveal-BHgKPiG3.js",
-      "_HealthMetricCard-DpX40Tyy.js",
-      "_badge-uWC2pigZ.js",
-      "_FlashToasts-DWcBlzQ7.js"
+      "_activity-CApPENtV.js",
+      "_arrow-right-Bb6hMTLV.js",
+      "_PatientLayout-D8IY9tME.js",
+      "_circle-check-cphZHIjC.js",
+      "_heart-pulse-yU5Jm7-M.js",
+      "_play-Dy7tuXU_.js",
+      "_button-BphhGx_9.js",
+      "_stethoscope-SJRnMxnm.js",
+      "_ActivityTimeline-tl1ekLzD.js",
+      "_motion-presets-DLEFzpND.js",
+      "_CardioProgress-BRpaR-rM.js",
+      "_SectionReveal-hAOf_fki.js",
+      "_HealthMetricCard-Bu0w_tTD.js",
+      "_badge-Zk71JllA.js",
+      "_FlashToasts-BHPyuaWY.js"
+    ]
+  },
+  "resources/js/pages/Patient/Education/ExercisesLibrary.tsx": {
+    "file": "assets/ExercisesLibrary-Bu6WV0U-.js",
+    "name": "ExercisesLibrary",
+    "src": "resources/js/pages/Patient/Education/ExercisesLibrary.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_dumbbell-B5bSDsdT.js",
+      "_button-BphhGx_9.js",
+      "_shield-exclamation-point-DMYF3I5b.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_badge-Zk71JllA.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_PatientLayout-D8IY9tME.js"
+    ]
+  },
+  "resources/js/pages/Patient/Education/NutritionAndMeds.tsx": {
+    "file": "assets/NutritionAndMeds-CUmgov5H.js",
+    "name": "NutritionAndMeds",
+    "src": "resources/js/pages/Patient/Education/NutritionAndMeds.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_button-BphhGx_9.js",
+      "_pill-DZfEXnGV.js",
+      "_shield-exclamation-point-DMYF3I5b.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_badge-Zk71JllA.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_PatientLayout-D8IY9tME.js"
     ]
   },
   "resources/js/pages/Patient/MedicalProfile.tsx": {
-    "file": "assets/MedicalProfile-CBsQc8gN.js",
+    "file": "assets/MedicalProfile-Dd0pTQmp.js",
     "name": "MedicalProfile",
     "src": "resources/js/pages/Patient/MedicalProfile.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_download-CHPcXPca.js",
-      "_file-text-DFJMaHBB.js",
-      "_heart-pulse-DmB-Upja.js",
-      "_pill-De2rZYRf.js",
-      "_stethoscope-C7_NfH1W.js",
-      "_AppShell-BY725W4Y.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_PatientLayout-CZj3P7lm.js"
+      "_download-CGCyYAG9.js",
+      "_file-text-YhMmKMiX.js",
+      "_heart-pulse-yU5Jm7-M.js",
+      "_pill-DZfEXnGV.js",
+      "_stethoscope-SJRnMxnm.js",
+      "_AppShell-BzHvEVOr.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_PatientLayout-D8IY9tME.js"
     ]
   },
   "resources/js/pages/Patient/Messages/Index.tsx": {
-    "file": "assets/Index-Bv_nEPBa.js",
+    "file": "assets/Index-DXTa04Py.js",
     "name": "Index",
     "src": "resources/js/pages/Patient/Messages/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_lock-DssPwzB5.js",
-      "_PatientLayout-CZj3P7lm.js",
-      "_send-AtBgYSGI.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_textarea-BKkndcQD.js"
+      "_lock-CNGi0vMb.js",
+      "_PatientLayout-D8IY9tME.js",
+      "_send-B1ZGgHI9.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_textarea-5kfHPAt2.js"
     ]
   },
   "resources/js/pages/Patient/Notifications/Index.tsx": {
-    "file": "assets/Index-Cbw4bB_q.js",
+    "file": "assets/Index-ByiharFS.js",
     "name": "Index",
     "src": "resources/js/pages/Patient/Notifications/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_AppShell-BY725W4Y.js",
-      "_AnimatedNotification-DRMO_icB.js",
-      "_EmptyState-DYEAUWX_.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_button-DZedaWgy.js",
-      "_PatientLayout-CZj3P7lm.js"
+      "_AppShell-BzHvEVOr.js",
+      "_AnimatedNotification-CMaWgqhG.js",
+      "_EmptyState-DzJVLSGp.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_button-BphhGx_9.js",
+      "_PatientLayout-D8IY9tME.js"
     ]
   },
   "resources/js/pages/Patient/Program/Index.tsx": {
-    "file": "assets/Index-QU_31wCc.js",
+    "file": "assets/Index-DWnLUdPZ.js",
     "name": "Index",
     "src": "resources/js/pages/Patient/Program/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_PatientLayout-CZj3P7lm.js",
-      "_circle-check-BQj_CsQk.js",
-      "_clock-CvjRhOxh.js",
-      "_play-C9Z3iddv.js",
-      "_EmptyState-DYEAUWX_.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_badge-uWC2pigZ.js",
-      "_button-DZedaWgy.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_tabs-DJLluDRk.js"
+      "_PatientLayout-D8IY9tME.js",
+      "_circle-check-cphZHIjC.js",
+      "_clock-DGStgk6Z.js",
+      "_play-Dy7tuXU_.js",
+      "_EmptyState-DzJVLSGp.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_badge-Zk71JllA.js",
+      "_button-BphhGx_9.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_tabs-OCig_ZGJ.js"
     ]
   },
   "resources/js/pages/Patient/Program/SessionRunner.tsx": {
-    "file": "assets/SessionRunner-D1W92-nu.js",
+    "file": "assets/SessionRunner-DNURAjsa.js",
     "name": "SessionRunner",
     "src": "resources/js/pages/Patient/Program/SessionRunner.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_triangle-exclamation-point-CRQ554KL.js",
-      "_circle-check-BQj_CsQk.js",
-      "_button-DZedaWgy.js",
-      "_play-C9Z3iddv.js",
-      "_shield-exclamation-point-D7_mHsR6.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_alert-B0TLOGKO.js",
-      "_badge-uWC2pigZ.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_checkbox-C3Zh9kBr.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_select-gIwwbQNh.js",
-      "_textarea-BKkndcQD.js",
-      "_PatientLayout-CZj3P7lm.js"
+      "_triangle-exclamation-point-4TazHS8w.js",
+      "_circle-check-cphZHIjC.js",
+      "_button-BphhGx_9.js",
+      "_play-Dy7tuXU_.js",
+      "_shield-exclamation-point-DMYF3I5b.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_alert-3EAZWGWk.js",
+      "_badge-Zk71JllA.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_checkbox-BhBW-uP1.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_select-CcFhwmfD.js",
+      "_textarea-5kfHPAt2.js",
+      "_PatientLayout-D8IY9tME.js"
     ]
   },
   "resources/js/pages/Patient/Progress/Index.tsx": {
-    "file": "assets/Index-C41MXvVC.js",
+    "file": "assets/Index-DsOsv1Jf.js",
     "name": "Index",
     "src": "resources/js/pages/Patient/Progress/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_activity-DUg3XYVH.js",
-      "_circle-check-BQj_CsQk.js",
-      "_clock-CvjRhOxh.js",
-      "_trending-up-BNv4bvLH.js",
-      "_AnimatedChart-DSRiMonn.js",
-      "_CartesianChart-CJvDggKE.js",
-      "_LineChart-COQzU0J_.js",
-      "_HealthMetricCard-DpX40Tyy.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_PatientLayout-CZj3P7lm.js"
+      "_activity-CApPENtV.js",
+      "_circle-check-cphZHIjC.js",
+      "_clock-DGStgk6Z.js",
+      "_trending-up-DZ07LMB2.js",
+      "_AnimatedChart-CKPv6AY7.js",
+      "_CartesianChart-DzdGwqJf.js",
+      "_LineChart-CE1loBky.js",
+      "_HealthMetricCard-Bu0w_tTD.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_PatientLayout-D8IY9tME.js"
     ]
   },
   "resources/js/pages/Profile/Settings.tsx": {
-    "file": "assets/Settings-CQ4pMjVI.js",
+    "file": "assets/Settings-C3RIjt_c.js",
     "name": "Settings",
     "src": "resources/js/pages/Profile/Settings.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_button-DZedaWgy.js",
-      "_shield-check-BpZf6oix.js",
-      "_trash-DCdBZcP6.js",
-      "_AppShell-BY725W4Y.js",
-      "_PageHeader-CkHYMSbq.js",
-      "_badge-uWC2pigZ.js",
-      "_FlashToasts-DWcBlzQ7.js",
-      "_input-SMbnK2aZ.js",
-      "_label-DBShbVO-.js",
-      "_AdminLayout-CK-4WbMJ.js",
-      "_CardiologistLayout-DQ4rQ5d8.js",
-      "_PatientLayout-CZj3P7lm.js"
+      "_button-BphhGx_9.js",
+      "_shield-check-BLiU8g4K.js",
+      "_trash-DehDIjPO.js",
+      "_AppShell-BzHvEVOr.js",
+      "_PageHeader-Ww_krKfb.js",
+      "_badge-Zk71JllA.js",
+      "_FlashToasts-BHPyuaWY.js",
+      "_input-Ct2Yfq0Q.js",
+      "_label-DFWevkfW.js",
+      "_AdminLayout-Bt_b0z1V.js",
+      "_CardiologistLayout-BLaOSs6O.js",
+      "_PatientLayout-D8IY9tME.js"
     ]
   },
   "resources/js/pages/Welcome.tsx": {
-    "file": "assets/Welcome-DqTRIrzt.js",
+    "file": "assets/Welcome-C3f-Xd_z.js",
     "name": "Welcome",
     "src": "resources/js/pages/Welcome.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_activity-DUg3XYVH.js",
-      "_arrow-right-CcvOFLkB.js",
-      "_shield-check-BpZf6oix.js",
-      "_stethoscope-C7_NfH1W.js",
-      "_motion-presets-Dxkkda20.js",
-      "_SectionReveal-BHgKPiG3.js",
-      "_button-DZedaWgy.js"
+      "_activity-CApPENtV.js",
+      "_arrow-right-Bb6hMTLV.js",
+      "_shield-check-BLiU8g4K.js",
+      "_stethoscope-SJRnMxnm.js",
+      "_motion-presets-DLEFzpND.js",
+      "_SectionReveal-hAOf_fki.js",
+      "_button-BphhGx_9.js"
     ]
   }
 }

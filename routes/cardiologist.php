@@ -9,7 +9,10 @@ use App\Http\Controllers\Cardiologist\NoteController;
 use App\Http\Controllers\Cardiologist\NotificationController;
 use App\Http\Controllers\Cardiologist\PatientController;
 use App\Http\Controllers\Cardiologist\ProgramController;
+use App\Http\Controllers\Cardiologist\ProtocolEvaluationController;
 use App\Http\Controllers\Cardiologist\ReportController;
+use App\Http\Controllers\Cardiologist\ScreeningController;
+use App\Http\Controllers\Cardiologist\SpssExportController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified', 'role:cardiologist'])
@@ -19,9 +22,21 @@ Route::middleware(['auth', 'verified', 'role:cardiologist'])
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
         Route::get('/patients', [PatientController::class, 'index'])->name('patients.index');
+        Route::get('/screening', [ScreeningController::class, 'index'])->name('screening.index');
+        Route::post('/screening', [ScreeningController::class, 'store'])->name('screening.store');
+        Route::get('/patients/export-spss', [SpssExportController::class, 'export'])->name('patients.export-spss');
         Route::post('/patients', [PatientController::class, 'store'])->name('patients.store');
         Route::get('/patients/{patient}', [PatientController::class, 'show'])->name('patients.show');
         Route::get('/patients/{patient}/report', [ReportController::class, 'show'])->name('patients.report');
+        Route::get('/patients/{patient}/report/pdf', [ReportController::class, 'downloadPdf'])->name('patients.report.pdf');
+        Route::post('/patients/{patient}/evaluations', [ProtocolEvaluationController::class, 'storeEvaluation'])
+            ->name('patients.evaluations.store');
+        Route::post('/patients/{patient}/weekly-reviews', [ProtocolEvaluationController::class, 'storeWeeklyReview'])
+            ->name('patients.weekly-reviews.store');
+        Route::post('/patients/{patient}/adverse-events', [ProtocolEvaluationController::class, 'storeAdverseEvent'])
+            ->name('patients.adverse-events.store');
+        Route::post('/patients/{patient}/difficulties', [ProtocolEvaluationController::class, 'storeTechnicalDifficulty'])
+            ->name('patients.difficulties.store');
         Route::post('/patients/{patient}/messages', [MessageController::class, 'store'])->name('patients.messages.store');
         Route::put('/patients/{patient}', [PatientController::class, 'update'])->name('patients.update');
 

@@ -128,6 +128,9 @@ interface PatientShowProps {
         borg_score: number | null;
         pre_session_hr: number | null;
         post_session_hr: number | null;
+        post_session_systolic_bp: number | null;
+        post_session_diastolic_bp: number | null;
+        exercises_done?: string[];
         difficulties_notes: string | null;
         patient_notes: string | null;
         status_label: string;
@@ -178,6 +181,26 @@ interface PatientShowProps {
         is_mine: boolean;
         created_at: string | null;
     }>;
+    evaluations: Array<{
+        id: number;
+        timepoint: string;
+        evaluated_at: string;
+        nyha_class: string | null;
+        six_mwt_distance_m: number | null;
+        kccq_score: string | null;
+        borg_score: number | null;
+        phase_decision: string | null;
+        notes: string | null;
+    }>;
+    weeklyReviews: Array<{
+        id: number;
+        week_number: number;
+        reviewed_at: string;
+        adherence_percentage: number | null;
+        tolerance_level: string;
+        decision: string;
+        clinical_rationale: string;
+    }>;
     charts: {
         metrics: Array<{ date: string; weight: number | null; fatigue: number | null; dyspnea: number | null }>;
         vitals: Array<{ date: string; hr: number | null; systolic: number | null; diastolic: number | null }>;
@@ -204,6 +227,8 @@ export default function PatientShow({
     notes,
     documents,
     messages,
+    evaluations,
+    weeklyReviews,
     charts,
     catalog,
 }: PatientShowProps) {
@@ -251,6 +276,26 @@ export default function PatientShow({
         body: '',
     });
 
+    const evalForm = useForm({
+        timepoint: 'S0',
+        evaluated_at: new Date().toISOString().slice(0, 10),
+        nyha_class: medicalRecord.nyha_class || 'II',
+        six_mwt_distance_m: '',
+        kccq_score: '',
+        borg_score: '',
+        phase_decision: 'maintain',
+        notes: '',
+    });
+
+    const reviewForm = useForm({
+        week_number: 1,
+        reviewed_at: new Date().toISOString().slice(0, 10),
+        adherence_percentage: patient.adherence,
+        tolerance_level: 'green',
+        decision: 'maintain',
+        clinical_rationale: '',
+    });
+
     const docForm = useForm<{
         title: string;
         category: string;
@@ -294,9 +339,15 @@ export default function PatientShow({
                 actions={
                     <div className="flex flex-wrap items-center gap-2">
                         <Button asChild variant="outline" size="sm">
+                            <a href={`/cardiologist/patients/${patient.id}/report/pdf`}>
+                                <Download className="h-4 w-4" />
+                                Télécharger PDF (30j)
+                            </a>
+                        </Button>
+                        <Button asChild variant="outline" size="sm">
                             <Link href={`/cardiologist/patients/${patient.id}/report`}>
                                 <Printer className="h-4 w-4" />
-                                Bilan PDF (30j)
+                                Aperçu
                             </Link>
                         </Button>
                         <Badge variant={patient.status === 'active' ? 'success' : 'secondary'}>
@@ -322,6 +373,7 @@ export default function PatientShow({
                     <TabsTrigger value="documents">9. Documents ({documents.length})</TabsTrigger>
                     <TabsTrigger value="notes">10. Notes ({notes.length})</TabsTrigger>
                     <TabsTrigger value="messages">11. Messages ({messages.length})</TabsTrigger>
+                    <TabsTrigger value="protocol">12. Protocole S0–S12</TabsTrigger>
                 </TabsList>
 
                 {/* 1. VUE GÉNÉRALE */}
@@ -825,7 +877,15 @@ export default function PatientShow({
                                                 {s.pre_session_hr && s.post_session_hr
                                                     ? ` • FC ${s.pre_session_hr} → ${s.post_session_hr} bpm`
                                                     : ''}
+                                                {s.post_session_systolic_bp
+                                                    ? ` • PA après : ${s.post_session_systolic_bp}/${s.post_session_diastolic_bp} mmHg`
+                                                    : ''}
                                             </p>
+                                            {s.exercises_done && s.exercises_done.length > 0 && (
+                                                <p className="mt-1 text-xs text-[#0C4A6E]">
+                                                    Exercices : {s.exercises_done.join(', ')}
+                                                </p>
+                                            )}
                                             {s.difficulties_notes && (
                                                 <p className="mt-1 text-xs text-[#DC2626]">
                                                     Difficultés : {s.difficulties_notes}
@@ -1210,6 +1270,166 @@ export default function PatientShow({
                                     Envoyer
                                 </Button>
                             </form>
+                        </CardContent>
+                    </Card>
+                </TabsContent>
+
+                {/* 12. PROTOCOLE S0-S12 & CONTRÔLE HEBDO */}
+                <TabsContent value="protocol" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Visite hospitalière (S0, S2, S6, S12)</CardTitle>
+                            <CardDescription>TM6, KCCQ, Borg et décision de passage de phase.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            <form
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    evalForm.post(`/cardiologist/patients/${patient.id}/evaluations`, {
+                                        preserveScroll: true,
+                                    });
+                                }}
+                                className="space-y-3"
+                            >
+                                <div className="grid grid-cols-2 gap-3">
+                                    <Select
+                                        value={evalForm.data.timepoint}
+                                        onValueChange={(v) => evalForm.setData('timepoint', v)}
+                                    >
+                                        <SelectTrigger><SelectValue /></SelectTrigger>
+                                        <SelectContent>
+                                            {['S0', 'S2', 'S6', 'S12'].map((tp) => (
+                                                <SelectItem key={tp} value={tp}>{tp}</SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    <Input
+                                        type="date"
+                                        value={evalForm.data.evaluated_at}
+                                        onChange={(e) => evalForm.setData('evaluated_at', e.target.value)}
+                                    />
+                                </div>
+                                <div className="grid grid-cols-3 gap-3">
+                                    <Input
+                                        type="number"
+                                        placeholder="TM6 (m)"
+                                        value={evalForm.data.six_mwt_distance_m}
+                                        onChange={(e) => evalForm.setData('six_mwt_distance_m', e.target.value)}
+                                    />
+                                    <Input
+                                        type="number"
+                                        step="0.1"
+                                        placeholder="KCCQ (0-100)"
+                                        value={evalForm.data.kccq_score}
+                                        onChange={(e) => evalForm.setData('kccq_score', e.target.value)}
+                                    />
+                                    <Select
+                                        value={evalForm.data.phase_decision}
+                                        onValueChange={(v) => evalForm.setData('phase_decision', v)}
+                                    >
+                                        <SelectTrigger><SelectValue /></SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="advance">Passer phase suiv.</SelectItem>
+                                            <SelectItem value="maintain">Maintenir phase</SelectItem>
+                                            <SelectItem value="regress">Régresser phase</SelectItem>
+                                            <SelectItem value="suspend">Interrompre</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                                <Textarea
+                                    placeholder="Notes cliniques de la visite..."
+                                    value={evalForm.data.notes}
+                                    onChange={(e) => evalForm.setData('notes', e.target.value)}
+                                />
+                                <Button type="submit" disabled={evalForm.processing}>Enregistrer visite</Button>
+                            </form>
+
+                            <div className="divide-y divide-slate-100 pt-2">
+                                {evaluations.map((ev) => (
+                                    <div key={ev.id} className="flex items-center justify-between py-2 text-sm">
+                                        <div>
+                                            <span className="font-bold text-[#0C4A6E]">{ev.timepoint}</span> ({ev.evaluated_at})
+                                            <p className="text-xs text-[#64748B]">
+                                                TM6 : {ev.six_mwt_distance_m ?? '—'} m • KCCQ : {ev.kccq_score ?? '—'}
+                                            </p>
+                                        </div>
+                                        <Badge variant="secondary">{ev.phase_decision ?? '—'}</Badge>
+                                    </div>
+                                ))}
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Contrôle hebdomadaire (S1–S12)</CardTitle>
+                            <CardDescription>Suivi de tolérance (Vert/Orange/Rouge) et décision.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            <form
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    reviewForm.post(`/cardiologist/patients/${patient.id}/weekly-reviews`, {
+                                        preserveScroll: true,
+                                        onSuccess: () => reviewForm.reset('clinical_rationale'),
+                                    });
+                                }}
+                                className="space-y-3"
+                            >
+                                <div className="grid grid-cols-3 gap-3">
+                                    <Input
+                                        type="number"
+                                        min={1}
+                                        max={12}
+                                        value={reviewForm.data.week_number}
+                                        onChange={(e) => reviewForm.setData('week_number', Number(e.target.value))}
+                                    />
+                                    <Select
+                                        value={reviewForm.data.tolerance_level}
+                                        onValueChange={(v) => reviewForm.setData('tolerance_level', v)}
+                                    >
+                                        <SelectTrigger><SelectValue /></SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="green">Vert</SelectItem>
+                                            <SelectItem value="orange">Orange</SelectItem>
+                                            <SelectItem value="red">Rouge</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                    <Select
+                                        value={reviewForm.data.decision}
+                                        onValueChange={(v) => reviewForm.setData('decision', v)}
+                                    >
+                                        <SelectTrigger><SelectValue /></SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="maintain">Maintenir</SelectItem>
+                                            <SelectItem value="modify">Modifier</SelectItem>
+                                            <SelectItem value="in_person_visit">Visite présentielle</SelectItem>
+                                            <SelectItem value="suspend">Suspendre</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                                <Textarea
+                                    required
+                                    placeholder="Éléments cliniques motivant la décision..."
+                                    value={reviewForm.data.clinical_rationale}
+                                    onChange={(e) => reviewForm.setData('clinical_rationale', e.target.value)}
+                                />
+                                <Button type="submit" disabled={reviewForm.processing}>Documenter semaine</Button>
+                            </form>
+
+                            <div className="divide-y divide-slate-100 pt-2">
+                                {weeklyReviews.map((rev) => (
+                                    <div key={rev.id} className="py-2 text-sm">
+                                        <div className="flex items-center justify-between">
+                                            <span className="font-semibold">Semaine S{rev.week_number} ({rev.reviewed_at})</span>
+                                            <Badge variant={rev.tolerance_level === 'red' ? 'danger' : rev.tolerance_level === 'orange' ? 'warning' : 'success'}>
+                                                {rev.tolerance_level}
+                                            </Badge>
+                                        </div>
+                                        <p className="mt-1 text-xs text-[#64748B]">{rev.clinical_rationale}</p>
+                                    </div>
+                                ))}
+                            </div>
                         </CardContent>
                     </Card>
                 </TabsContent>

@@ -49,6 +49,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'appName' => config('app.name', 'Cardio Rehab'),
+            'locale' => app()->getLocale(),
             'auth' => [
                 'user' => $user ? [
                     'id' => $user->id,

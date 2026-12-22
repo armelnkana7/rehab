@@ -15,7 +15,9 @@ use App\Enums\ProgramStatus;
 use App\Enums\SessionStatus;
 use App\Enums\UserRole;
 use App\Enums\VitalSignContext;
+use App\Models\AdverseEvent;
 use App\Models\CardiologistProfile;
+use App\Models\ClinicalEvaluation;
 use App\Models\DailyHealthMetric;
 use App\Models\Diagnosis;
 use App\Models\Establishment;
@@ -30,6 +32,8 @@ use App\Models\RehabilitationPhase;
 use App\Models\RehabilitationProgram;
 use App\Models\ScheduledSession;
 use App\Models\ScheduledSessionExercise;
+use App\Models\ScreeningLog;
+use App\Models\TechnicalDifficulty;
 use App\Models\TreatmentRecord;
 use App\Models\User;
 use App\Models\VitalSign;
@@ -132,16 +136,31 @@ class DemoDataSeeder extends Seeder
         $patient = PatientProfile::updateOrCreate(
             ['user_id' => $patientUser->id],
             [
+                'study_site' => 'HGY',
+                'initials_code' => 'S.K.',
+                'ethnic_origin' => 'Bamiléké',
                 'cardiologist_profile_id' => $cardiologist->id,
                 'establishment_id' => $hgy->id,
                 'date_of_birth' => '1959-06-14',
                 'gender' => Gender::Male,
+                'marital_status' => 'Marié(e)',
+                'education_level' => 'Supérieur',
+                'occupation' => 'Cadre administratif',
                 'height_cm' => 176,
                 'baseline_weight_kg' => 81.5,
                 'emergency_contact_name' => 'Clarisse Kamga (Épouse)',
                 'emergency_contact_phone' => '+237 691 22 33 44',
                 'address' => 'Quartier Bastos, Yaoundé',
+                'distance_km' => 6.5,
+                'travel_time_minutes' => 25,
+                'phone_type' => 'Smartphone Android',
+                'internet_access' => 'Données mobiles',
+                'app_usage_mode' => 'Seul',
+                'health_coverage' => 'Assurance',
                 'enrollment_date' => now()->subWeeks(3)->toDateString(),
+                'consent_signed_at' => now()->subWeeks(3)->toDateString(),
+                'app_training_date' => now()->subWeeks(3)->toDateString(),
+                'trained_by' => 'Dr Alain Mbarga',
                 'status' => PatientStatus::Active,
             ],
         );
@@ -150,8 +169,18 @@ class DemoDataSeeder extends Seeder
             ['patient_profile_id' => $patient->id],
             [
                 'heart_failure_type' => HeartFailureType::HfRef,
+                'hf_phenotype' => 'IC-FEr (< 50 %)',
+                'hf_etiology' => 'Hypertensive',
+                'hf_duration_months' => 18,
                 'lvef_percentage' => 38.0,
+                'nt_pro_bnp' => 1450.0,
+                'creatinine' => 11.2,
+                'egfr' => 68.5,
+                'hemoglobin' => 13.4,
                 'nyha_class' => NyhaClass::ClassII,
+                'cardiac_rhythm' => 'Sinusal',
+                'implanted_device' => 'Aucun',
+                'prior_decompensations_count' => 1,
                 'resting_hr_target_min' => 55,
                 'resting_hr_target_max' => 75,
                 'exercise_hr_max' => 115,
@@ -159,7 +188,42 @@ class DemoDataSeeder extends Seeder
                 'surgical_history' => 'Aucun antécédent chirurgical cardiaque.',
                 'allergies' => 'Aucune allergie médicamenteuse connue.',
                 'risk_factors' => 'Hypertension artérielle ancienne, sédentarité en cours de correction.',
+                'comorbidities' => ['hypertension' => true, 'sedentarite' => true],
                 'updated_by' => $cardioUser->id,
+            ],
+        );
+
+        ClinicalEvaluation::updateOrCreate(
+            ['patient_profile_id' => $patient->id, 'timepoint' => 'S0'],
+            [
+                'evaluated_at' => now()->subWeeks(3)->toDateString(),
+                'nyha_class' => 'II',
+                'weight_kg' => 81.5,
+                'systolic_bp' => 126,
+                'diastolic_bp' => 78,
+                'heart_rate_bpm' => 68,
+                'six_mwt_distance_m' => 340,
+                'track_length_m' => 30,
+                'evaluator_initials' => 'AM',
+                'bp_before' => '126/78',
+                'bp_after' => '138/82',
+                'hr_before' => 68,
+                'hr_after' => 96,
+                'spo2_before' => 97,
+                'spo2_after' => 96,
+                'borg_dyspnea_before' => 1,
+                'borg_dyspnea_after' => 3,
+                'borg_fatigue_before' => 7,
+                'borg_fatigue_after' => 12,
+                'stops_count' => 0,
+                'kccq_score' => 62.5,
+                'kccq_physical' => 65.0,
+                'kccq_symptoms' => 64.0,
+                'kccq_qol' => 58.0,
+                'kccq_social' => 63.0,
+                'phase_decision' => 'maintain',
+                'notes' => 'Bonne tolérance au TM6 initial.',
+                'evaluated_by' => $cardioUser->id,
             ],
         );
 
@@ -382,6 +446,59 @@ class DemoDataSeeder extends Seeder
                 'title' => 'Prise de poids rapide détectée',
                 'message' => 'Prise de poids de +2.3 kg en 48h (72.0 kg → 74.3 kg) avec léger gonflement des chevilles. Téléconsultation conseillée.',
                 'status' => AlertStatus::Open,
+            ]);
+        }
+
+        // Registre de screening (Annexe CRF)
+        ScreeningLog::updateOrCreate(
+            ['site' => 'HGY', 'screening_number' => 'SCR-HGY-001'],
+            [
+                'screened_at' => now()->subWeeks(3)->toDateString(),
+                'is_eligible' => true,
+                'is_solicited' => true,
+                'is_accepted' => true,
+                'patient_profile_id' => $patient->id,
+                'observations' => 'Inclus sans difficulté.',
+                'recorded_by' => $cardioUser->id,
+            ],
+        );
+
+        ScreeningLog::updateOrCreate(
+            ['site' => 'HGY', 'screening_number' => 'SCR-HGY-002'],
+            [
+                'screened_at' => now()->subWeeks(2)->toDateString(),
+                'is_eligible' => false,
+                'is_solicited' => false,
+                'is_accepted' => false,
+                'non_inclusion_reason' => 4,
+                'observations' => 'Pas de smartphone compatible.',
+                'recorded_by' => $cardioUser->id,
+            ],
+        );
+
+        if ($patient->technicalDifficulties()->count() === 0) {
+            TechnicalDifficulty::create([
+                'patient_profile_id' => $patient->id,
+                'occurred_at' => now()->subDays(5)->toDateString(),
+                'week_number' => 2,
+                'description' => 'Coupure réseau mobile passagère lors de la validation de séance.',
+                'type' => 'T',
+                'solution' => 'Validation effectuée dès le retour du réseau.',
+                'recorded_by' => $cardioUser->id,
+            ]);
+        }
+
+        if ($patient2->adverseEvents()->count() === 0) {
+            AdverseEvent::create([
+                'patient_profile_id' => $patient2->id,
+                'occurred_at' => now()->subDays(2)->toDateString(),
+                'description' => 'Prise de poids rapide + œdèmes modérés des chevilles.',
+                'during_session' => false,
+                'is_serious' => false,
+                'program_relation' => 5,
+                'action_taken' => 'Adaptation thérapeutique & suspension temporaire',
+                'outcome' => 'En cours',
+                'recorded_by' => $cardioUser->id,
             ]);
         }
     }

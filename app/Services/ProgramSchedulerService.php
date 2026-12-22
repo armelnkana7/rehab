@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\DB;
 class ProgramSchedulerService
 {
     /**
-     * Create a rehabilitation program with an initial phase and automatically scheduled sessions.
+     * Create a rehabilitation program structured in the 3 study phases (12 weeks standard: S1-S2, S3-S6, S7-S12).
      *
      * @param  array{
      *     title: string,
@@ -51,20 +51,43 @@ class ProgramSchedulerService
                 'objectives' => $data['objectives'] ?? null,
                 'duration_weeks' => $data['duration_weeks'],
                 'sessions_per_week' => $data['sessions_per_week'],
+                'current_phase_number' => 1,
                 'starts_at' => $startsAt->toDateString(),
                 'ends_at' => $endsAt->toDateString(),
                 'status' => ProgramStatus::Active,
             ]);
 
-            $phase = RehabilitationPhase::create([
+            $phase1 = RehabilitationPhase::create([
                 'rehabilitation_program_id' => $program->id,
                 'order' => 1,
-                'name' => 'Phase 1 — Progression supervisée',
-                'description' => $data['objectives'] ?? 'Programme progressif adapté au profil cardiaque.',
-                'duration_weeks' => $data['duration_weeks'],
+                'name' => 'Phase 1 — Initiation et adaptation (S1–S2)',
+                'description' => 'Familiarisation avec les exercices et évaluation de la tolérance initiale.',
+                'duration_weeks' => min(2, $data['duration_weeks']),
                 'target_borg_min' => $data['target_borg_min'] ?? 11,
-                'target_borg_max' => $data['target_borg_max'] ?? 13,
+                'target_borg_max' => $data['target_borg_max'] ?? 12,
                 'target_intensity' => $intensity,
+            ]);
+
+            RehabilitationPhase::create([
+                'rehabilitation_program_id' => $program->id,
+                'order' => 2,
+                'name' => 'Phase 2 — Progression de l’entraînement (S3–S6)',
+                'description' => 'Augmentation progressive de l’endurance (20–25 min) et renforcement fonctionnel.',
+                'duration_weeks' => 4,
+                'target_borg_min' => 11,
+                'target_borg_max' => 13,
+                'target_intensity' => ExerciseIntensity::Light,
+            ]);
+
+            RehabilitationPhase::create([
+                'rehabilitation_program_id' => $program->id,
+                'order' => 3,
+                'name' => 'Phase 3 — Consolidation (S7–S12)',
+                'description' => 'Consolidation des acquis (30–40 min) et amélioration de l’autonomie fonctionnelle.',
+                'duration_weeks' => 6,
+                'target_borg_min' => 12,
+                'target_borg_max' => 14,
+                'target_intensity' => ExerciseIntensity::Moderate,
             ]);
 
             $exercises = Exercise::query()
@@ -84,11 +107,11 @@ class ProgramSchedulerService
 
                     $scheduled = ScheduledSession::create([
                         'rehabilitation_program_id' => $program->id,
-                        'rehabilitation_phase_id' => $phase->id,
+                        'rehabilitation_phase_id' => $phase1->id,
                         'patient_profile_id' => $patient->id,
                         'title' => "Séance {$sessionNumber} — {$program->title}",
                         'scheduled_date' => $sessionDate->toDateString(),
-                        'scheduled_time' => '10:00:00',
+                        'scheduled_time' => '07:30:00',
                         'estimated_duration_minutes' => $estimatedMinutes,
                         'target_intensity' => $intensity,
                         'instructions' => 'Échauffez-vous doucement et respectez la zone de Borg prescrite.',
