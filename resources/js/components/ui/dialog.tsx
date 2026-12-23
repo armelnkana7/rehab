@@ -1,19 +1,22 @@
-import { X } from 'lucide-react';
-import { Dialog as DialogPrimitive } from 'radix-ui';
-import type * as React from 'react';
-import { cn } from '@/lib/utils';
+import { X } from "lucide-react";
+import { Dialog as DialogPrimitive } from "radix-ui";
+import type * as React from "react";
+import { cn } from "@/lib/utils";
 
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogPortal = DialogPrimitive.Portal;
 export const DialogClose = DialogPrimitive.Close;
 
-export function DialogOverlay({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
+export function DialogOverlay({
+    className,
+    ...props
+}: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
     return (
         <DialogPrimitive.Overlay
             data-slot="dialog-overlay"
             className={cn(
-                'fixed inset-0 z-50 bg-[#172554]/40 backdrop-blur-[2px] transition-opacity',
+                "fixed inset-0 z-50 bg-[#172554]/40 backdrop-blur-[2px] transition-opacity",
                 className,
             )}
             {...props}
@@ -32,7 +35,7 @@ export function DialogContent({
             <DialogPrimitive.Content
                 data-slot="dialog-content"
                 className={cn(
-                    'fixed inset-x-0 bottom-0 z-50 flex max-h-[90vh] w-full flex-col gap-4 overflow-y-auto rounded-t-2xl border border-border bg-popover p-5 text-popover-foreground shadow-xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:p-6',
+                    "fixed inset-x-0 bottom-0 z-50 flex max-h-[90vh] w-full flex-col gap-4 overflow-y-auto rounded-t-2xl border border-border bg-popover p-5 text-popover-foreground shadow-xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:p-6",
                     className,
                 )}
                 {...props}
@@ -49,23 +52,43 @@ export function DialogContent({
     );
 }
 
-export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-    return <div className={cn('flex flex-col gap-1.5 pr-8 text-left', className)} {...props} />;
-}
-
-export function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+export function DialogHeader({
+    className,
+    ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
     return (
         <div
-            className={cn('flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end', className)}
+            className={cn("flex flex-col gap-1.5 pr-8 text-left", className)}
             {...props}
         />
     );
 }
 
-export function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
+export function DialogFooter({
+    className,
+    ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+    return (
+        <div
+            className={cn(
+                "flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end",
+                className,
+            )}
+            {...props}
+        />
+    );
+}
+
+export function DialogTitle({
+    className,
+    ...props
+}: React.ComponentProps<typeof DialogPrimitive.Title>) {
     return (
         <DialogPrimitive.Title
-            className={cn('text-lg font-semibold leading-snug tracking-tight text-foreground', className)}
+            className={cn(
+                "text-lg font-semibold leading-snug tracking-tight text-foreground",
+                className,
+            )}
             {...props}
         />
     );
@@ -77,7 +100,10 @@ export function DialogDescription({
 }: React.ComponentProps<typeof DialogPrimitive.Description>) {
     return (
         <DialogPrimitive.Description
-            className={cn('text-sm leading-relaxed text-muted-foreground', className)}
+            className={cn(
+                "text-sm leading-relaxed text-muted-foreground",
+                className,
+            )}
             {...props}
         />
     );

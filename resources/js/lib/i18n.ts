@@ -151,11 +151,12 @@ const translations = {
         "Mon tableau de bord": "Mon tableau de bord",
         "Votre espace de réadaptation": "Votre espace de réadaptation",
         "Bonjour {{name}}": "Bonjour {{name}}",
-        "Vous progressez sur « {{title}} ».": "Vous progressez sur « {{title}} ».",
+        "Vous progressez sur « {{title}} ».":
+            "Vous progressez sur « {{title}} ».",
         "Suivez vos constantes quotidiennes et vos séances de réadaptation à votre rythme.":
             "Suivez vos constantes quotidiennes et vos séances de réadaptation à votre rythme.",
         "Mes mesures du jour": "Mes mesures du jour",
-        "Avancement": "Avancement",
+        Avancement: "Avancement",
         "Programme actif": "Programme actif",
         "{{count}} séance(s) réalisée(s)": "{{count}} séance(s) réalisée(s)",
         "{{count}} séance(s) restante(s)": "{{count}} séance(s) restante(s)",
@@ -176,7 +177,8 @@ const translations = {
         "Exercices guidés avec chronomètre et échelle de Borg.":
             "Exercices guidés avec chronomètre et échelle de Borg.",
         "Planning du jour": "Planning du jour",
-        "Aucune séance planifiée aujourd’hui": "Aucune séance planifiée aujourd’hui",
+        "Aucune séance planifiée aujourd’hui":
+            "Aucune séance planifiée aujourd’hui",
         "Profitez-en pour enregistrer vos mesures quotidiennes ou consulter votre prochaine séance.":
             "Profitez-en pour enregistrer vos mesures quotidiennes ou consulter votre prochaine séance.",
         "Consulter mon planning": "Consulter mon planning",
@@ -217,7 +219,8 @@ const translations = {
         "Timeline d’activité": "Timeline d’activité",
         "Dernières séances validées par vos patients.":
             "Dernières séances validées par vos patients.",
-        "Aucune séance réalisée récemment.": "Aucune séance réalisée récemment.",
+        "Aucune séance réalisée récemment.":
+            "Aucune séance réalisée récemment.",
         "Administration — Tableau de bord": "Administration — Tableau de bord",
         "Console de pilotage SaaS": "Console de pilotage SaaS",
         "Administration Cardio Rehab": "Administration Cardio Rehab",
@@ -232,7 +235,8 @@ const translations = {
         Établissements: "Établissements",
         "Alertes ouvertes": "Alertes ouvertes",
         "Suivies par les cardiologues": "Suivies par les cardiologues",
-        "Séances réalisées (14 derniers jours)": "Séances réalisées (14 derniers jours)",
+        "Séances réalisées (14 derniers jours)":
+            "Séances réalisées (14 derniers jours)",
         "Volume quotidien de séances validées par les patients":
             "Volume quotidien de séances validées par les patients",
         Séances: "Séances",
@@ -247,7 +251,8 @@ const translations = {
         "Aucune activité enregistrée pour le moment.":
             "Aucune activité enregistrée pour le moment.",
         "Accès rapides": "Accès rapides",
-        "Raccourcis de gestion quotidienne.": "Raccourcis de gestion quotidienne.",
+        "Raccourcis de gestion quotidienne.":
+            "Raccourcis de gestion quotidienne.",
         "Gérer les cardiologues": "Gérer les cardiologues",
         "Gérer les établissements": "Gérer les établissements",
         "Catalogue d’exercices": "Catalogue d’exercices",
@@ -257,7 +262,8 @@ const translations = {
         "Renseignez chaque jour votre poids, vos constantes, vos traitements et votre ressenti.":
             "Renseignez chaque jour votre poids, vos constantes, vos traitements et votre ressenti.",
         "Mon pilulier du jour": "Mon pilulier du jour",
-        "Cochez chaque médicament pris aujourd’hui.": "Cochez chaque médicament pris aujourd’hui.",
+        "Cochez chaque médicament pris aujourd’hui.":
+            "Cochez chaque médicament pris aujourd’hui.",
         "Mesures du jour": "Mesures du jour",
         "En cas de variation importante, votre cardiologue est automatiquement alerté.":
             "En cas de variation importante, votre cardiologue est automatiquement alerté.",
@@ -274,9 +280,12 @@ const translations = {
         Essoufflement: "Essoufflement",
         "Traitement pris aujourd’hui": "Traitement pris aujourd’hui",
         "Gonflement des chevilles": "Gonflement des chevilles",
-        "Symptômes éventuels ressentis aujourd’hui": "Symptômes éventuels ressentis aujourd’hui",
-        "Observations personnelles (optionnel)": "Observations personnelles (optionnel)",
-        "Sommeil, appétit, ressenti général...": "Sommeil, appétit, ressenti général...",
+        "Symptômes éventuels ressentis aujourd’hui":
+            "Symptômes éventuels ressentis aujourd’hui",
+        "Observations personnelles (optionnel)":
+            "Observations personnelles (optionnel)",
+        "Sommeil, appétit, ressenti général...":
+            "Sommeil, appétit, ressenti général...",
         "Enregistrement...": "Enregistrement...",
         "Enregistrer mes mesures": "Enregistrer mes mesures",
         "Historique récent": "Historique récent",
@@ -294,7 +303,8 @@ const translations = {
         "Prévue le {{date}}": "Prévue le {{date}}",
         "Intensité : {{label}}": "Intensité : {{label}}",
         "Démarrer la séance": "Démarrer la séance",
-        "Aucune séance réalisée pour le moment.": "Aucune séance réalisée pour le moment.",
+        "Aucune séance réalisée pour le moment.":
+            "Aucune séance réalisée pour le moment.",
         "Poids (kg)": "Poids (kg)",
         Systolique: "Systolique",
         Diastolique: "Diastolique",
@@ -312,9 +322,11 @@ const translations = {
         "Dernière connexion": "Dernière connexion",
         "Nouvel utilisateur": "Nouvel utilisateur",
         Rechercher: "Rechercher",
-        "Rechercher par nom, e-mail, téléphone...": "Rechercher par nom, e-mail, téléphone...",
+        "Rechercher par nom, e-mail, téléphone...":
+            "Rechercher par nom, e-mail, téléphone...",
         "Rechercher un patient...": "Rechercher un patient...",
-        "Rechercher un patient par nom ou e-mail...": "Rechercher un patient par nom ou e-mail...",
+        "Rechercher un patient par nom ou e-mail...":
+            "Rechercher un patient par nom ou e-mail...",
         "Tous les rôles": "Tous les rôles",
         "Tous les statuts": "Tous les statuts",
         Actifs: "Actifs",
@@ -397,7 +409,7 @@ const translations = {
         "Créez un premier dossier patient pour initier un programme de réadaptation.":
             "Créez un premier dossier patient pour initier un programme de réadaptation.",
         "Bilan clinique": "Bilan clinique",
-        "Dossier": "Dossier",
+        Dossier: "Dossier",
         "Programmes de réadaptation": "Programmes de réadaptation",
         "Créez des programmes personnalisés et générez automatiquement le planning de séances.":
             "Créez des programmes personnalisés et générez automatiquement le planning de séances.",
@@ -405,17 +417,21 @@ const translations = {
         "Prescrivez un programme personnalisé à l’un de vos patients.":
             "Prescrivez un programme personnalisé à l’un de vos patients.",
         "Registre de Screening": "Registre de Screening",
-        "Registre de Screening (Annexe CRF)": "Registre de Screening (Annexe CRF)",
+        "Registre de Screening (Annexe CRF)":
+            "Registre de Screening (Annexe CRF)",
         "Suivi des patients évalués par site (HGY, HCY, CHUY) pour le diagramme de flux.":
             "Suivi des patients évalués par site (HGY, HCY, CHUY) pour le diagramme de flux.",
         "Aucune entrée de screening": "Aucune entrée de screening",
         "Enregistrez les patients évalués pour calculer le taux de recrutement.":
             "Enregistrez les patients évalués pour calculer le taux de recrutement.",
-        "Questionnaire d’acceptabilité (S12)": "Questionnaire d’acceptabilité (S12)",
-        "Questionnaire de fin de programme (S12)": "Questionnaire de fin de programme (S12)",
+        "Questionnaire d’acceptabilité (S12)":
+            "Questionnaire d’acceptabilité (S12)",
+        "Questionnaire de fin de programme (S12)":
+            "Questionnaire de fin de programme (S12)",
         "Votre avis aide l’équipe médicale à améliorer l’accompagnement Cardio Rehab.":
             "Votre avis aide l’équipe médicale à améliorer l’accompagnement Cardio Rehab.",
-        "Consentement au télésuivi médical": "Consentement au télésuivi médical",
+        "Consentement au télésuivi médical":
+            "Consentement au télésuivi médical",
         "Avant de commencer, veuillez prendre connaissance de la protection de vos données de santé.":
             "Avant de commencer, veuillez prendre connaissance de la protection de vos données de santé.",
         "Consentement médical": "Consentement médical",
@@ -424,7 +440,8 @@ const translations = {
         "Consultez les consignes détaillées et démonstrations vidéo de chaque mouvement.":
             "Consultez les consignes détaillées et démonstrations vidéo de chaque mouvement.",
         "Nutrition & Médicaments": "Nutrition & Médicaments",
-        "Nutrition & Prise des médicaments": "Nutrition & Prise des médicaments",
+        "Nutrition & Prise des médicaments":
+            "Nutrition & Prise des médicaments",
         "Conseils pratiques d’hygiène de vie adaptés à l’insuffisance cardiaque.":
             "Conseils pratiques d’hygiène de vie adaptés à l’insuffisance cardiaque.",
         "Mon profil médical": "Mon profil médical",
@@ -438,10 +455,12 @@ const translations = {
         "Vos rappels de séances et recommandations apparaîtront ici.":
             "Vos rappels de séances et recommandations apparaîtront ici.",
         "Mon programme de réadaptation": "Mon programme de réadaptation",
-        "Aucun programme actif pour le moment": "Aucun programme actif pour le moment",
+        "Aucun programme actif pour le moment":
+            "Aucun programme actif pour le moment",
         "Votre cardiologue préparera prochainement votre programme personnalisé.":
             "Votre cardiologue préparera prochainement votre programme personnalisé.",
-        "Toutes vos séances planifiées sont terminées !": "Toutes vos séances planifiées sont terminées !",
+        "Toutes vos séances planifiées sont terminées !":
+            "Toutes vos séances planifiées sont terminées !",
         "Félicitations pour votre régularité. Votre cardiologue pourra prolonger votre programme.":
             "Félicitations pour votre régularité. Votre cardiologue pourra prolonger votre programme.",
         "Ma progression": "Ma progression",
@@ -454,9 +473,11 @@ const translations = {
         "Évolution de mon poids (kg)": "Évolution de mon poids (kg)",
         "Suivi pondéral quotidien": "Suivi pondéral quotidien",
         "Tension artérielle & Pouls": "Tension artérielle & Pouls",
-        "Évolution de vos constantes au repos": "Évolution de vos constantes au repos",
+        "Évolution de vos constantes au repos":
+            "Évolution de vos constantes au repos",
         "Effort perçu en séance (Borg)": "Effort perçu en séance (Borg)",
-        "Échelle 6 à 20 — zone cible habituelle 11 à 14": "Échelle 6 à 20 — zone cible habituelle 11 à 14",
+        "Échelle 6 à 20 — zone cible habituelle 11 à 14":
+            "Échelle 6 à 20 — zone cible habituelle 11 à 14",
         "Fatigue & Essoufflement (0–10)": "Fatigue & Essoufflement (0–10)",
         "Ressenti quotidien déclaré": "Ressenti quotidien déclaré",
         "Mon profil & sécurité": "Mon profil & sécurité",
@@ -470,10 +491,11 @@ const translations = {
         "Aucun message pour le moment": "Aucun message pour le moment",
         "Posez une question non urgente à votre cardiologue sur votre programme ou vos exercices.":
             "Posez une question non urgente à votre cardiologue sur votre programme ou vos exercices.",
-        "Écrivez votre message à votre cardiologue...": "Écrivez votre message à votre cardiologue...",
+        "Écrivez votre message à votre cardiologue...":
+            "Écrivez votre message à votre cardiologue...",
         "Envoi...": "Envoi...",
         "Envoyer le message": "Envoyer le message",
-        "Lu": "Lu",
+        Lu: "Lu",
         "Informations personnelles": "Informations personnelles",
         "Nom complet :": "Nom complet :",
         "Date de naissance :": "Date de naissance :",
@@ -485,7 +507,8 @@ const translations = {
             "Aucun cardiologue référent attribué pour le moment.",
         "Diagnostic & Profil cardiaque": "Diagnostic & Profil cardiaque",
         "FEVG : {{value}}%": "FEVG : {{value}}%",
-        "Fréquence cardiaque max à l’effort :": "Fréquence cardiaque max à l’effort :",
+        "Fréquence cardiaque max à l’effort :":
+            "Fréquence cardiaque max à l’effort :",
         "Antécédents médicaux": "Antécédents médicaux",
         Allergies: "Allergies",
         "Mes traitements en cours": "Mes traitements en cours",
@@ -631,11 +654,12 @@ const translations = {
         "Mon tableau de bord": "My dashboard",
         "Votre espace de réadaptation": "Your rehabilitation space",
         "Bonjour {{name}}": "Hello {{name}}",
-        "Vous progressez sur « {{title}} ».": "You are making progress on “{{title}}.”",
+        "Vous progressez sur « {{title}} ».":
+            "You are making progress on “{{title}}.”",
         "Suivez vos constantes quotidiennes et vos séances de réadaptation à votre rythme.":
             "Track your daily health readings and rehabilitation sessions at your own pace.",
         "Mes mesures du jour": "My readings today",
-        "Avancement": "Progress",
+        Avancement: "Progress",
         "Programme actif": "Active program",
         "{{count}} séance(s) réalisée(s)": "{{count}} session(s) completed",
         "{{count}} séance(s) restante(s)": "{{count}} session(s) remaining",
@@ -712,7 +736,8 @@ const translations = {
         Établissements: "Facilities",
         "Alertes ouvertes": "Open alerts",
         "Suivies par les cardiologues": "Monitored by cardiologists",
-        "Séances réalisées (14 derniers jours)": "Sessions completed (last 14 days)",
+        "Séances réalisées (14 derniers jours)":
+            "Sessions completed (last 14 days)",
         "Volume quotidien de séances validées par les patients":
             "Daily volume of sessions approved by patients",
         Séances: "Sessions",
@@ -737,7 +762,8 @@ const translations = {
         "Renseignez chaque jour votre poids, vos constantes, vos traitements et votre ressenti.":
             "Record your weight, vital signs, medications, and how you feel each day.",
         "Mon pilulier du jour": "Today's medications",
-        "Cochez chaque médicament pris aujourd’hui.": "Check off each medication you take today.",
+        "Cochez chaque médicament pris aujourd’hui.":
+            "Check off each medication you take today.",
         "Mesures du jour": "Today's readings",
         "En cas de variation importante, votre cardiologue est automatiquement alerté.":
             "Your cardiologist is automatically alerted if there is a significant change.",
@@ -754,9 +780,11 @@ const translations = {
         Essoufflement: "Shortness of breath",
         "Traitement pris aujourd’hui": "Medication taken today",
         "Gonflement des chevilles": "Ankle swelling",
-        "Symptômes éventuels ressentis aujourd’hui": "Symptoms experienced today, if any",
+        "Symptômes éventuels ressentis aujourd’hui":
+            "Symptoms experienced today, if any",
         "Observations personnelles (optionnel)": "Personal notes (optional)",
-        "Sommeil, appétit, ressenti général...": "Sleep, appetite, general wellbeing...",
+        "Sommeil, appétit, ressenti général...":
+            "Sleep, appetite, general wellbeing...",
         "Enregistrement...": "Saving...",
         "Enregistrer mes mesures": "Save my readings",
         "Historique récent": "Recent history",
@@ -792,9 +820,11 @@ const translations = {
         "Dernière connexion": "Last sign-in",
         "Nouvel utilisateur": "New user",
         Rechercher: "Search",
-        "Rechercher par nom, e-mail, téléphone...": "Search by name, email, or phone...",
+        "Rechercher par nom, e-mail, téléphone...":
+            "Search by name, email, or phone...",
         "Rechercher un patient...": "Search patients...",
-        "Rechercher un patient par nom ou e-mail...": "Search patients by name or email...",
+        "Rechercher un patient par nom ou e-mail...":
+            "Search patients by name or email...",
         "Tous les rôles": "All roles",
         "Tous les statuts": "All statuses",
         Actifs: "Active",
@@ -877,7 +907,7 @@ const translations = {
         "Créez un premier dossier patient pour initier un programme de réadaptation.":
             "Create a patient record to begin a rehabilitation program.",
         "Bilan clinique": "Clinical report",
-        "Dossier": "Record",
+        Dossier: "Record",
         "Programmes de réadaptation": "Rehabilitation programs",
         "Créez des programmes personnalisés et générez automatiquement le planning de séances.":
             "Create personalized programs and automatically schedule sessions.",
@@ -885,17 +915,21 @@ const translations = {
         "Prescrivez un programme personnalisé à l’un de vos patients.":
             "Prescribe a personalized program for one of your patients.",
         "Registre de Screening": "Screening registry",
-        "Registre de Screening (Annexe CRF)": "Screening registry (CRF appendix)",
+        "Registre de Screening (Annexe CRF)":
+            "Screening registry (CRF appendix)",
         "Suivi des patients évalués par site (HGY, HCY, CHUY) pour le diagramme de flux.":
             "Track patients assessed at each site (HGY, HCY, CHUY) for the flow diagram.",
         "Aucune entrée de screening": "No screening entries",
         "Enregistrez les patients évalués pour calculer le taux de recrutement.":
             "Record assessed patients to calculate the recruitment rate.",
-        "Questionnaire d’acceptabilité (S12)": "Acceptability questionnaire (W12)",
-        "Questionnaire de fin de programme (S12)": "End-of-program questionnaire (W12)",
+        "Questionnaire d’acceptabilité (S12)":
+            "Acceptability questionnaire (W12)",
+        "Questionnaire de fin de programme (S12)":
+            "End-of-program questionnaire (W12)",
         "Votre avis aide l’équipe médicale à améliorer l’accompagnement Cardio Rehab.":
             "Your feedback helps the care team improve Cardio Rehab support.",
-        "Consentement au télésuivi médical": "Consent to medical telemonitoring",
+        "Consentement au télésuivi médical":
+            "Consent to medical telemonitoring",
         "Avant de commencer, veuillez prendre connaissance de la protection de vos données de santé.":
             "Before you begin, please review how your health data is protected.",
         "Consentement médical": "Medical consent",
@@ -921,7 +955,8 @@ const translations = {
         "Aucun programme actif pour le moment": "No active program yet",
         "Votre cardiologue préparera prochainement votre programme personnalisé.":
             "Your cardiologist will prepare your personalized program soon.",
-        "Toutes vos séances planifiées sont terminées !": "All your scheduled sessions are complete!",
+        "Toutes vos séances planifiées sont terminées !":
+            "All your scheduled sessions are complete!",
         "Félicitations pour votre régularité. Votre cardiologue pourra prolonger votre programme.":
             "Well done for staying consistent. Your cardiologist may extend your program.",
         "Ma progression": "My progress",
@@ -934,9 +969,12 @@ const translations = {
         "Évolution de mon poids (kg)": "My weight trend (kg)",
         "Suivi pondéral quotidien": "Daily weight tracking",
         "Tension artérielle & Pouls": "Blood pressure & Heart rate",
-        "Évolution de vos constantes au repos": "Your resting vital-sign trends",
-        "Effort perçu en séance (Borg)": "Perceived exertion during sessions (Borg)",
-        "Échelle 6 à 20 — zone cible habituelle 11 à 14": "Scale 6–20 — usual target range 11–14",
+        "Évolution de vos constantes au repos":
+            "Your resting vital-sign trends",
+        "Effort perçu en séance (Borg)":
+            "Perceived exertion during sessions (Borg)",
+        "Échelle 6 à 20 — zone cible habituelle 11 à 14":
+            "Scale 6–20 — usual target range 11–14",
         "Fatigue & Essoufflement (0–10)": "Fatigue & Breathlessness (0–10)",
         "Ressenti quotidien déclaré": "Daily self-reported symptoms",
         "Mon profil & sécurité": "My profile & security",
@@ -950,10 +988,11 @@ const translations = {
         "Aucun message pour le moment": "No messages yet",
         "Posez une question non urgente à votre cardiologue sur votre programme ou vos exercices.":
             "Ask your cardiologist a non-urgent question about your program or exercises.",
-        "Écrivez votre message à votre cardiologue...": "Write a message to your cardiologist...",
+        "Écrivez votre message à votre cardiologue...":
+            "Write a message to your cardiologist...",
         "Envoi...": "Sending...",
         "Envoyer le message": "Send message",
-        "Lu": "Read",
+        Lu: "Read",
         "Informations personnelles": "Personal information",
         "Nom complet :": "Full name:",
         "Date de naissance :": "Date of birth:",
@@ -1007,7 +1046,10 @@ export function translateReactNode(node: ReactNode): ReactNode {
         return node.map(translateReactNode);
     }
 
-    if (isValidElement<{ children?: ReactNode }>(node) && node.props.children !== undefined) {
+    if (
+        isValidElement<{ children?: ReactNode }>(node) &&
+        node.props.children !== undefined
+    ) {
         return cloneElement(node, {
             children: translateReactNode(node.props.children),
         });
@@ -1028,7 +1070,10 @@ export function useTranslation() {
         document.documentElement.lang = activeLocale;
     }, [activeLocale, translator]);
 
-    const t = (key: string, values?: Record<string, string | number>): string => {
+    const t = (
+        key: string,
+        values?: Record<string, string | number>,
+    ): string => {
         const fallback = translations.fr[key as TranslationKey] ?? key;
         return String(translate(key, { defaultValue: fallback, ...values }));
     };

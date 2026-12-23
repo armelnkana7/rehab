@@ -1,8 +1,8 @@
-import { Link } from '@inertiajs/react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useTranslation } from '@/lib/i18n';
-import { cn } from '@/lib/utils';
-import type { PaginationLink } from '@/types';
+import { Link } from "@inertiajs/react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import type { PaginationLink } from "@/types";
 
 interface PaginationProps {
     links: PaginationLink[];
@@ -24,15 +24,22 @@ export function Pagination({ links, from, to, total }: PaginationProps) {
 
     return (
         <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-4 sm:flex-row">
-            {typeof total === 'number' && from != null && to != null && (
+            {typeof total === "number" && from != null && to != null && (
                 <p className="text-xs text-[#64748B]">
-                    {t('Affichage de')} <span className="font-medium text-[#172554]">{from}</span> {t('à')}{' '}
-                    <span className="font-medium text-[#172554]">{to}</span> {t('sur')}{' '}
-                    <span className="font-medium text-[#172554]">{total}</span> {t('résultats')}
+                    {t("Affichage de")}{" "}
+                    <span className="font-medium text-[#172554]">{from}</span>{" "}
+                    {t("à")}{" "}
+                    <span className="font-medium text-[#172554]">{to}</span>{" "}
+                    {t("sur")}{" "}
+                    <span className="font-medium text-[#172554]">{total}</span>{" "}
+                    {t("résultats")}
                 </p>
             )}
 
-            <nav aria-label={t('Pagination')} className="flex items-center gap-1.5">
+            <nav
+                aria-label={t("Pagination")}
+                className="flex items-center gap-1.5"
+            >
                 {previousLink?.url ? (
                     <Link
                         href={previousLink.url}
@@ -40,12 +47,16 @@ export function Pagination({ links, from, to, total }: PaginationProps) {
                         className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-[#172554] transition hover:bg-[#EFF6FF]"
                     >
                         <ChevronLeft className="h-4 w-4" />
-                        <span className="hidden sm:inline">{t('Précédent')}</span>
+                        <span className="hidden sm:inline">
+                            {t("Précédent")}
+                        </span>
                     </Link>
                 ) : (
                     <span className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-slate-100 bg-slate-50 px-3 text-sm text-slate-400">
                         <ChevronLeft className="h-4 w-4" />
-                        <span className="hidden sm:inline">{t('Précédent')}</span>
+                        <span className="hidden sm:inline">
+                            {t("Précédent")}
+                        </span>
                     </span>
                 )}
 
@@ -57,10 +68,10 @@ export function Pagination({ links, from, to, total }: PaginationProps) {
                                 href={link.url}
                                 preserveScroll
                                 className={cn(
-                                    'inline-flex h-10 min-w-[40px] items-center justify-center rounded-lg px-3 text-sm font-medium transition',
+                                    "inline-flex h-10 min-w-[40px] items-center justify-center rounded-lg px-3 text-sm font-medium transition",
                                     link.active
-                                        ? 'bg-[#2563EB] text-white shadow-xs'
-                                        : 'border border-slate-200 bg-white text-[#172554] hover:bg-[#EFF6FF]',
+                                        ? "bg-[#2563EB] text-white shadow-xs"
+                                        : "border border-slate-200 bg-white text-[#172554] hover:bg-[#EFF6FF]",
                                 )}
                             >
                                 {link.label}
@@ -82,12 +93,12 @@ export function Pagination({ links, from, to, total }: PaginationProps) {
                         preserveScroll
                         className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-[#172554] transition hover:bg-[#EFF6FF]"
                     >
-                        <span className="hidden sm:inline">{t('Suivant')}</span>
+                        <span className="hidden sm:inline">{t("Suivant")}</span>
                         <ChevronRight className="h-4 w-4" />
                     </Link>
                 ) : (
                     <span className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-slate-100 bg-slate-50 px-3 text-sm text-slate-400">
-                        <span className="hidden sm:inline">{t('Suivant')}</span>
+                        <span className="hidden sm:inline">{t("Suivant")}</span>
                         <ChevronRight className="h-4 w-4" />
                     </span>
                 )}

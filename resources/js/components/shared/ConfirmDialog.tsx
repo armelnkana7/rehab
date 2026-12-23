@@ -1,6 +1,6 @@
-import { AlertTriangle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { useTranslation } from '@/lib/i18n';
+import { AlertTriangle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useTranslation } from "@/lib/i18n";
 import {
     Dialog,
     DialogContent,
@@ -8,7 +8,7 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from '@/components/ui/dialog';
+} from "@/components/ui/dialog";
 
 interface ConfirmDialogProps {
     open: boolean;
@@ -17,7 +17,7 @@ interface ConfirmDialogProps {
     description: string;
     confirmLabel?: string;
     cancelLabel?: string;
-    variant?: 'default' | 'destructive';
+    variant?: "default" | "destructive";
     loading?: boolean;
     onConfirm: () => void;
 }
@@ -27,9 +27,9 @@ export function ConfirmDialog({
     onOpenChange,
     title,
     description,
-    confirmLabel = 'Confirmer',
-    cancelLabel = 'Annuler',
-    variant = 'destructive',
+    confirmLabel = "Confirmer",
+    cancelLabel = "Annuler",
+    variant = "destructive",
     loading = false,
     onConfirm,
 }: ConfirmDialogProps) {
@@ -46,16 +46,25 @@ export function ConfirmDialog({
                     <DialogDescription>{t(description)}</DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                    <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => onOpenChange(false)}
+                        disabled={loading}
+                    >
                         {t(cancelLabel)}
                     </Button>
                     <Button
                         type="button"
-                        variant={variant === 'destructive' ? 'destructive' : 'default'}
+                        variant={
+                            variant === "destructive"
+                                ? "destructive"
+                                : "default"
+                        }
                         onClick={onConfirm}
                         disabled={loading}
                     >
-                        {loading ? t('Traitement...') : t(confirmLabel)}
+                        {loading ? t("Traitement...") : t(confirmLabel)}
                     </Button>
                 </DialogFooter>
             </DialogContent>

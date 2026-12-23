@@ -15,7 +15,8 @@ import { translateText } from "@/lib/i18n";
 const appName = import.meta.env.VITE_APP_NAME || "Cardio Rehab";
 
 createInertiaApp({
-    title: (title) => (title ? `${translateText(title)} — ${appName}` : appName),
+    title: (title) =>
+        title ? `${translateText(title)} — ${appName}` : appName,
     resolve: (name) =>
         resolvePageComponent(
             `./pages/${name}.tsx`,

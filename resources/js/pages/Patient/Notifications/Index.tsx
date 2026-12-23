@@ -1,11 +1,11 @@
-import { Head, router } from '@inertiajs/react';
-import { Bell, CheckCheck } from 'lucide-react';
-import { AnimatedNotification } from '@/components/cardio/AnimatedNotification';
-import { EmptyState } from '@/components/shared/EmptyState';
-import { PageHeader } from '@/components/shared/PageHeader';
-import { Button } from '@/components/ui/button';
-import { PatientLayout } from '@/layouts/PatientLayout';
-import { useTranslation } from '@/lib/i18n';
+import { Head, router } from "@inertiajs/react";
+import { Bell, CheckCheck } from "lucide-react";
+import { AnimatedNotification } from "@/components/cardio/AnimatedNotification";
+import { EmptyState } from "@/components/shared/EmptyState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { Button } from "@/components/ui/button";
+import { PatientLayout } from "@/layouts/PatientLayout";
+import { useTranslation } from "@/lib/i18n";
 
 interface NotificationRow {
     id: string;
@@ -28,7 +28,7 @@ export default function PatientNotificationsIndex({
 
     return (
         <PatientLayout unreadNotificationsCount={unreadNotificationsCount}>
-            <Head title={t('Mes notifications')} />
+            <Head title={t("Mes notifications")} />
 
             <PageHeader
                 title="Mes notifications"
@@ -38,10 +38,12 @@ export default function PatientNotificationsIndex({
                         <Button
                             type="button"
                             variant="outline"
-                            onClick={() => router.post('/patient/notifications/read-all')}
+                            onClick={() =>
+                                router.post("/patient/notifications/read-all")
+                            }
                         >
                             <CheckCheck className="h-4 w-4" />
-                            {t('Tout marquer comme lu')}
+                            {t("Tout marquer comme lu")}
                         </Button>
                     ) : undefined
                 }
@@ -65,7 +67,7 @@ export default function PatientNotificationsIndex({
                             unread={!item.read_at}
                             priority={item.priority}
                             actionUrl={item.action_url}
-                            actionLabel={t('Voir')}
+                            actionLabel={t("Voir")}
                         />
                     ))}
                 </div>
