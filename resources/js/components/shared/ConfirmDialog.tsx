@@ -1,5 +1,6 @@
 import { AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useTranslation } from '@/lib/i18n';
 import {
     Dialog,
     DialogContent,
@@ -32,6 +33,8 @@ export function ConfirmDialog({
     loading = false,
     onConfirm,
 }: ConfirmDialogProps) {
+    const { t } = useTranslation();
+
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent>
@@ -39,12 +42,12 @@ export function ConfirmDialog({
                     <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-[#DC2626]">
                         <AlertTriangle className="h-5 w-5" />
                     </div>
-                    <DialogTitle>{title}</DialogTitle>
-                    <DialogDescription>{description}</DialogDescription>
+                    <DialogTitle>{t(title)}</DialogTitle>
+                    <DialogDescription>{t(description)}</DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
                     <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>
-                        {cancelLabel}
+                        {t(cancelLabel)}
                     </Button>
                     <Button
                         type="button"
@@ -52,7 +55,7 @@ export function ConfirmDialog({
                         onClick={onConfirm}
                         disabled={loading}
                     >
-                        {loading ? 'Traitement...' : confirmLabel}
+                        {loading ? t('Traitement...') : t(confirmLabel)}
                     </Button>
                 </DialogFooter>
             </DialogContent>

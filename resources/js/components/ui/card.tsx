@@ -6,7 +6,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
         <div
             data-slot="card"
             className={cn(
-                'cr-card-surface rounded-2xl text-[#172554]',
+                'cr-card-surface rounded-2xl text-card-foreground',
                 className,
             )}
             {...props}
@@ -22,7 +22,7 @@ export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHead
     return (
         <h3
             data-slot="card-title"
-            className={cn('text-base font-semibold leading-snug tracking-tight text-[#123D73] sm:text-lg', className)}
+            className={cn('text-base font-semibold leading-snug tracking-tight text-brand-dark sm:text-lg', className)}
             {...props}
         />
     );
@@ -30,7 +30,7 @@ export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHead
 
 export function CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
     return (
-        <p data-slot="card-description" className={cn('text-sm leading-relaxed text-[#64748B]', className)} {...props} />
+        <p data-slot="card-description" className={cn('text-sm leading-relaxed text-muted-foreground', className)} {...props} />
     );
 }
 

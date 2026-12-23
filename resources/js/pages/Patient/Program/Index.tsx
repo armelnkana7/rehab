@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PatientLayout } from '@/layouts/PatientLayout';
+import { useTranslation } from '@/lib/i18n';
 
 interface PatientProgramProps {
     program: {
@@ -55,13 +56,15 @@ export default function PatientProgramIndex({
     history,
     unreadNotificationsCount,
 }: PatientProgramProps) {
+    const { t } = useTranslation();
+
     return (
         <PatientLayout unreadNotificationsCount={unreadNotificationsCount}>
-            <Head title="Mon programme de réadaptation" />
+            <Head title={t('Mon programme de réadaptation')} />
 
             <PageHeader
                 title="Mon programme de réadaptation"
-                description={program ? program.title : 'Planning de vos séances prescrites par votre cardiologue.'}
+                description={program ? program.title : t('Planning de vos séances prescrites par votre cardiologue.')}
             />
 
             {!program ? (
@@ -73,9 +76,9 @@ export default function PatientProgramIndex({
             ) : (
                 <Tabs defaultValue="upcoming">
                     <TabsList className="mb-5">
-                        <TabsTrigger value="upcoming">Séances à réaliser ({upcomingSessions.length})</TabsTrigger>
-                        <TabsTrigger value="calendar">Calendrier ({calendarSessions.length})</TabsTrigger>
-                        <TabsTrigger value="history">Historique ({history.length})</TabsTrigger>
+                        <TabsTrigger value="upcoming">{t('Séances à réaliser ({{count}})', { count: upcomingSessions.length })}</TabsTrigger>
+                        <TabsTrigger value="calendar">{t('Calendrier ({{count}})', { count: calendarSessions.length })}</TabsTrigger>
+                        <TabsTrigger value="history">{t('Historique ({{count}})', { count: history.length })}</TabsTrigger>
                     </TabsList>
 
                     <TabsContent value="upcoming" className="space-y-4">
@@ -95,21 +98,21 @@ export default function PatientProgramIndex({
                                         <div>
                                             <div className="flex flex-wrap items-center gap-2">
                                                 <CardTitle>{session.title}</CardTitle>
-                                                {session.is_today && <Badge variant="default">Aujourd’hui</Badge>}
+                                                {session.is_today && <Badge variant="default">{t('Aujourd’hui')}</Badge>}
                                             </div>
                                             <CardDescription className="mt-1 flex flex-wrap items-center gap-3">
-                                                <span>Prévue le {session.scheduled_date}</span>
+                                                <span>{t('Prévue le {{date}}', { date: session.scheduled_date })}</span>
                                                 <span className="inline-flex items-center gap-1">
                                                     <Clock className="h-3.5 w-3.5" />
                                                     {session.estimated_duration_minutes} min
                                                 </span>
-                                                <span>Intensité : {session.target_intensity_label}</span>
+                                                <span>{t('Intensité : {{label}}', { label: session.target_intensity_label })}</span>
                                             </CardDescription>
                                         </div>
                                         <Button asChild size="lg">
                                             <Link href={`/patient/program/sessions/${session.id}`}>
                                                 <Play className="h-4 w-4" />
-                                                Démarrer la séance
+                                                {t('Démarrer la séance')}
                                             </Link>
                                         </Button>
                                     </CardHeader>
@@ -161,7 +164,7 @@ export default function PatientProgramIndex({
                         <Card className="divide-y divide-slate-100">
                             {history.length === 0 ? (
                                 <p className="p-8 text-center text-sm text-[#64748B]">
-                                    Aucune séance réalisée pour le moment.
+                                    {t('Aucune séance réalisée pour le moment.')}
                                 </p>
                             ) : (
                                 history.map((item) => (

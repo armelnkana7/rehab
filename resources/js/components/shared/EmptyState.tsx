@@ -1,5 +1,6 @@
 import type * as React from 'react';
 import { Card } from '@/components/ui/card';
+import { useTranslation } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 interface EmptyStateProps {
@@ -11,6 +12,8 @@ interface EmptyStateProps {
 }
 
 export function EmptyState({ icon, title, description, action, className }: EmptyStateProps) {
+    const { t } = useTranslation();
+
     return (
         <Card className={cn('flex flex-col items-center justify-center px-6 py-12 text-center', className)}>
             {icon && (
@@ -18,8 +21,8 @@ export function EmptyState({ icon, title, description, action, className }: Empt
                     {icon}
                 </div>
             )}
-            <h3 className="text-base font-semibold text-[#172554] sm:text-lg">{title}</h3>
-            <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#64748B]">{description}</p>
+            <h3 className="text-base font-semibold text-[#172554] sm:text-lg">{t(title)}</h3>
+            <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#64748B]">{t(description)}</p>
             {action && <div className="mt-5">{action}</div>}
         </Card>
     );

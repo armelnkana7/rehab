@@ -5,6 +5,7 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { Button } from '@/components/ui/button';
 import { PatientLayout } from '@/layouts/PatientLayout';
+import { useTranslation } from '@/lib/i18n';
 
 interface NotificationRow {
     id: string;
@@ -23,9 +24,11 @@ export default function PatientNotificationsIndex({
     notifications: NotificationRow[];
     unreadNotificationsCount: number;
 }) {
+    const { t } = useTranslation();
+
     return (
         <PatientLayout unreadNotificationsCount={unreadNotificationsCount}>
-            <Head title="Mes notifications" />
+            <Head title={t('Mes notifications')} />
 
             <PageHeader
                 title="Mes notifications"
@@ -38,7 +41,7 @@ export default function PatientNotificationsIndex({
                             onClick={() => router.post('/patient/notifications/read-all')}
                         >
                             <CheckCheck className="h-4 w-4" />
-                            Tout marquer comme lu
+                            {t('Tout marquer comme lu')}
                         </Button>
                     ) : undefined
                 }
@@ -62,7 +65,7 @@ export default function PatientNotificationsIndex({
                             unread={!item.read_at}
                             priority={item.priority}
                             actionUrl={item.action_url}
-                            actionLabel="Voir"
+                            actionLabel={t('Voir')}
                         />
                     ))}
                 </div>

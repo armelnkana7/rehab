@@ -32,7 +32,7 @@ export function DialogContent({
             <DialogPrimitive.Content
                 data-slot="dialog-content"
                 className={cn(
-                    'fixed inset-x-0 bottom-0 z-50 flex max-h-[90vh] w-full flex-col gap-4 overflow-y-auto rounded-t-2xl border border-slate-200 bg-white p-5 shadow-xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:p-6',
+                    'fixed inset-x-0 bottom-0 z-50 flex max-h-[90vh] w-full flex-col gap-4 overflow-y-auto rounded-t-2xl border border-border bg-popover p-5 text-popover-foreground shadow-xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:p-6',
                     className,
                 )}
                 {...props}
@@ -65,7 +65,7 @@ export function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLD
 export function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
     return (
         <DialogPrimitive.Title
-            className={cn('text-lg font-semibold leading-snug tracking-tight text-[#172554]', className)}
+            className={cn('text-lg font-semibold leading-snug tracking-tight text-foreground', className)}
             {...props}
         />
     );
@@ -77,7 +77,7 @@ export function DialogDescription({
 }: React.ComponentProps<typeof DialogPrimitive.Description>) {
     return (
         <DialogPrimitive.Description
-            className={cn('text-sm leading-relaxed text-[#64748B]', className)}
+            className={cn('text-sm leading-relaxed text-muted-foreground', className)}
             {...props}
         />
     );

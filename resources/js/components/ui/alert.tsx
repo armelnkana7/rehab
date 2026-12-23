@@ -7,7 +7,7 @@ const alertVariants = cva(
     {
         variants: {
             variant: {
-                default: 'border-slate-200 bg-white text-[#172554] [&>svg]:text-[#2563EB]',
+                default: 'border-border bg-card text-card-foreground [&>svg]:text-primary',
                 info: 'border-[#60A5FA]/40 bg-[#EFF6FF] text-[#123D73] [&>svg]:text-[#2563EB]',
                 success: 'border-green-200 bg-green-50 text-green-900 [&>svg]:text-[#16A34A]',
                 warning: 'border-amber-200 bg-amber-50 text-amber-900 [&>svg]:text-[#F59E0B]',
@@ -23,7 +23,7 @@ const alertVariants = cva(
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof alertVariants> {}
 
 export function Alert({ className, variant, ...props }: AlertProps) {
-    return <div role="alert" data-slot="alert" className={cn(alertVariants({ variant }), className)} {...props} />;
+    return <div role="alert" data-slot="alert" data-variant={variant ?? 'default'} className={cn(alertVariants({ variant }), className)} {...props} />;
 }
 
 export function AlertTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {

@@ -10,7 +10,7 @@ export const SheetClose = DialogPrimitive.Close;
 export const SheetPortal = DialogPrimitive.Portal;
 
 const sheetVariants = cva(
-    'fixed z-50 flex flex-col bg-white shadow-xl transition-transform duration-200 border-slate-200',
+    'fixed z-50 flex flex-col border-border bg-popover text-popover-foreground shadow-xl transition-transform duration-200',
     {
         variants: {
             side: {
@@ -51,12 +51,12 @@ export function SheetContent({ side = 'left', className, children, ...props }: S
 }
 
 export function SheetHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-    return <div className={cn('flex flex-col gap-1 border-b border-slate-100 p-5 pr-12', className)} {...props} />;
+    return <div className={cn('flex flex-col gap-1 border-b border-border p-5 pr-12', className)} {...props} />;
 }
 
 export function SheetTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
     return (
-        <DialogPrimitive.Title className={cn('text-base font-semibold text-[#172554]', className)} {...props} />
+        <DialogPrimitive.Title className={cn('text-base font-semibold text-foreground', className)} {...props} />
     );
 }
 
@@ -64,5 +64,5 @@ export function SheetDescription({
     className,
     ...props
 }: React.ComponentProps<typeof DialogPrimitive.Description>) {
-    return <DialogPrimitive.Description className={cn('text-sm text-[#64748B]', className)} {...props} />;
+    return <DialogPrimitive.Description className={cn('text-sm text-muted-foreground', className)} {...props} />;
 }

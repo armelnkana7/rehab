@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { PatientLayout } from '@/layouts/PatientLayout';
+import { useTranslation } from '@/lib/i18n';
 
 interface MedicalProfileProps {
     personal: {
@@ -60,9 +61,11 @@ export default function MedicalProfile({
     documents,
     unreadNotificationsCount,
 }: MedicalProfileProps) {
+    const { t } = useTranslation();
+
     return (
         <PatientLayout unreadNotificationsCount={unreadNotificationsCount}>
-            <Head title="Mon profil médical" />
+            <Head title={t('Mon profil médical')} />
 
             <PageHeader
                 title="Mon profil médical"
@@ -74,27 +77,27 @@ export default function MedicalProfile({
                     <CardHeader>
                         <div className="flex items-center gap-2">
                             <User className="h-5 w-5 text-[#2563EB]" />
-                            <CardTitle>Informations personnelles</CardTitle>
+                            <CardTitle>{t('Informations personnelles')}</CardTitle>
                         </div>
                     </CardHeader>
                     <CardContent className="space-y-2.5 text-sm">
                         <p>
-                            <span className="text-[#64748B]">Nom complet :</span>{' '}
+                            <span className="text-[#64748B]">{t('Nom complet :')}</span>{' '}
                             <span className="font-medium text-[#172554]">{personal.name}</span>
                         </p>
                         <p>
-                            <span className="text-[#64748B]">Date de naissance :</span>{' '}
+                            <span className="text-[#64748B]">{t('Date de naissance :')}</span>{' '}
                             <span className="font-medium text-[#172554]">{personal.date_of_birth ?? '—'}</span>
                         </p>
                         <p>
-                            <span className="text-[#64748B]">Taille / Poids de référence :</span>{' '}
+                            <span className="text-[#64748B]">{t('Taille / Poids de référence :')}</span>{' '}
                             <span className="font-medium text-[#172554]">
                                 {personal.height_cm ? `${personal.height_cm} cm` : '—'} •{' '}
                                 {personal.baseline_weight_kg ? `${personal.baseline_weight_kg} kg` : '—'}
                             </span>
                         </p>
                         <p>
-                            <span className="text-[#64748B]">Contact d’urgence :</span>{' '}
+                            <span className="text-[#64748B]">{t('Contact d’urgence :')}</span>{' '}
                             <span className="font-medium text-[#172554]">
                                 {personal.emergency_contact_name ?? '—'}{' '}
                                 {personal.emergency_contact_phone ? `(${personal.emergency_contact_phone})` : ''}
@@ -107,7 +110,7 @@ export default function MedicalProfile({
                     <CardHeader>
                         <div className="flex items-center gap-2">
                             <Stethoscope className="h-5 w-5 text-[#2563EB]" />
-                            <CardTitle>Cardiologue référent</CardTitle>
+                            <CardTitle>{t('Cardiologue référent')}</CardTitle>
                         </div>
                     </CardHeader>
                     <CardContent className="space-y-2.5 text-sm">
@@ -118,10 +121,10 @@ export default function MedicalProfile({
                                 {cardiologist.establishment && (
                                     <p className="text-[#172554]">{cardiologist.establishment}</p>
                                 )}
-                                {cardiologist.phone && <p className="text-[#64748B]">Tél : {cardiologist.phone}</p>}
+                                {cardiologist.phone && <p className="text-[#64748B]">{t('Tél : {{phone}}', { phone: cardiologist.phone })}</p>}
                             </>
                         ) : (
-                            <p className="text-[#64748B]">Aucun cardiologue référent attribué pour le moment.</p>
+                            <p className="text-[#64748B]">{t('Aucun cardiologue référent attribué pour le moment.')}</p>
                         )}
                     </CardContent>
                 </Card>
@@ -133,7 +136,7 @@ export default function MedicalProfile({
                         <CardHeader>
                             <div className="flex items-center gap-2">
                                 <HeartPulse className="h-5 w-5 text-[#2563EB]" />
-                                <CardTitle>Diagnostic &amp; Profil cardiaque</CardTitle>
+                                <CardTitle>{t('Diagnostic & Profil cardiaque')}</CardTitle>
                             </div>
                         </CardHeader>
                         <CardContent className="space-y-3 text-sm">
@@ -141,24 +144,24 @@ export default function MedicalProfile({
                                 <Badge variant="secondary">{medicalRecord.heart_failure_label}</Badge>
                                 <Badge variant="outline">{medicalRecord.nyha_label}</Badge>
                                 {medicalRecord.lvef_percentage && (
-                                    <Badge variant="default">FEVG : {medicalRecord.lvef_percentage}%</Badge>
+                                    <Badge variant="default">{t('FEVG : {{value}}%', { value: medicalRecord.lvef_percentage })}</Badge>
                                 )}
                             </div>
                             {medicalRecord.exercise_hr_max && (
                                 <p className="text-[#172554]">
-                                    <span className="text-[#64748B]">Fréquence cardiaque max à l’effort :</span>{' '}
+                                    <span className="text-[#64748B]">{t('Fréquence cardiaque max à l’effort :')}</span>{' '}
                                     <strong>{medicalRecord.exercise_hr_max} bpm</strong>
                                 </p>
                             )}
                             {medicalRecord.medical_history && (
                                 <div>
-                                    <p className="font-medium text-[#172554]">Antécédents médicaux</p>
+                                    <p className="font-medium text-[#172554]">{t('Antécédents médicaux')}</p>
                                     <p className="mt-1 text-[#64748B]">{medicalRecord.medical_history}</p>
                                 </div>
                             )}
                             {medicalRecord.allergies && (
                                 <div>
-                                    <p className="font-medium text-[#172554]">Allergies</p>
+                                    <p className="font-medium text-[#172554]">{t('Allergies')}</p>
                                     <p className="mt-1 text-[#64748B]">{medicalRecord.allergies}</p>
                                 </div>
                             )}
@@ -169,13 +172,13 @@ export default function MedicalProfile({
                         <CardHeader>
                             <div className="flex items-center gap-2">
                                 <Pill className="h-5 w-5 text-[#2563EB]" />
-                                <CardTitle>Mes traitements en cours</CardTitle>
+                                <CardTitle>{t('Mes traitements en cours')}</CardTitle>
                             </div>
-                            <CardDescription>Renseignés et mis à jour par votre cardiologue.</CardDescription>
+                            <CardDescription>{t('Renseignés et mis à jour par votre cardiologue.')}</CardDescription>
                         </CardHeader>
                         <CardContent className="divide-y divide-slate-100">
                             {medicalRecord.treatments.length === 0 ? (
-                                <p className="text-sm text-[#64748B]">Aucun traitement renseigné.</p>
+                                <p className="text-sm text-[#64748B]">{t('Aucun traitement renseigné.')}</p>
                             ) : (
                                 medicalRecord.treatments.map((t) => (
                                     <div key={t.id} className="py-3">
@@ -199,7 +202,7 @@ export default function MedicalProfile({
                     <CardHeader>
                         <div className="flex items-center gap-2">
                             <FileText className="h-5 w-5 text-[#2563EB]" />
-                            <CardTitle>Documents médicaux partagés</CardTitle>
+                            <CardTitle>{t('Documents médicaux partagés')}</CardTitle>
                         </div>
                     </CardHeader>
                     <CardContent className="divide-y divide-slate-100">
@@ -218,7 +221,7 @@ export default function MedicalProfile({
                                     <Button asChild variant="outline" size="sm">
                                         <a href={doc.download_url}>
                                             <Download className="h-4 w-4" />
-                                            Télécharger
+                                            {t('Télécharger')}
                                         </a>
                                     </Button>
                                 )}

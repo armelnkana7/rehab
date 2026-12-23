@@ -16,7 +16,7 @@ export function SelectTrigger({
         <SelectPrimitive.Trigger
             data-slot="select-trigger"
             className={cn(
-                'flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base text-[#172554] shadow-2xs transition-colors placeholder:text-[#64748B] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm [&>span]:line-clamp-1',
+                'flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-input bg-background px-3.5 py-2 text-base text-foreground shadow-2xs transition-colors placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm [&>span]:line-clamp-1',
                 className,
             )}
             {...props}
@@ -40,7 +40,7 @@ export function SelectContent({
             <SelectPrimitive.Content
                 position={position}
                 className={cn(
-                    'relative z-50 max-h-80 min-w-[8rem] overflow-hidden rounded-xl border border-slate-200 bg-white text-[#172554] shadow-lg',
+                    'relative z-50 max-h-80 min-w-[8rem] overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-lg',
                     position === 'popper' && 'w-[var(--radix-select-trigger-width)]',
                     className,
                 )}
@@ -60,7 +60,7 @@ export function SelectItem({
     return (
         <SelectPrimitive.Item
             className={cn(
-                'relative flex min-h-[40px] w-full cursor-pointer select-none items-center rounded-lg py-2 pl-9 pr-3 text-sm outline-none transition-colors hover:bg-[#EFF6FF] hover:text-[#123D73] focus:bg-[#EFF6FF] focus:text-[#123D73] data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+                'relative flex min-h-[40px] w-full cursor-pointer select-none items-center rounded-lg py-2 pl-9 pr-3 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
                 className,
             )}
             {...props}

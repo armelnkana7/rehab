@@ -1,8 +1,9 @@
 import { Label as LabelPrimitive } from 'radix-ui';
 import type * as React from 'react';
+import { translateReactNode } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
-export function Label({ className, ...props }: React.ComponentProps<typeof LabelPrimitive.Root>) {
+export function Label({ className, children, ...props }: React.ComponentProps<typeof LabelPrimitive.Root>) {
     return (
         <LabelPrimitive.Root
             data-slot="label"
@@ -11,6 +12,8 @@ export function Label({ className, ...props }: React.ComponentProps<typeof Label
                 className,
             )}
             {...props}
-        />
+        >
+            {translateReactNode(children)}
+        </LabelPrimitive.Root>
     );
 }

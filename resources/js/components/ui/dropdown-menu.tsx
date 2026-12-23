@@ -17,7 +17,7 @@ export function DropdownMenuContent({
             <DropdownMenuPrimitive.Content
                 sideOffset={sideOffset}
                 className={cn(
-                    'z-50 min-w-[200px] overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 text-[#172554] shadow-lg',
+                    'z-50 min-w-[200px] overflow-hidden rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-lg',
                     className,
                 )}
                 {...props}
@@ -34,7 +34,7 @@ export function DropdownMenuItem({
     return (
         <DropdownMenuPrimitive.Item
             className={cn(
-                'relative flex min-h-[40px] cursor-pointer select-none items-center gap-2.5 rounded-lg px-3 py-2 text-sm outline-none transition-colors hover:bg-[#EFF6FF] hover:text-[#123D73] focus:bg-[#EFF6FF] focus:text-[#123D73] data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+                'relative flex min-h-[40px] cursor-pointer select-none items-center gap-2.5 rounded-lg px-3 py-2 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
                 inset && 'pl-8',
                 className,
             )}
@@ -49,7 +49,7 @@ export function DropdownMenuLabel({
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Label>) {
     return (
         <DropdownMenuPrimitive.Label
-            className={cn('px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#64748B]', className)}
+            className={cn('px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground', className)}
             {...props}
         />
     );
@@ -59,5 +59,5 @@ export function DropdownMenuSeparator({
     className,
     ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
-    return <DropdownMenuPrimitive.Separator className={cn('-mx-1 my-1 h-px bg-slate-100', className)} {...props} />;
+    return <DropdownMenuPrimitive.Separator className={cn('-mx-1 my-1 h-px bg-border', className)} {...props} />;
 }

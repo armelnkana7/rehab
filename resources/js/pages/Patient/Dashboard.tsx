@@ -19,6 +19,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { PatientLayout } from '@/layouts/PatientLayout';
+import { useTranslation } from '@/lib/i18n';
 
 interface PatientDashboardProps {
     greetingName: string;
@@ -69,6 +70,7 @@ export default function PatientDashboard({
     recommendations,
     unreadNotificationsCount,
 }: PatientDashboardProps) {
+    const { t } = useTranslation();
     const numericWeight = latestMeasurements.weight_kg ? Number.parseFloat(latestMeasurements.weight_kg) : null;
 
     const recommendationTimeline: ActivityTimelineItem[] = recommendations.map((rec) => ({
@@ -77,12 +79,12 @@ export default function PatientDashboard({
         subtitle: rec.content,
         timestamp: `${rec.author_name}${rec.created_at ? ` • ${rec.created_at}` : ''}`,
         tone: 'blue',
-        badge: { label: 'Validé', variant: 'secondary' },
+        badge: { label: t('Validé'), variant: 'secondary' },
     }));
 
     return (
         <PatientLayout unreadNotificationsCount={unreadNotificationsCount}>
-            <Head title="Mon tableau de bord" />
+            <Head title={t('Mon tableau de bord')} />
 
             {/* Section de bienvenue premium avec cœur animé + progression circulaire */}
             <GradientCard variant="hero" showEcg className="mb-6">
@@ -92,17 +94,17 @@ export default function PatientDashboard({
                             <AnimatedHeart size="md" intensity="subtle" variant="light" showEcg showHalo />
                             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-blue-100">
                                 <Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" />
-                                Votre espace de réadaptation
+                                {t('Votre espace de réadaptation')}
                             </span>
                         </div>
 
                         <h1 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                            Bonjour {greetingName}
+                            {t('Bonjour {{name}}', { name: greetingName })}
                         </h1>
                         <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-blue-100/90 sm:text-base">
                             {program
-                                ? program.objectives || `Vous progressez sur « ${program.title} ».`
-                                : 'Suivez vos constantes quotidiennes et vos séances de réadaptation à votre rythme.'}
+                                ? program.objectives || t('Vous progressez sur « {{title}} ».', { title: program.title })
+                                : t('Suivez vos constantes quotidiennes et vos séances de réadaptation à votre rythme.')}
                         </p>
 
                         <div className="mt-5 flex flex-wrap gap-3">
@@ -113,7 +115,7 @@ export default function PatientDashboard({
                             >
                                 <Link href="/patient/program">
                                     <CalendarHeart className="h-4 w-4" />
-                                    Mon programme
+                                    {t('Mon programme')}
                                 </Link>
                             </Button>
                             <Button
@@ -124,7 +126,7 @@ export default function PatientDashboard({
                             >
                                 <Link href="/patient/daily-tracking">
                                     <Activity className="h-4 w-4" />
-                                    Mes mesures du jour
+                                    {t('Mes mesures du jour')}
                                 </Link>
                             </Button>
                         </div>
@@ -137,15 +139,15 @@ export default function PatientDashboard({
                                 size={116}
                                 strokeWidth={9}
                                 tone="light"
-                                sublabel="Avancement"
+                                sublabel={t('Avancement')}
                             />
                             <div className="space-y-1 text-sm text-blue-50">
-                                <p className="font-semibold text-white">Programme actif</p>
+                                <p className="font-semibold text-white">{t('Programme actif')}</p>
                                 <p className="text-xs text-blue-100">
-                                    {program.completed_sessions} séance(s) réalisée(s)
+                                    {t('{{count}} séance(s) réalisée(s)', { count: program.completed_sessions })}
                                 </p>
                                 <p className="text-xs text-blue-100">
-                                    {program.remaining_sessions} séance(s) restante(s)
+                                    {t('{{count}} séance(s) restante(s)', { count: program.remaining_sessions })}
                                 </p>
                             </div>
                         </div>
@@ -156,38 +158,38 @@ export default function PatientDashboard({
             {/* Indicateurs de santé animés (données réelles uniquement) */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <HealthMetricCard
-                    title="Séances réalisées"
+                    title={t('Séances réalisées')}
                     value={program?.completed_sessions ?? 0}
-                    subtitle={program ? `sur ${program.total_sessions} planifiées` : 'Aucun programme actif'}
+                    subtitle={program ? t('sur {{count}} planifiées', { count: program.total_sessions }) : t('Aucun programme actif')}
                     icon={<CheckCircle2 className="h-5 w-5" />}
                     accent="green"
                     delay={0.04}
                 />
                 <HealthMetricCard
-                    title="Observance"
+                    title={t('Observance')}
                     value={adherence}
                     unit="%"
-                    subtitle="Régularité de votre suivi"
+                    subtitle={t('Régularité de votre suivi')}
                     icon={<CalendarHeart className="h-5 w-5" />}
                     accent="cyan"
                     badge={{
-                        label: adherence >= 75 ? 'Excellente' : 'À encourager',
+                        label: adherence >= 75 ? t('Excellente') : t('À encourager'),
                         variant: adherence >= 75 ? 'success' : 'warning',
                     }}
                     delay={0.08}
                 />
                 <HealthMetricCard
-                    title="Dernier poids"
+                    title={t('Dernier poids')}
                     value={numericWeight !== null && !Number.isNaN(numericWeight) ? numericWeight : '—'}
                     unit={numericWeight !== null ? 'kg' : undefined}
                     decimals={1}
-                    subtitle={latestMeasurements.date ? `Relevé du ${latestMeasurements.date}` : 'À renseigner'}
+                    subtitle={latestMeasurements.date ? t('Relevé du {{date}}', { date: latestMeasurements.date }) : t('À renseigner')}
                     icon={<Activity className="h-5 w-5" />}
                     accent="blue"
                     delay={0.12}
                 />
                 <HealthMetricCard
-                    title="Tension & Pouls"
+                    title={t('Tension & Pouls')}
                     value={
                         latestMeasurements.systolic_bp
                             ? `${latestMeasurements.systolic_bp}/${latestMeasurements.diastolic_bp}`
@@ -196,8 +198,8 @@ export default function PatientDashboard({
                     unit={latestMeasurements.systolic_bp ? 'mmHg' : undefined}
                     subtitle={
                         latestMeasurements.heart_rate_bpm
-                            ? `Pouls au repos : ${latestMeasurements.heart_rate_bpm} bpm`
-                            : 'Aucune mesure récente'
+                            ? t('Pouls au repos : {{value}} bpm', { value: latestMeasurements.heart_rate_bpm })
+                            : t('Aucune mesure récente')
                     }
                     icon={<HeartPulse className="h-5 w-5" />}
                     accent="blue"
@@ -212,27 +214,26 @@ export default function PatientDashboard({
                         <CardHeader className="border-b border-slate-100/80 pb-4">
                             <div className="flex items-center justify-between gap-2">
                                 <div>
-                                    <CardTitle>Séance prévue aujourd’hui</CardTitle>
+                                    <CardTitle>{t('Séance prévue aujourd’hui')}</CardTitle>
                                     <CardDescription className="mt-1">
-                                        Exercices guidés avec chronomètre et échelle de Borg.
+                                        {t('Exercices guidés avec chronomètre et échelle de Borg.')}
                                     </CardDescription>
                                 </div>
-                                <Badge variant="secondary">Planning du jour</Badge>
+                                <Badge variant="secondary">{t('Planning du jour')}</Badge>
                             </div>
                         </CardHeader>
                         <CardContent className="pt-5">
                             {todaySessions.length === 0 ? (
                                 <div className="cr-gradient-soft rounded-2xl border border-[#60A5FA]/30 p-6 text-center">
                                     <p className="text-base font-semibold text-[#123D73]">
-                                        Aucune séance planifiée aujourd’hui
+                                        {t('Aucune séance planifiée aujourd’hui')}
                                     </p>
                                     <p className="mt-1.5 text-sm text-[#64748B]">
-                                        Profitez-en pour enregistrer vos mesures quotidiennes ou consulter votre
-                                        prochaine séance.
+                                        {t('Profitez-en pour enregistrer vos mesures quotidiennes ou consulter votre prochaine séance.')}
                                     </p>
                                     <Button asChild variant="outline" className="mt-4 bg-white">
                                         <Link href="/patient/program">
-                                            Consulter mon planning
+                                            {t('Consulter mon planning')}
                                             <ArrowRight className="h-4 w-4" />
                                         </Link>
                                     </Button>
@@ -254,16 +255,14 @@ export default function PatientDashboard({
                                                     </Badge>
                                                 </div>
                                                 <p className="mt-1.5 text-sm text-[#64748B]">
-                                                    {session.estimated_duration_minutes} min • Intensité{' '}
-                                                    {session.target_intensity_label} • {session.exercises_count}{' '}
-                                                    exercices
+                                                    {session.estimated_duration_minutes} min • {t('Intensité {{value}}', { value: session.target_intensity_label })} • {t('{{count}} exercices', { count: session.exercises_count })}
                                                 </p>
                                             </div>
                                             {session.status !== 'completed' && (
                                                 <Button asChild size="lg">
                                                     <Link href={`/patient/program/sessions/${session.id}`}>
                                                         <Play className="h-4 w-4" />
-                                                        Démarrer
+                                                        {t('Démarrer')}
                                                     </Link>
                                                 </Button>
                                             )}
@@ -284,15 +283,15 @@ export default function PatientDashboard({
                                     <Stethoscope className="h-4 w-4" />
                                 </div>
                                 <div>
-                                    <CardTitle>Recommandations médicales</CardTitle>
-                                    <CardDescription>Conseils validés par votre cardiologue référent.</CardDescription>
+                                    <CardTitle>{t('Recommandations médicales')}</CardTitle>
+                                    <CardDescription>{t('Conseils validés par votre cardiologue référent.')}</CardDescription>
                                 </div>
                             </div>
                         </CardHeader>
                         <CardContent className="pt-5">
                             <ActivityTimeline
                                 items={recommendationTimeline}
-                                emptyMessage="Aucune recommandation particulière publiée récemment."
+                                emptyMessage={t('Aucune recommandation particulière publiée récemment.')}
                             />
                         </CardContent>
                     </Card>

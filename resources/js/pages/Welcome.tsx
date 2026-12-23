@@ -1,29 +1,49 @@
-import { Head, Link } from '@inertiajs/react';
-import { Activity, ArrowRight, ShieldCheck, Stethoscope } from 'lucide-react';
-import { AnimatedHeart } from '@/components/cardio/AnimatedHeart';
-import { ECGAnimation } from '@/components/cardio/ECGAnimation';
-import { GradientCard } from '@/components/cardio/GradientCard';
-import { SectionReveal } from '@/components/cardio/SectionReveal';
-import { Button } from '@/components/ui/button';
-import type { SharedPageProps } from '@/types';
+import { Head, Link } from "@inertiajs/react";
+import { Activity, ArrowRight, ShieldCheck, Stethoscope } from "lucide-react";
+import { AnimatedHeart } from "@/components/cardio/AnimatedHeart";
+import { ECGAnimation } from "@/components/cardio/ECGAnimation";
+import { GradientCard } from "@/components/cardio/GradientCard";
+import { LanguageSwitcher } from "@/components/cardio/LanguageSwitcher";
+import { SectionReveal } from "@/components/cardio/SectionReveal";
+import { PwaInstallButton } from "@/components/shared/PwaInstallButton";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
+import { Button } from "@/components/ui/button";
+import { useTranslation } from "@/lib/i18n";
+import type { SharedPageProps } from "@/types";
 
 export default function Welcome({ auth }: SharedPageProps) {
+    const { t } = useTranslation();
+
     return (
         <>
-            <Head title="Réadaptation cardiovasculaire à domicile" />
+            <Head title={t("Réadaptation cardiovasculaire à domicile")} />
 
             <div className="flex min-h-screen flex-col text-[#172554]">
                 <header className="cr-glass sticky top-0 z-30 border-b border-slate-200/70">
                     <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
                         <div className="flex items-center gap-2.5">
-                            <AnimatedHeart size="sm" intensity="subtle" showEcg showHalo={false} />
-                            <span className="text-lg font-bold tracking-tight text-[#123D73]">Cardio Rehab</span>
+                            <AnimatedHeart
+                                size="sm"
+                                intensity="subtle"
+                                showEcg
+                                showHalo={false}
+                            />
+                            <span className="text-lg font-bold tracking-tight text-[#123D73]">
+                                Cardio Rehab
+                            </span>
                         </div>
 
                         <nav className="flex items-center gap-3">
+                            <LanguageSwitcher />
+                            <ThemeToggle />
+                            <PwaInstallButton />
                             <Button asChild>
-                                <Link href={auth.user ? '/dashboard' : '/login'}>
-                                    {auth.user ? 'Mon espace santé' : 'Se connecter'}
+                                <Link
+                                    href={auth.user ? "/dashboard" : "/login"}
+                                >
+                                    {auth.user
+                                        ? t("Mon espace santé")
+                                        : t("Se connecter")}
                                     <ArrowRight className="h-4 w-4" />
                                 </Link>
                             </Button>
@@ -38,17 +58,21 @@ export default function Welcome({ auth }: SharedPageProps) {
                                 <div className="lg:col-span-8">
                                     <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-medium text-blue-100 backdrop-blur-xs">
                                         <ShieldCheck className="h-3.5 w-3.5 text-[#38BDF8]" />
-                                        Plateforme médicale de télé-réadaptation cardiaque
+                                        {t(
+                                            "Plateforme médicale de télé-réadaptation cardiaque",
+                                        )}
                                     </span>
 
                                     <h1 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
-                                        Votre réadaptation cardiovasculaire à domicile, guidée et sécurisée.
+                                        {t(
+                                            "Votre réadaptation cardiovasculaire à domicile, guidée et sécurisée.",
+                                        )}
                                     </h1>
 
                                     <p className="mt-5 max-w-2xl text-base leading-relaxed text-blue-100/90 sm:text-lg">
-                                        Cardio Rehab accompagne les patients souffrant d&apos;insuffisance cardiaque au
-                                        quotidien et offre aux cardiologues un télésuivi clinique précis, fluide et
-                                        réactif.
+                                        {t(
+                                            "Cardio Rehab accompagne les patients souffrant d'insuffisance cardiaque au quotidien et offre aux cardiologues un télésuivi clinique précis, fluide et réactif.",
+                                        )}
                                     </p>
 
                                     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -57,8 +81,18 @@ export default function Welcome({ auth }: SharedPageProps) {
                                             size="lg"
                                             className="bg-white text-[#123D73] hover:bg-blue-50 hover:text-[#123D73] shadow-lg"
                                         >
-                                            <Link href={auth.user ? '/dashboard' : '/login'}>
-                                                {auth.user ? 'Ouvrir mon tableau de bord' : 'Accéder à mon espace'}
+                                            <Link
+                                                href={
+                                                    auth.user
+                                                        ? "/dashboard"
+                                                        : "/login"
+                                                }
+                                            >
+                                                {auth.user
+                                                    ? t(
+                                                          "Ouvrir mon tableau de bord",
+                                                      )
+                                                    : t("Accéder à mon espace")}
                                                 <ArrowRight className="h-4 w-4" />
                                             </Link>
                                         </Button>
@@ -66,12 +100,23 @@ export default function Welcome({ auth }: SharedPageProps) {
                                 </div>
 
                                 <div className="flex flex-col items-center justify-center rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-sm lg:col-span-4">
-                                    <AnimatedHeart size="xl" intensity="prominent" variant="light" showEcg showHalo />
+                                    <AnimatedHeart
+                                        size="xl"
+                                        intensity="prominent"
+                                        variant="light"
+                                        showEcg
+                                        showHalo
+                                    />
                                     <div className="mt-5 w-full">
-                                        <ECGAnimation height={38} variant="light" />
+                                        <ECGAnimation
+                                            height={38}
+                                            variant="light"
+                                        />
                                     </div>
                                     <p className="mt-3 text-center text-xs font-medium text-blue-100/85">
-                                        Suivi structuré • Alertes cliniques • Confidentialité stricte
+                                        {t(
+                                            "Suivi structuré • Alertes cliniques • Confidentialité stricte",
+                                        )}
                                     </p>
                                 </div>
                             </div>
@@ -84,11 +129,12 @@ export default function Welcome({ auth }: SharedPageProps) {
                                         <Activity className="h-5 w-5" />
                                     </div>
                                     <h2 className="mt-4 text-base font-semibold text-[#123D73]">
-                                        Séances guidées &amp; échelle de Borg
+                                        {t("Séances guidées & échelle de Borg")}
                                     </h2>
                                     <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
-                                        Planning clair, chronomètre temps réel, consignes de sécurité et suivi
-                                        quotidien adaptés à tous les écrans.
+                                        {t(
+                                            "Planning clair, chronomètre temps réel, consignes de sécurité et suivi quotidien adaptés à tous les écrans.",
+                                        )}
                                     </p>
                                 </div>
                             </SectionReveal>
@@ -99,11 +145,12 @@ export default function Welcome({ auth }: SharedPageProps) {
                                         <Stethoscope className="h-5 w-5" />
                                     </div>
                                     <h2 className="mt-4 text-base font-semibold text-[#123D73]">
-                                        Télésuivi cardiologique avancé
+                                        {t("Télésuivi cardiologique avancé")}
                                     </h2>
                                     <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
-                                        Dossier patient en 10 onglets, courbes d&apos;évolution clinique et alertes
-                                        automatiques sur seuils configurables.
+                                        {t(
+                                            "Dossier patient en 10 onglets, courbes d’évolution clinique et alertes automatiques sur seuils configurables.",
+                                        )}
                                     </p>
                                 </div>
                             </SectionReveal>
@@ -114,11 +161,12 @@ export default function Welcome({ auth }: SharedPageProps) {
                                         <ShieldCheck className="h-5 w-5" />
                                     </div>
                                     <h2 className="mt-4 text-base font-semibold text-[#123D73]">
-                                        Confidentialité médicale native
+                                        {t("Confidentialité médicale native")}
                                     </h2>
                                     <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
-                                        Isolation stricte des dossiers patients, stockage privé avec liens signés
-                                        temporaires et traçabilité complète.
+                                        {t(
+                                            "Isolation stricte des dossiers patients, stockage privé avec liens signés temporaires et traçabilité complète.",
+                                        )}
                                     </p>
                                 </div>
                             </SectionReveal>
@@ -127,7 +175,8 @@ export default function Welcome({ auth }: SharedPageProps) {
                 </main>
 
                 <footer className="border-t border-slate-200/70 bg-white/80 py-6 text-center text-xs text-[#64748B]">
-                    © {new Date().getFullYear()} Cardio Rehab — Plateforme de réadaptation cardiovasculaire.
+                    © {new Date().getFullYear()} Cardio Rehab —{" "}
+                    {t("Plateforme de réadaptation cardiovasculaire.")}
                 </footer>
             </div>
         </>

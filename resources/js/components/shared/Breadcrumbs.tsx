@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
+import { useTranslation } from '@/lib/i18n';
 
 export interface BreadcrumbItem {
     label: string;
@@ -11,12 +12,14 @@ interface BreadcrumbsProps {
 }
 
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
+    const { t } = useTranslation();
+
     if (items.length === 0) {
         return null;
     }
 
     return (
-        <nav aria-label="Fil d'Ariane" className="mb-2 flex flex-wrap items-center gap-1.5 text-xs text-[#64748B]">
+        <nav aria-label={t("Fil d'Ariane")} className="mb-2 flex flex-wrap items-center gap-1.5 text-xs text-[#64748B]">
             {items.map((item, index) => {
                 const isLast = index === items.length - 1;
 
@@ -25,10 +28,10 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                         {index > 0 && <ChevronRight className="h-3.5 w-3.5 text-slate-400" />}
                         {item.href && !isLast ? (
                             <Link href={item.href} className="transition-colors hover:text-[#2563EB]">
-                                {item.label}
+                                {t(item.label)}
                             </Link>
                         ) : (
-                            <span className={isLast ? 'font-medium text-[#172554]' : undefined}>{item.label}</span>
+                            <span className={isLast ? 'font-medium text-[#172554]' : undefined}>{t(item.label)}</span>
                         )}
                     </span>
                 );

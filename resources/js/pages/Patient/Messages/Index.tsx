@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { PatientLayout } from '@/layouts/PatientLayout';
+import { useTranslation } from '@/lib/i18n';
 
 interface MessageRow {
     id: number;
@@ -28,6 +29,7 @@ export default function PatientMessagesIndex({
     messages,
     unreadNotificationsCount,
 }: PatientMessagesProps) {
+    const { t } = useTranslation();
     const form = useForm({
         body: '',
     });
@@ -42,15 +44,15 @@ export default function PatientMessagesIndex({
 
     return (
         <PatientLayout unreadNotificationsCount={unreadNotificationsCount}>
-            <Head title="Messagerie médicale" />
+            <Head title={t('Messagerie médicale')} />
 
             <PageHeader
                 title="Messagerie sécurisée"
-                description={`Échangez directement avec ${cardiologistName} (hors urgence médicale).`}
+                description={t('Échangez directement avec {{name}} (hors urgence médicale).', { name: cardiologistName })}
                 actions={
                     <Badge variant="secondary" className="gap-1.5">
                         <Lock className="h-3.5 w-3.5 text-[#2563EB]" />
-                        Messages chiffrés
+                        {t('Messages chiffrés')}
                     </Badge>
                 }
             />
@@ -64,11 +66,10 @@ export default function PatientMessagesIndex({
                                     <MessageSquare className="h-6 w-6" />
                                 </div>
                                 <p className="mt-3 text-base font-semibold text-[#172554]">
-                                    Aucun message pour le moment
+                                    {t('Aucun message pour le moment')}
                                 </p>
                                 <p className="mt-1 max-w-md text-sm text-[#64748B]">
-                                    Posez une question non urgente à votre cardiologue sur votre programme ou vos
-                                    exercices.
+                                    {t('Posez une question non urgente à votre cardiologue sur votre programme ou vos exercices.')}
                                 </p>
                             </div>
                         ) : (
@@ -100,14 +101,14 @@ export default function PatientMessagesIndex({
                             required
                             value={form.data.body}
                             onChange={(e) => form.setData('body', e.target.value)}
-                            placeholder="Écrivez votre message à votre cardiologue..."
+                            placeholder={t('Écrivez votre message à votre cardiologue...')}
                             className="min-h-[88px]"
                         />
                         {form.errors.body && <p className="text-xs text-[#DC2626]">{form.errors.body}</p>}
                         <div className="flex justify-end">
                             <Button type="submit" size="lg" disabled={form.processing}>
                                 <Send className="h-4 w-4" />
-                                {form.processing ? 'Envoi...' : 'Envoyer le message'}
+                                {form.processing ? t('Envoi...') : t('Envoyer le message')}
                             </Button>
                         </div>
                     </form>

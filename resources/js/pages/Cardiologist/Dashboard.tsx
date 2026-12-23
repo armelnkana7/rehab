@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { CardiologistLayout } from '@/layouts/CardiologistLayout';
+import { useTranslation } from '@/lib/i18n';
 
 interface CardiologistDashboardProps {
     stats: {
@@ -70,6 +71,7 @@ export default function CardiologistDashboard({
     openAlertsCount,
     unreadNotificationsCount,
 }: CardiologistDashboardProps) {
+    const { t } = useTranslation();
     const timelineItems: ActivityTimelineItem[] = recentSessions.map((session) => ({
         id: session.id,
         title: session.patient_name,
@@ -91,7 +93,7 @@ export default function CardiologistDashboard({
             openAlertsCount={openAlertsCount}
             unreadNotificationsCount={unreadNotificationsCount}
         >
-            <Head title="Tableau de bord Cardiologue" />
+            <Head title={t('Tableau de bord Cardiologue')} />
 
             {/* Bandeau clinique premium */}
             <GradientCard variant="hero" className="mb-6">
@@ -101,16 +103,15 @@ export default function CardiologistDashboard({
                             <AnimatedHeart size="sm" intensity="minimal" variant="light" showEcg showHalo={false} />
                             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-blue-100">
                                 <PulseIndicator tone={stats.open_alerts > 0 ? 'amber' : 'green'} />
-                                Poste de télésuivi cardiologique
+                                {t('Poste de télésuivi cardiologique')}
                             </span>
                         </div>
 
                         <h1 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                            Tableau de bord clinique
+                            {t('Tableau de bord clinique')}
                         </h1>
                         <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-blue-100/90 sm:text-base">
-                            Supervisez votre file active de {stats.total_patients} patient(s), traitez les alertes
-                            prioritaires et suivez l’observance des programmes.
+                            {t('Supervisez votre file active de {{count}} patient(s), traitez les alertes prioritaires et suivez l’observance des programmes.', { count: stats.total_patients })}
                         </p>
 
                         <div className="mt-5 flex flex-wrap gap-3">
@@ -120,7 +121,7 @@ export default function CardiologistDashboard({
                             >
                                 <Link href="/cardiologist/patients">
                                     <Users className="h-4 w-4" />
-                                    Mes patients
+                                    {t('Mes patients')}
                                 </Link>
                             </Button>
                             <Button
@@ -130,7 +131,7 @@ export default function CardiologistDashboard({
                             >
                                 <Link href="/cardiologist/programs">
                                     <ClipboardCheck className="h-4 w-4" />
-                                    Programmes
+                                    {t('Programmes')}
                                 </Link>
                             </Button>
                         </div>
@@ -142,12 +143,12 @@ export default function CardiologistDashboard({
                             size={106}
                             strokeWidth={9}
                             tone="light"
-                            sublabel="Observance"
+                            sublabel={t('Observance')}
                         />
                         <div className="space-y-1 text-xs text-blue-100">
-                            <p className="text-sm font-semibold text-white">File active</p>
-                            <p>{stats.active_patients} patient(s) actif(s)</p>
-                            <p>{stats.completed_sessions} séance(s) validée(s)</p>
+                            <p className="text-sm font-semibold text-white">{t('File active')}</p>
+                            <p>{t('{{count}} patient(s) actif(s)', { count: stats.active_patients })}</p>
+                            <p>{t('{{count}} séance(s) validée(s)', { count: stats.completed_sessions })}</p>
                         </div>
                     </div>
                 </div>
@@ -156,30 +157,30 @@ export default function CardiologistDashboard({
             {/* KPI cliniques animés */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 <HealthMetricCard
-                    title="Patients suivis"
+                    title={t('Patients suivis')}
                     value={stats.total_patients}
-                    subtitle={`${stats.active_patients} actifs en programme`}
+                    subtitle={t('{{count}} actifs en programme', { count: stats.active_patients })}
                     icon={<Users className="h-5 w-5" />}
                     accent="blue"
                     delay={0.04}
                 />
                 <HealthMetricCard
-                    title="Attention particulière"
+                    title={t('Attention particulière')}
                     value={stats.attention_patients}
-                    subtitle={`${stats.open_alerts} alerte(s) ouverte(s)`}
+                    subtitle={t('{{count}} alerte(s) ouverte(s)', { count: stats.open_alerts })}
                     icon={<AlertTriangle className="h-5 w-5" />}
                     accent={stats.open_alerts > 0 ? 'amber' : 'green'}
                     badge={{
-                        label: stats.open_alerts > 0 ? 'Action requise' : 'Tout est calme',
+                        label: stats.open_alerts > 0 ? t('Action requise') : t('Tout est calme'),
                         variant: stats.open_alerts > 0 ? 'warning' : 'success',
                     }}
                     delay={0.08}
                 />
                 <HealthMetricCard
-                    title="Observance moyenne"
+                    title={t('Observance moyenne')}
                     value={stats.average_adherence}
                     unit="%"
-                    subtitle={`${stats.completed_sessions} séances réalisées`}
+                    subtitle={t('{{count}} séances réalisées', { count: stats.completed_sessions })}
                     icon={<TrendingUp className="h-5 w-5" />}
                     accent={stats.average_adherence >= 75 ? 'green' : 'cyan'}
                     delay={0.12}
@@ -196,13 +197,13 @@ export default function CardiologistDashboard({
                                     <AlertTriangle className="h-4 w-4" />
                                 </div>
                                 <div>
-                                    <CardTitle>Alertes prioritaires</CardTitle>
-                                    <CardDescription>Classées par niveau de criticité clinique.</CardDescription>
+                                    <CardTitle>{t('Alertes prioritaires')}</CardTitle>
+                                    <CardDescription>{t('Classées par niveau de criticité clinique.')}</CardDescription>
                                 </div>
                             </div>
                             <Button asChild variant="ghost" size="sm">
                                 <Link href="/cardiologist/alerts">
-                                    Tout voir <ArrowRight className="h-4 w-4" />
+                                    {t('Tout voir')} <ArrowRight className="h-4 w-4" />
                                 </Link>
                             </Button>
                         </CardHeader>
@@ -210,9 +211,9 @@ export default function CardiologistDashboard({
                             {priorityAlerts.length === 0 ? (
                                 <div className="flex flex-col items-center rounded-2xl border border-dashed border-green-200 bg-green-50/40 py-10 text-center">
                                     <CheckCircle2 className="h-9 w-9 text-[#16A34A]" />
-                                    <p className="mt-2.5 text-sm font-semibold text-[#172554]">Aucune alerte ouverte</p>
+                                    <p className="mt-2.5 text-sm font-semibold text-[#172554]">{t('Aucune alerte ouverte')}</p>
                                     <p className="mt-1 text-xs text-[#64748B]">
-                                        Tous vos patients sont actuellement dans leurs zones cibles.
+                                        {t('Tous vos patients sont actuellement dans leurs zones cibles.')}
                                     </p>
                                 </div>
                             ) : (
@@ -266,15 +267,15 @@ export default function CardiologistDashboard({
                                     <Activity className="h-4 w-4" />
                                 </div>
                                 <div>
-                                    <CardTitle>Timeline d’activité</CardTitle>
-                                    <CardDescription>Dernières séances validées par vos patients.</CardDescription>
+                                    <CardTitle>{t('Timeline d’activité')}</CardTitle>
+                                    <CardDescription>{t('Dernières séances validées par vos patients.')}</CardDescription>
                                 </div>
                             </div>
                         </CardHeader>
                         <CardContent className="pt-5">
                             <ActivityTimeline
                                 items={timelineItems}
-                                emptyMessage="Aucune séance réalisée récemment."
+                                emptyMessage={t('Aucune séance réalisée récemment.')}
                             />
                         </CardContent>
                     </Card>

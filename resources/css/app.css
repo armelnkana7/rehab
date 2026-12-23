@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -7,48 +7,50 @@
 
 @theme {
     /* Typographie */
-    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-sans:
+        "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
 
     /* Charte Cardio Rehab — Bleu clair, Rouge cardiaque & Blanc */
-    --color-brand-primary: #0EA5E9;
-    --color-brand-dark: #0C4A6E;
+    --color-brand-primary: #0ea5e9;
+    --color-brand-dark: #0c4a6e;
     --color-brand-deep: #075985;
-    --color-brand-light: #F0F9FF;
-    --color-brand-tint: #E0F2FE;
-    --color-brand-secondary: #38BDF8;
-    --color-brand-cyan: #7DD3FC;
-    --color-brand-red: #E11D48;
-    --color-brand-red-soft: #FFF1F2;
+    --color-brand-light: #f0f9ff;
+    --color-brand-tint: #e0f2fe;
+    --color-brand-secondary: #38bdf8;
+    --color-brand-cyan: #7dd3fc;
+    --color-brand-red: #e11d48;
+    --color-brand-red-soft: #fff1f2;
 
-    --color-surface: #FFFFFF;
-    --color-canvas: #F4F9FF;
-    --color-ink: #0F172A;
-    --color-ink-muted: #64748B;
+    --color-surface: #ffffff;
+    --color-canvas: #f4f9ff;
+    --color-ink: #0f172a;
+    --color-ink-muted: #64748b;
 
-    --color-status-success: #16A34A;
-    --color-status-warning: #F59E0B;
-    --color-status-danger: #E11D48;
+    --color-status-success: #16a34a;
+    --color-status-warning: #f59e0b;
+    --color-status-danger: #e11d48;
 
     /* Tokens sémantiques shadcn/ui */
-    --color-background: #F4F9FF;
-    --color-foreground: #0F172A;
-    --color-card: #FFFFFF;
-    --color-card-foreground: #0F172A;
-    --color-popover: #FFFFFF;
-    --color-popover-foreground: #0F172A;
-    --color-primary: #0EA5E9;
-    --color-primary-foreground: #FFFFFF;
-    --color-secondary: #E0F2FE;
-    --color-secondary-foreground: #0C4A6E;
-    --color-muted: #F1F5F9;
-    --color-muted-foreground: #64748B;
-    --color-accent: #F0F9FF;
-    --color-accent-foreground: #0C4A6E;
-    --color-destructive: #E11D48;
-    --color-destructive-foreground: #FFFFFF;
-    --color-border: #E2E8F0;
-    --color-input: #CBD5E1;
-    --color-ring: #0EA5E9;
+    --color-background: #f4f9ff;
+    --color-foreground: #0f172a;
+    --color-card: #ffffff;
+    --color-card-foreground: #0f172a;
+    --color-popover: #ffffff;
+    --color-popover-foreground: #0f172a;
+    --color-primary: #0369a1;
+    --color-primary-foreground: #ffffff;
+    --color-secondary: #e0f2fe;
+    --color-secondary-foreground: #0c4a6e;
+    --color-muted: #f1f5f9;
+    --color-muted-foreground: #64748b;
+    --color-accent: #f0f9ff;
+    --color-accent-foreground: #0c4a6e;
+    --color-destructive: #e11d48;
+    --color-destructive-foreground: #ffffff;
+    --color-border: #e2e8f0;
+    --color-input: #cbd5e1;
+    --color-ring: #0ea5e9;
 
     /* Rayons */
     --radius-sm: 0.5rem;
@@ -60,20 +62,82 @@
 
 :root {
     /* Dégradés signature — Bleu clair, Rouge cardiaque & Blanc */
-    --cr-gradient-hero: linear-gradient(135deg, #0284C7 0%, #0EA5E9 52%, #38BDF8 100%);
-    --cr-gradient-electric: linear-gradient(135deg, #E11D48 0%, #F43F5E 100%);
-    --cr-gradient-soft: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 65%, #FFF1F2 100%);
-    --cr-gradient-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(248, 252, 255, 0.97) 100%);
+    --cr-gradient-hero: linear-gradient(
+        135deg,
+        #0284c7 0%,
+        #0ea5e9 52%,
+        #38bdf8 100%
+    );
+    --cr-gradient-electric: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+    --cr-gradient-soft: linear-gradient(
+        135deg,
+        #f0f9ff 0%,
+        #e0f2fe 65%,
+        #fff1f2 100%
+    );
+    --cr-gradient-surface: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.99) 0%,
+        rgba(248, 252, 255, 0.97) 100%
+    );
 
     /* Ombres douces et lumineuses */
-    --cr-shadow-card: 0 1px 2px rgba(12, 74, 110, 0.04), 0 4px 16px -4px rgba(14, 165, 233, 0.08);
-    --cr-shadow-card-hover: 0 4px 12px -2px rgba(14, 165, 233, 0.12), 0 14px 28px -8px rgba(225, 29, 72, 0.12);
-    --cr-shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 10px 30px -8px rgba(14, 165, 233, 0.3);
+    --cr-shadow-card:
+        0 1px 2px rgba(12, 74, 110, 0.04),
+        0 4px 16px -4px rgba(14, 165, 233, 0.08);
+    --cr-shadow-card-hover:
+        0 4px 12px -2px rgba(14, 165, 233, 0.12),
+        0 14px 28px -8px rgba(225, 29, 72, 0.12);
+    --cr-shadow-glow:
+        0 0 0 1px rgba(56, 189, 248, 0.25),
+        0 10px 30px -8px rgba(14, 165, 233, 0.3);
 
     /* Transitions */
     --cr-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --cr-duration-fast: 160ms;
     --cr-duration-base: 260ms;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-surface: #111827;
+    --color-canvas: #0b1220;
+    --color-ink: #e2e8f0;
+    --color-ink-muted: #94a3b8;
+    --color-background: #0b1220;
+    --color-foreground: #e2e8f0;
+    --color-card: #111827;
+    --color-card-foreground: #e2e8f0;
+    --color-popover: #111827;
+    --color-popover-foreground: #e2e8f0;
+    --color-secondary: #1e293b;
+    --color-secondary-foreground: #bae6fd;
+    --color-muted: #1e293b;
+    --color-muted-foreground: #94a3b8;
+    --color-accent: #172554;
+    --color-accent-foreground: #bae6fd;
+    --color-brand-dark: #bae6fd;
+    --color-brand-deep: #7dd3fc;
+    --color-brand-light: #102337;
+    --color-brand-tint: #1e293b;
+    --color-primary: #38bdf8;
+    --color-primary-foreground: #0b1220;
+    --color-border: #334155;
+    --color-input: #475569;
+    --cr-gradient-soft: linear-gradient(
+        135deg,
+        #102337 0%,
+        #172554 65%,
+        #3b182b 100%
+    );
+    --cr-gradient-surface: linear-gradient(
+        180deg,
+        rgba(17, 24, 39, 0.99) 0%,
+        rgba(15, 23, 42, 0.98) 100%
+    );
+    --cr-shadow-card:
+        0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 16px -4px rgba(0, 0, 0, 0.25);
+    --cr-shadow-card-hover: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
 }
 
 @layer base {
@@ -92,12 +156,20 @@
     body {
         background-color: var(--color-canvas);
         background-image:
-            radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.14), transparent 38%),
-            radial-gradient(circle at 90% 8%, rgba(225, 29, 72, 0.06), transparent 36%);
+            radial-gradient(
+                circle at 10% 0%,
+                rgba(56, 189, 248, 0.14),
+                transparent 38%
+            ),
+            radial-gradient(
+                circle at 90% 8%,
+                rgba(225, 29, 72, 0.06),
+                transparent 36%
+            );
         background-attachment: fixed;
         color: var(--color-ink);
         overflow-x: hidden;
-        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
 }
 
@@ -105,7 +177,8 @@
     background: var(--cr-gradient-surface);
     box-shadow: var(--cr-shadow-card);
     border: 1px solid rgba(186, 230, 253, 0.75);
-    transition: box-shadow var(--cr-duration-base) var(--cr-ease-out),
+    transition:
+        box-shadow var(--cr-duration-base) var(--cr-ease-out),
         border-color var(--cr-duration-base) var(--cr-ease-out),
         transform var(--cr-duration-base) var(--cr-ease-out);
 }
@@ -133,8 +206,26 @@
     -webkit-backdrop-filter: blur(12px);
 }
 
+.cr-role-pill {
+    transition:
+        background-color var(--cr-duration-fast) ease,
+        border-color var(--cr-duration-fast) ease,
+        color var(--cr-duration-fast) ease;
+}
+
+.cr-loader-panel {
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid rgba(186, 230, 253, 0.8);
+    box-shadow: var(--cr-shadow-card-hover);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
 .cr-dot-pattern {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.22) 1px,
+        transparent 1px
+    );
     background-size: 18px 18px;
 }
 
@@ -151,6 +242,142 @@
     background: linear-gradient(90deg, #e0f2fe 25%, #ffffff 50%, #e0f2fe 75%);
     background-size: 200% 100%;
     animation: cr-shimmer 1.6s ease-in-out infinite;
+}
+
+html[data-theme="dark"] body {
+    background-image:
+        radial-gradient(
+            circle at 10% 0%,
+            rgba(14, 165, 233, 0.1),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 90% 8%,
+            rgba(225, 29, 72, 0.07),
+            transparent 36%
+        );
+}
+
+html[data-theme="dark"] .cr-card-surface {
+    border-color: rgba(51, 65, 85, 0.9);
+}
+
+html[data-theme="dark"] .cr-glass {
+    background: rgba(15, 23, 42, 0.9);
+}
+
+html[data-theme="dark"] .cr-role-pill {
+    background-color: rgba(30, 41, 59, 0.9);
+    border-color: rgba(56, 189, 248, 0.35);
+    color: #bae6fd;
+}
+
+html[data-theme="dark"] .cr-loader-panel {
+    background: rgba(17, 24, 39, 0.94);
+    border-color: #334155;
+}
+
+html[data-theme="dark"] [data-slot="cardio-loader"] {
+    background-color: rgba(11, 18, 32, 0.92);
+    border-color: #334155;
+}
+
+html[data-theme="dark"] [class~="lg:bg-white/95"] {
+    background-color: #0f172a;
+}
+
+html[data-theme="dark"] [class~="lg:border-slate-200/80"] {
+    border-color: #334155;
+}
+
+html[data-theme="dark"] aside [class~="bg-gradient-to-r"] {
+    border-color: #334155;
+    background-image: linear-gradient(90deg, #172033, #1e293b);
+}
+
+html[data-theme="dark"] [class~="bg-white"],
+html[data-theme="dark"] [class~="bg-white/95"],
+html[data-theme="dark"] [class~="bg-white/90"],
+html[data-theme="dark"] [class~="bg-white/85"],
+html[data-theme="dark"] [class~="bg-white/80"] {
+    background-color: #111827;
+}
+
+html[data-theme="dark"] [class~="bg-slate-50"],
+html[data-theme="dark"] [class~="bg-slate-100"],
+html[data-theme="dark"] [class~="bg-[#F5F8FD]"],
+html[data-theme="dark"] [class~="bg-[#F4F9FF]"],
+html[data-theme="dark"] [class~="bg-[#EFF6FF]"],
+html[data-theme="dark"] [class~="bg-[#F0F9FF]"],
+html[data-theme="dark"] [class~="bg-[#E0F2FE]"] {
+    background-color: #172033;
+}
+
+html[data-theme="dark"] [class~="text-[#172554]"],
+html[data-theme="dark"] [class~="text-[#123D73]"],
+html[data-theme="dark"] [class~="text-[#0C4A6E]"],
+html[data-theme="dark"] [class~="text-slate-700"],
+html[data-theme="dark"] [class~="text-slate-800"],
+html[data-theme="dark"] [class~="text-slate-900"] {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] [class~="text-[#64748B]"],
+html[data-theme="dark"] [class~="text-slate-500"],
+html[data-theme="dark"] [class~="text-slate-600"] {
+    color: #a8b5c7;
+}
+
+html[data-theme="dark"] [class~="border-slate-100"],
+html[data-theme="dark"] [class~="border-slate-200"],
+html[data-theme="dark"] [class~="border-slate-300"],
+html[data-theme="dark"] [class~="border-sky-200"] {
+    border-color: #334155;
+}
+
+html[data-theme="dark"] [data-slot="input"] {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] [data-slot="alert"][data-variant="info"] {
+    border-color: #075985;
+    background-color: #102337;
+    color: #bae6fd;
+}
+
+html[data-theme="dark"] [data-slot="alert"][data-variant="success"] {
+    border-color: #166534;
+    background-color: #052e1a;
+    color: #bbf7d0;
+}
+
+html[data-theme="dark"] [data-slot="alert"][data-variant="warning"] {
+    border-color: #92400e;
+    background-color: #422006;
+    color: #fde68a;
+}
+
+html[data-theme="dark"] [data-slot="alert"][data-variant="danger"] {
+    border-color: #991b1b;
+    background-color: #450a0a;
+    color: #fecaca;
+}
+
+html[data-theme="dark"] [data-slot="avatar"] {
+    border-color: #475569;
+}
+
+html[data-theme="dark"] [data-slot="avatar-fallback"] {
+    background-color: #1e293b;
+    background-image: linear-gradient(135deg, #1e293b, #334155);
+    color: #bae6fd;
+}
+
+html[data-theme="dark"] [class~="hover:bg-[#EFF6FF]"]:hover,
+html[data-theme="dark"] [class~="hover:bg-slate-50"]:hover,
+html[data-theme="dark"] [class~="hover:bg-slate-100"]:hover {
+    background-color: #1e293b;
 }
 
 @media (prefers-reduced-motion: reduce) {
