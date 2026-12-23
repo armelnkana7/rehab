@@ -11,7 +11,11 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         if (next === locale) {
             return;
         }
-        router.post(route("locale.update"), { locale: next }, { preserveScroll: true });
+        router.post(
+            route("locale.update"),
+            { locale: next },
+            { preserveScroll: true },
+        );
     };
 
     return (
