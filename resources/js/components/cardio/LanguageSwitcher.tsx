@@ -1,5 +1,6 @@
 import { router } from "@inertiajs/react";
 import { Globe } from "lucide-react";
+import { route } from "ziggy-js";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n";
 
@@ -10,7 +11,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         if (next === locale) {
             return;
         }
-        router.post("/locale", { locale: next }, { preserveScroll: true });
+        router.post(route("locale.update"), { locale: next }, { preserveScroll: true });
     };
 
     return (
