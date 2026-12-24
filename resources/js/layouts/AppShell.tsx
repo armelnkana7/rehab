@@ -401,16 +401,14 @@ export function AppShell({
                             >
                                 <Menu className="h-5 w-5" />
                             </Button>
-                            <div className="flex items-center gap-2 lg:hidden">
+                            <div className="sr-only flex items-center gap-2 lg:hidden">
                                 <AnimatedHeart
                                     size="sm"
                                     intensity="minimal"
                                     showEcg
                                     showHalo={false}
                                 />
-                                <span className="text-base font-bold text-[#123D73]">
-                                    Cardio Rehab
-                                </span>
+                                <span className="sr-only">Cardio Rehab</span>
                             </div>
                             <span className="cr-role-pill hidden items-center gap-2 rounded-full border border-[#60A5FA]/30 bg-[#EFF6FF]/90 px-3 py-1 text-xs font-semibold text-[#123D73] lg:inline-flex">
                                 <PulseIndicator tone="blue" />

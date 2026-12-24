@@ -31,6 +31,15 @@ it('redirects authenticated users to their role-specific dashboard', function (U
     'patient' => [UserRole::Patient, '/patient/dashboard'],
 ]);
 
+it('renders a friendly Inertia page for a missing route', function (): void {
+    $this->get('/route-introuvable')
+        ->assertNotFound()
+        ->assertInertia(fn($page) => $page
+            ->component('Errors/HttpStatus')
+            ->where('status', 404)
+            ->where('authenticated', false));
+});
+
 it('blocks inactive accounts from logging in', function (): void {
     $user = User::factory()->create([
         'email' => 'inactive@cardiorehab.fr',
