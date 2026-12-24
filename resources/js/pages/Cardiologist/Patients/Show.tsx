@@ -360,24 +360,18 @@ export default function PatientShow({
                 }
             />
 
-            <Tabs defaultValue="overview" className="w-full">
-                <TabsList className="mb-6">
-                    <TabsTrigger value="overview">1. Vue générale</TabsTrigger>
-                    <TabsTrigger value="personal">2. Infos personnelles</TabsTrigger>
-                    <TabsTrigger value="medical">3. Dossier médical</TabsTrigger>
-                    <TabsTrigger value="program">4. Programme</TabsTrigger>
-                    <TabsTrigger value="metrics">5. Mesures &amp; constantes</TabsTrigger>
-                    <TabsTrigger value="sessions">6. Séances</TabsTrigger>
-                    <TabsTrigger value="progress">7. Progression</TabsTrigger>
-                    <TabsTrigger value="alerts">8. Alertes ({openAlertsCount})</TabsTrigger>
-                    <TabsTrigger value="documents">9. Documents ({documents.length})</TabsTrigger>
-                    <TabsTrigger value="notes">10. Notes ({notes.length})</TabsTrigger>
-                    <TabsTrigger value="messages">11. Messages ({messages.length})</TabsTrigger>
-                    <TabsTrigger value="protocol">12. Protocole S0–S12</TabsTrigger>
+            <Tabs defaultValue="profile" className="w-full">
+                <TabsList className="mb-6 grid grid-cols-2 sm:grid-cols-4">
+                    <TabsTrigger value="profile" className="w-full">Profil</TabsTrigger>
+                    <TabsTrigger value="rehabilitation" className="w-full">Réadaptation</TabsTrigger>
+                    <TabsTrigger value="followup" className="w-full">
+                        Suivi ({openAlertsCount})
+                    </TabsTrigger>
+                    <TabsTrigger value="protocol" className="w-full">Protocole</TabsTrigger>
                 </TabsList>
 
-                {/* 1. VUE GÉNÉRALE */}
-                <TabsContent value="overview" className="space-y-6">
+                <TabsContent value="profile" className="space-y-10">
+                    <section aria-label="Vue générale" className="space-y-6">
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                         <StatCard
                             title="Observance"
@@ -436,10 +430,9 @@ export default function PatientShow({
                             </CardContent>
                         </Card>
                     )}
-                </TabsContent>
+                    </section>
 
-                {/* 2. INFORMATIONS PERSONNELLES */}
-                <TabsContent value="personal">
+                    <section aria-label="Informations personnelles">
                     <Card>
                         <CardHeader>
                             <CardTitle>Informations personnelles &amp; contact d’urgence</CardTitle>
@@ -552,10 +545,9 @@ export default function PatientShow({
                             </form>
                         </CardContent>
                     </Card>
-                </TabsContent>
+                    </section>
 
-                {/* 3. DOSSIER MÉDICAL */}
-                <TabsContent value="medical" className="space-y-6">
+                    <section aria-label="Dossier médical" className="space-y-6">
                     <Card>
                         <CardHeader>
                             <CardTitle>Paramètres cardiologiques &amp; antécédents</CardTitle>
@@ -746,10 +738,11 @@ export default function PatientShow({
                             </form>
                         </CardContent>
                     </Card>
+                    </section>
                 </TabsContent>
 
-                {/* 4. PROGRAMME DE RÉADAPTATION */}
-                <TabsContent value="program" className="space-y-4">
+                <TabsContent value="rehabilitation" className="space-y-10">
+                    <section aria-label="Programme de réadaptation" className="space-y-4">
                     {programs.length === 0 ? (
                         <Card className="p-8 text-center text-sm text-[#64748B]">
                             Aucun programme prescrit pour ce patient. Rendez-vous dans l’onglet Programmes pour en
@@ -792,10 +785,9 @@ export default function PatientShow({
                             );
                         })
                     )}
-                </TabsContent>
+                    </section>
 
-                {/* 5. MESURES ET CONSTANTES */}
-                <TabsContent value="metrics" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                    <section aria-label="Mesures et constantes" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                     <Card>
                         <CardHeader>
                             <CardTitle>Suivi quotidien</CardTitle>
@@ -853,10 +845,9 @@ export default function PatientShow({
                             )}
                         </CardContent>
                     </Card>
-                </TabsContent>
+                    </section>
 
-                {/* 6. HISTORIQUE DES SÉANCES */}
-                <TabsContent value="sessions">
+                    <section aria-label="Historique des séances">
                     <Card>
                         <CardHeader>
                             <CardTitle>Historique des séances réalisées</CardTitle>
@@ -905,10 +896,9 @@ export default function PatientShow({
                             )}
                         </CardContent>
                     </Card>
-                </TabsContent>
+                    </section>
 
-                {/* 7. PROGRESSION & GRAPHIQUES */}
-                <TabsContent value="progress" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                    <section aria-label="Progression et graphiques" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                     <ChartCard title="Évolution du poids (kg)" isEmpty={charts.metrics.length === 0}>
                         <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={charts.metrics}>
@@ -951,10 +941,11 @@ export default function PatientShow({
                             </LineChart>
                         </ResponsiveContainer>
                     </ChartCard>
+                    </section>
                 </TabsContent>
 
-                {/* 8. ALERTES */}
-                <TabsContent value="alerts" className="space-y-3">
+                <TabsContent value="followup" className="space-y-10">
+                    <section aria-label="Alertes" className="space-y-3">
                     {alerts.length === 0 ? (
                         <Card className="p-8 text-center text-sm text-[#64748B]">
                             Aucune alerte clinique pour ce patient.
@@ -994,10 +985,9 @@ export default function PatientShow({
                             </Card>
                         ))
                     )}
-                </TabsContent>
+                    </section>
 
-                {/* 9. DOCUMENTS PRIVÉS */}
-                <TabsContent value="documents" className="space-y-6">
+                    <section aria-label="Documents médicaux" className="space-y-6">
                     <Card>
                         <CardHeader>
                             <CardTitle>Téléverser un document médical privé</CardTitle>
@@ -1108,10 +1098,9 @@ export default function PatientShow({
                             )}
                         </CardContent>
                     </Card>
-                </TabsContent>
+                    </section>
 
-                {/* 10. NOTES MÉDICALES */}
-                <TabsContent value="notes" className="space-y-6">
+                    <section aria-label="Notes médicales" className="space-y-6">
                     <Card>
                         <CardHeader>
                             <CardTitle>Ajouter une note médicale ou une recommandation</CardTitle>
@@ -1210,10 +1199,9 @@ export default function PatientShow({
                             </Card>
                         ))}
                     </div>
-                </TabsContent>
+                    </section>
 
-                {/* 11. MESSAGERIE SÉCURISÉE */}
-                <TabsContent value="messages">
+                    <section aria-label="Messagerie sécurisée">
                     <Card>
                         <CardHeader>
                             <CardTitle>Messagerie sécurisée avec {patient.name}</CardTitle>
@@ -1272,9 +1260,10 @@ export default function PatientShow({
                             </form>
                         </CardContent>
                     </Card>
+                    </section>
                 </TabsContent>
 
-                {/* 12. PROTOCOLE S0-S12 & CONTRÔLE HEBDO */}
+                {/* Protocole S0-S12 & contrôle hebdomadaire */}
                 <TabsContent value="protocol" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                     <Card>
                         <CardHeader>
