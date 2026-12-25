@@ -28,7 +28,7 @@ export default function Welcome({ auth }: SharedPageProps) {
                                 showEcg
                                 showHalo={false}
                             />
-                            <span className="text-lg font-bold tracking-tight text-[#123D73]">
+                            <span className="hidden text-lg font-bold tracking-tight text-[#123D73] sm:inline">
                                 Cardio Rehab
                             </span>
                         </div>
